@@ -421,7 +421,7 @@ directory held drawings for the v2 camera and the HQ camera only. The
 documentation gives "around 25 × 24 × 9 mm" in a product table, which is a
 product table and not a drawing. Rather than draw a sheet from a specification
 table, the board has no sheet on this branch. Its *optics* are another
-matter, and they are here: `optics.py` and the four `RPICAM-OVER-*` sheets
+matter, and they are here: `optics.py` and the `RPICAM-OVER-*` sheets
 are about the OV5647's field of view and focus, for which Raspberry Pi and
 Arducam both publish figures. Its mechanical data is here too, in `v1.py`,
 because the elevations draw that camera and the holder carries it: written
