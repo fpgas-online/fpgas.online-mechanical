@@ -45,6 +45,8 @@ diagrams:
 	$(DRAW) python tools/generate_diagrams.py
 	$(UV) --with ezdxf python tinytapeout/mounting_plate/export_dxf.py
 	$(UV) --with cadquery python fpga/light_pipe/export_step.py
+	$(UV) --with cadquery python tinytapeout/camera_holder/export_step.py
+	$(UV) --with ezdxf python tinytapeout/camera_holder/export_dxf.py
 	$(DRAW) python tools/update_readme.py
 	$(UV) python accessories/compare.py
 
@@ -54,13 +56,14 @@ check: diagrams
 	$(UV) python tinytapeout/mounting_plate/verify.py
 	$(UV) python raspberry_pi_camera/verify.py
 	$(UV) python fpga/light_pipe/verify.py
+	$(UV) python tinytapeout/camera_holder/verify.py
 	$(DRAW) python tools/check_balloons.py
 	$(UV) --with pillow python tools/check_leader_arrows.py
 	$(UV) --with pdfplumber --with pillow python tools/check_drill_template.py
 	$(UV) --with pypdf --with pillow python tools/check_pdfs.py
 
 # Every output/ directory is build product: `make clean && make diagrams`
-# restores all 105 files, every one of them byte for byte, since
+# restores every file in them, byte for byte, since
 # tools/reproducible.py pins the clocks and tool version strings the formats
 # would otherwise stamp in.  So remove them outright rather than picking off
 # extensions one at a time -- and remove all of them: a directory left off
@@ -68,4 +71,5 @@ check: diagrams
 clean:
 	rm -rf accessories/output raspberry_pi/output fpga/output \
 	       fpga/light_pipe/output raspberry_pi_camera/output \
-	       tinytapeout/output tinytapeout/mounting_plate/output
+	       tinytapeout/output tinytapeout/mounting_plate/output \
+	       tinytapeout/camera_holder/output
