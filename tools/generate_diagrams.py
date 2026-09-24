@@ -43,13 +43,14 @@ from tools.drafting.board_sheet import (planned_band_height,  # noqa: E402
 from tools.drafting.camera_sheet import render_camera_position  # noqa: E402
 from tools.drafting.enclosure_sheet import render_enclosure  # noqa: E402
 from tools.drafting.holder_sheet import render_holder  # noqa: E402
+from tools.drafting.lens_sheet import render_lenses  # noqa: E402
 from tools.drafting.lightpipe_sheet import render_light_pipe  # noqa: E402
 from tools.drafting.plate_sheet import render_fitting_guide, render_plate  # noqa: E402
 from tinytapeout.mounting_plate.plate import PLATE  # noqa: E402
 from tools.drafting.template_sheet import render_drill_template  # noqa: E402
 from tools.layout import (DRILL_TEMPLATE_STEMS, FAMILY_DIRS,  # noqa: E402
                           FITTING_GUIDE_SHEET, FITTING_GUIDE_STEM,
-                          HOLDER_STEM,
+                          LENS_STEM, holder_stem,
                           PLATE_SHEET, PLATE_STEM, PMOD_HAT_SHEET,
                           PMOD_HAT_STEM, acc_stem, drawing_name,
                           preview_for, rel, slug, tt_stem)
@@ -578,22 +579,45 @@ def plate_sheets() -> list[tuple[str, Path, str]]:
     ]
 
 
-#: The camera holder's sheet's title and subtitle, which the README grid
-#: prints too.
-HOLDER_TITLE = "Camera Holder, TT Mounting Plate"
-HOLDER_SUBTITLE = "Holds a Camera Module over every demo board revision"
+def holder_title(lens) -> tuple[str, str]:
+    """A camera holder sheet's title and subtitle, which the README grid
+    prints too."""
+    return (f"Camera Holder, {lens.short} deg Lens",
+            "Holds a Camera Module over every demo board revision")
 
 
-def holder_sheet() -> tuple[str, Path, str]:
-    """The camera holder's sheet: drawing name, path, outline entry.
+def holder_sheets() -> list[tuple[str, Path, str, "Holder"]]:
+    """The camera holders' sheets: drawing name, path, outline entry, holder.
 
-    A made part on the plate, so it binds with the plate's own A3 sheets,
-    after them: a reader meets the plate, which boards go on it, and then
-    what stands over them.
+    One per lens.  A made part on the plate, so they bind with the plate's
+    own A3 sheets, after them: a reader meets the plate, which boards go on
+    it, and then what stands over them.
     """
-    name = drawing_name("camera-holder", HOLDER_STEM)
-    return (name, FAMILY_DIRS["camera-holder"] / f"{HOLDER_STEM}.svg",
-            f"{name}  {HOLDER_TITLE}  -  {HOLDER_SUBTITLE}")
+    from tinytapeout.camera_holder.holder import VARIANTS
+    out = []
+    for key, h in VARIANTS.items():
+        stem = holder_stem(key)
+        name = drawing_name("camera-holder", stem)
+        title, sub = holder_title(h.LENS)
+        out.append((name, FAMILY_DIRS["camera-holder"] / f"{stem}.svg",
+                    f"{name}  {title}  -  {sub}", h))
+    return out
+
+
+#: The lens sheet's title and subtitle, which the README grid prints too.
+LENS_TITLE = "OV5647 Lenses and Focus"
+LENS_SUBTITLE = "Camera Module v1: stock, autofocus and 120 degree lenses"
+
+
+def lens_sheet() -> tuple[str, Path, str]:
+    """The lens sheet: drawing name, path, outline entry.
+
+    Bound after the two camera board sheets and before the position sheets
+    that compute with its figures.
+    """
+    name = drawing_name("raspberry-pi-camera", LENS_STEM)
+    return (name, FAMILY_DIRS["raspberry-pi-camera"] / f"{LENS_STEM}.svg",
+            f"{name}  {LENS_TITLE}  -  {LENS_SUBTITLE}")
 
 
 def bundles() -> list[Bundle]:
@@ -605,14 +629,17 @@ def bundles() -> list[Bundle]:
     """
     tt_pages = [(path.with_suffix(".pdf"), label)
                 for _, path, label in plate_sheets()]
-    _, holder_path, holder_label = holder_sheet()
-    tt_pages.append((holder_path.with_suffix(".pdf"), holder_label))
+    tt_pages += [(path.with_suffix(".pdf"), label)
+                 for _, path, label, _ in holder_sheets()]
     tt_pages += [(path.with_suffix(".pdf"), _label(name, spec))
                  for name, _, path, spec in tt_board_sheets()]
-    # The two board sheets, then the four that say where to put the camera
-    # once it is on something: the order RPICAM_POSITION_ORDER explains.
+    # The two board sheets, the lenses, then the four that say where to put
+    # the camera once it is on something: the order RPICAM_POSITION_ORDER
+    # explains.
     cam_pages = [(path.with_suffix(".pdf"), _label(name, spec))
                  for name, path, spec in rpicam_sheets()]
+    _, lens_path, lens_label = lens_sheet()
+    cam_pages.append((lens_path.with_suffix(".pdf"), lens_label))
     cam_pages += [(path.with_suffix(".pdf"), _label(name, subject))
                   for name, path, subject in rpicam_position_sheets()]
     # The boards, then the light pipe: it is a part for one of them, so a
@@ -726,6 +753,13 @@ def main() -> None:
                              view_bbox=cam_frame, band_height=cam_band)
         save(sheet, path, f"{name} ({spec.title})")
 
+    # The lens sheet, from the same module: every lens figure the position
+    # sheets compute with, and where it came from.
+    l_name, l_path, _ = lens_sheet()
+    sheet = render_lenses(title=LENS_TITLE, subtitle=LENS_SUBTITLE,
+                          drawing_no=l_name, version=VERSION)
+    save(sheet, l_path, f"{l_name} ({LENS_TITLE})")
+
     # The camera position sheets, drawn from the same family's optics module
     # rather than from a BoardSpec: they are not drawings of a part.  No
     # shared frame and no shared band with the two board sheets above --
@@ -833,10 +867,11 @@ def main() -> None:
     # the way the light pipe is.
     holder_dir = FAMILY_DIRS["camera-holder"]
     holder_dir.mkdir(parents=True, exist_ok=True)
-    h_name, h_path, _ = holder_sheet()
-    sheet = render_holder(title=HOLDER_TITLE, subtitle=HOLDER_SUBTITLE,
-                          drawing_no=h_name, version=VERSION)
-    save(sheet, h_path, f"{h_name} ({HOLDER_TITLE})")
+    for h_name, h_path, _, h in holder_sheets():
+        title, sub = holder_title(h.LENS)
+        sheet = render_holder(h, title=title, subtitle=sub,
+                              drawing_no=h_name, version=VERSION)
+        save(sheet, h_path, f"{h_name} ({title})")
 
     for path in made:
         print(f"  {rel(path)}")

@@ -370,11 +370,21 @@ def lp_name(stem: str) -> str:
             "which board it clips onto")
 
 
-#: The camera holder's sheet, by file stem: the stem says what it is and
-#: what it is on, where the prefix has already said the plate.
+#: The camera holders' sheets, one per lens, by file stem: the stem says
+#: what it is, what it is on and for which lens, where the prefix has already
+#: said the plate.  CAM and the lens's own angle: CAMERA with a lens after
+#: it would have made the holder for one lens a prefix of the other's.
 HOLDER_STEM = "tt-camera-holder"
+
+
+def holder_stem(lens_key: str) -> str:
+    """The file stem of the holder sheet for the lens keyed *lens_key*."""
+    return f"{HOLDER_STEM}-{lens_key}"
+
+
 HOLDER_NAMES = {
-    HOLDER_STEM: "camera",       # the camera holder on the TT plate
+    holder_stem("65"): "cam65",     # the holder for the stock 65 deg lens
+    holder_stem("120"): "cam120",   # the holder for the 120 deg lens
 }
 
 
@@ -394,7 +404,13 @@ def holder_name(stem: str) -> str:
 #: RPICAM-3.  A position sheet's stem is ``over-`` and its subject's key,
 #: which says the subject in full -- ``over-acorn-cle-215-plus`` -- where
 #: the drawing number wants OVER and one word for which subject.
+#: The OV5647's lens sheet: every lens option's field of view and focus,
+#: declared and derived, which the position sheets compute with and cite.
+#: Its stem says what it is of; its name, RPICAM-LENS, says which sheet.
+LENS_STEM = "ov5647-lenses"
+
 RPICAM_NAMES = {
+    LENS_STEM: "lens",                         # the OV5647's lens options
     "over-tt-mounting-plate": "over-plate",    # the TT mounting plate
     "over-arty-a7": "over-arty",               # the Arty A7
     "over-arty-ethernet": "over-eth",          # the Arty's Ethernet corner

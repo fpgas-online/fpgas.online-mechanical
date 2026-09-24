@@ -33,13 +33,18 @@ from raspberry_pi_camera.optics import subjects as RPICAM_SUBJECTS  # noqa: E402
 from tinytapeout.boards import BOARDS as TT                   # noqa: E402
 from tools.generate_diagrams import (ACC_M2_HAT_SUBTITLE,  # noqa: E402
                                      ACC_M2_HAT_TITLE, FPGA_ORDER,
-                                     HOLDER_SUBTITLE, HOLDER_TITLE,
+                                     LENS_SUBTITLE, LENS_TITLE,
                                      RPICAM_ORDER, RPICAM_POSITION_ORDER,
+                                     holder_title,
                                      RPI_ORDER, position_stem, tt_sheets)
 from tools.layout import (DRILL_TEMPLATE_STEMS, FAMILY_DIRS,  # noqa: E402
-                          FITTING_GUIDE_STEM, HOLDER_STEM, PLATE_STEM,
+                          FITTING_GUIDE_STEM, LENS_STEM, PLATE_STEM,
+                          holder_stem,
                           PMOD_HAT_STEM,
                           acc_stem, drawing_name, rel, slug)
+
+from tinytapeout.camera_holder.holder import (  # noqa: E402
+    VARIANTS as HOLDER_VARIANTS)
 
 #: Built once: each subject walks three other families' data modules.
 _SUBJECTS = RPICAM_SUBJECTS()
@@ -84,6 +89,7 @@ def groups() -> list[tuple[str, str, int, list[tuple[str, str, str, str]]]]:
          named("raspberry-pi-camera",
                [(slug(k), RPICAM[k].title, RPICAM[k].subtitle)
                 for k in RPICAM_ORDER]
+               + [(LENS_STEM, LENS_TITLE, LENS_SUBTITLE)]
                + [(position_stem(k), _SUBJECTS[k].title,
                    _SUBJECTS[k].subtitle)
                   for k in RPICAM_POSITION_ORDER])),
@@ -115,8 +121,8 @@ def groups() -> list[tuple[str, str, int, list[tuple[str, str, str, str]]]]:
                  "A4 at 1:1 - the six M4 fixings in the box the plate bolts "
                  "to")])),
         ("Camera holder", "camera-holder", COLUMNS,
-         named("camera-holder", [(HOLDER_STEM, HOLDER_TITLE,
-                                  HOLDER_SUBTITLE)])),
+         named("camera-holder", [(holder_stem(k), *holder_title(h.LENS))
+                                 for k, h in HOLDER_VARIANTS.items()])),
     ]
 
 
