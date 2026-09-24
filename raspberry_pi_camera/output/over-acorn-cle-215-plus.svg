@@ -44,76 +44,99 @@
 <line x1="210" y1="17" x2="210" y2="0" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
 <line x1="0" y1="148.5" x2="25" y2="148.5" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
 <line x1="403" y1="148.5" x2="420" y2="148.5" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
-<path d="M 98.5000 82.3000 L 177.5000 82.3000 A 3.0000 3.0000 0 0 0 180.5000 79.3000 L 180.5000 29.3000 A 3.0000 3.0000 0 0 0 177.5000 26.3000 L 98.5000 26.3000 A 3.0000 3.0000 0 0 0 95.5000 29.3000 L 95.5000 79.3000 A 3.0000 3.0000 0 0 0 98.5000 82.3000 L 177.5000 82.3000 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="99" cy="78.8" r="2.9" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="99" cy="78.8" r="1.35" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="96.05" y1="78.8" x2="101.95" y2="78.8" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="99" y1="81.75" x2="99" y2="75.85" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="157" cy="78.8" r="2.9" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="157" cy="78.8" r="1.35" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="154.05" y1="78.8" x2="159.95" y2="78.8" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="157" y1="81.75" x2="157" y2="75.85" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="99" cy="29.8" r="2.9" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="99" cy="29.8" r="1.35" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="96.05" y1="29.8" x2="101.95" y2="29.8" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="99" y1="32.75" x2="99" y2="26.85" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="157" cy="29.8" r="2.9" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="157" cy="29.8" r="1.35" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="154.05" y1="29.8" x2="159.95" y2="29.8" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="157" y1="32.75" x2="157" y2="26.85" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="99" cy="72.803" r="1.5" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="95.9" y1="72.803" x2="102.1" y2="72.803" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="99" y1="75.903" x2="99" y2="69.703" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="157" cy="35.796" r="1.5" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="153.9" y1="35.796" x2="160.1" y2="35.796" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="157" y1="38.896" x2="157" y2="32.696" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<rect x="102.6" y="27.3" width="50.8" height="5" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
-<rect x="103.339" y="76.3" width="6.681" height="7.32" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
-<rect x="162.22" y="64.107" width="21.24" height="15.981" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
-<rect x="166.42" y="29.146" width="16.32" height="12.312" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
-<rect x="166.42" y="47.14" width="16.32" height="12.24" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
-<rect x="100.57" y="52.54" width="80" height="23" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<text x="102.57" y="73.54" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="start" font-weight="bold">Acorn CLE-215+</text>
-<rect x="90.5" y="18.21" width="98" height="73.5" fill="none" stroke="#005f5f" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="139.5" cy="54.96" r="1.6" fill="#ffffff" stroke="#005f5f" stroke-width="0.25"/>
-<line x1="135.3" y1="54.96" x2="143.7" y2="54.96" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="139.5" y1="59.16" x2="139.5" y2="50.76" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="188.5" cy="18.21" r="3.2" fill="#ffffff" stroke="#005f5f" stroke-width="0.25"/>
-<text x="188.5" y="19.46" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#005f5f" text-anchor="middle" font-weight="bold">A</text>
-<line x1="95.5" y1="83.5" x2="95.5" y2="123.79" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="139.5" y1="56.16" x2="139.5" y2="123.79" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="95.5" y1="121.79" x2="139.5" y2="121.79" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="95.5,121.79 98.5,122.69 98.5,120.89" fill="#005f5f" stroke="#005f5f" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="139.5,121.79 136.5,120.89 136.5,122.69" fill="#005f5f" stroke="#005f5f" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="117.5" y="120.0807" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#005f5f" text-anchor="middle">44.00</text>
-<line x1="94.3" y1="82.3" x2="60.5" y2="82.3" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="138.3" y1="54.96" x2="60.5" y2="54.96" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="62.5" y1="82.3" x2="62.5" y2="54.96" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="62.5,82.3 63.4,79.3 61.6,79.3" fill="#005f5f" stroke="#005f5f" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="62.5,54.96 61.6,57.96 63.4,57.96" fill="#005f5f" stroke="#005f5f" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="59.9453" y="68.63" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#005f5f" text-anchor="middle" transform="rotate(-90 59.9453 68.63)">27.34</text>
-<rect x="95.57" y="30.29" width="90" height="67.5" fill="none" stroke="#7a4a00" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="140.57" cy="64.04" r="1.6" fill="#ffffff" stroke="#7a4a00" stroke-width="0.25"/>
-<line x1="136.37" y1="64.04" x2="144.77" y2="64.04" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="140.57" y1="68.24" x2="140.57" y2="59.84" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<circle cx="185.57" cy="30.29" r="3.2" fill="#ffffff" stroke="#7a4a00" stroke-width="0.25"/>
-<text x="185.57" y="31.54" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a4a00" text-anchor="middle" font-weight="bold">B</text>
-<line x1="95.5" y1="83.5" x2="95.5" y2="131.79" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="140.57" y1="65.24" x2="140.57" y2="131.79" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="95.5" y1="129.79" x2="140.57" y2="129.79" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="95.5,129.79 98.5,130.69 98.5,128.89" fill="#7a4a00" stroke="#7a4a00" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="140.57,129.79 137.57,128.89 137.57,130.69" fill="#7a4a00" stroke="#7a4a00" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="118.035" y="128.0807" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a4a00" text-anchor="middle">45.07</text>
-<line x1="94.3" y1="82.3" x2="52.5" y2="82.3" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="139.37" y1="64.04" x2="52.5" y2="64.04" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="54.5" y1="82.3" x2="54.5" y2="64.04" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="54.5,82.3 55.4,79.3 53.6,79.3" fill="#7a4a00" stroke="#7a4a00" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="54.5,64.04 53.6,67.04 55.4,67.04" fill="#7a4a00" stroke="#7a4a00" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="51.9453" y="73.17" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a4a00" text-anchor="middle" transform="rotate(-90 51.9453 73.17)">18.26</text>
-<circle cx="95.5" cy="82.3" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
-<path d="M 95.5 82.30000000000001 L 97.5 82.30000000000001 A 2.0 2.0 0 0 1 95.5 80.30000000000001 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 95.5 82.30000000000001 L 93.5 82.30000000000001 A 2.0 2.0 0 0 1 95.5 84.30000000000001 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="83.5492" y="88.8" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X0 Y0</text>
+<line x1="89.2" y1="73.6152" x2="138.2" y2="73.6152" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<line x1="91.7" y1="73.6152" x2="135.7" y2="73.6152" stroke="#a00000" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="113.7" y1="25" x2="89.2" y2="73.6152" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="113.7" y1="25" x2="138.2" y2="73.6152" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="113.7" y1="74.3652" x2="113.7" y2="20.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<rect x="107.45" y="21.925" width="12.5" height="0.475" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="111.7" y="22.4" width="4" height="1.575" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="111.825" y="23.975" width="3.75" height="0.83" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="112.325" y="24.805" width="2.75" height="0.195" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="108.49" y="20.525" width="10.365" height="1.4" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<path d="M 108.7489 34.8228 A 11 11 0 0 0 118.6511 34.8228" fill="none" stroke="#004c99" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="107.2489" y="33.8228" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">53.50 deg, H</text>
+<line x1="40" y1="73.6152" x2="76.75" y2="73.6152" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<line x1="44.045" y1="73.6152" x2="72.705" y2="73.6152" stroke="#a00000" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58.375" y1="25" x2="40" y2="73.6152" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="58.375" y1="25" x2="76.75" y2="73.6152" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="58.375" y1="74.3652" x2="58.375" y2="20.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<rect x="50.975" y="21.925" width="11.95" height="0.475" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="56.375" y="22.4" width="4" height="1.575" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="56.5" y="23.975" width="3.75" height="0.83" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="57" y="24.805" width="2.75" height="0.195" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<rect x="60.125" y="20.525" width="2.8" height="1.4" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<path d="M 54.4859 35.2895 A 11 11 0 0 0 62.2641 35.2895" fill="none" stroke="#004c99" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52.9859" y="34.2895" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">41.41 deg, V</text>
+<line x1="139.4" y1="73.6152" x2="148.2" y2="73.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="114.9" y1="25" x2="148.2" y2="25" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="146.2" y1="73.6152" x2="146.2" y2="25" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="146.2,73.6152 147.1,70.6152 145.3,70.6152" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="146.2,25 145.3,28 147.1,28" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="143.6453" y="49.3076" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 143.6453 49.3076)">97.2</text>
+<line x1="91.7" y1="74.8152" x2="91.7" y2="83.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="113.7" y1="74.8152" x2="113.7" y2="83.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="91.7" y1="81.6152" x2="113.7" y2="81.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="91.7,81.6152 94.7,82.5152 94.7,80.7152" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="113.7,81.6152 110.7,80.7152 110.7,82.5152" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="102.7" y="79.9059" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">44.00</text>
+<line x1="44.705" y1="74.8152" x2="44.705" y2="81.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="58.375" y1="74.8152" x2="58.375" y2="81.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="44.705" y1="81.6152" x2="58.375" y2="81.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="44.705,81.6152 41.705,80.7152 41.705,82.5152" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="58.375,81.6152 61.375,82.5152 61.375,80.7152" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="38.105" y1="81.6152" x2="44.705" y2="81.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="58.375" y1="81.6152" x2="64.975" y2="81.6152" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="51.54" y="79.9059" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">27.34</text>
+<path d="M 43.2000 121.7512 L 74.8000 121.7512 A 1.2000 1.2000 0 0 0 76.0000 120.5512 L 76.0000 100.5512 A 1.2000 1.2000 0 0 0 74.8000 99.3512 L 43.2000 99.3512 A 1.2000 1.2000 0 0 0 42.0000 100.5512 L 42.0000 120.5512 A 1.2000 1.2000 0 0 0 43.2000 121.7512 L 74.8000 121.7512 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="43.4" cy="120.3512" r="1.16" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="43.4" cy="120.3512" r="0.54" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="41" y1="120.3512" x2="45.8" y2="120.3512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="43.4" y1="122.7512" x2="43.4" y2="117.9512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="66.6" cy="120.3512" r="1.16" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="66.6" cy="120.3512" r="0.54" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="64.2" y1="120.3512" x2="69" y2="120.3512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.6" y1="122.7512" x2="66.6" y2="117.9512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="43.4" cy="100.7512" r="1.16" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="43.4" cy="100.7512" r="0.54" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="41" y1="100.7512" x2="45.8" y2="100.7512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="43.4" y1="103.1512" x2="43.4" y2="98.3512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="66.6" cy="100.7512" r="1.16" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="66.6" cy="100.7512" r="0.54" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="64.2" y1="100.7512" x2="69" y2="100.7512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.6" y1="103.1512" x2="66.6" y2="98.3512" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="43.4" cy="117.9524" r="0.6" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="41" y1="117.9524" x2="45.8" y2="117.9524" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="43.4" y1="120.3524" x2="43.4" y2="115.5524" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="66.6" cy="103.1496" r="0.6" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="64.2" y1="103.1496" x2="69" y2="103.1496" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.6" y1="105.5496" x2="66.6" y2="100.7496" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<rect x="44.84" y="99.7512" width="20.32" height="2" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="45.1356" y="119.3512" width="2.6724" height="2.928" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="68.688" y="114.474" width="8.496" height="6.3924" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="70.368" y="100.4896" width="6.528" height="4.9248" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="70.368" y="107.6872" width="6.528" height="4.896" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="44.028" y="109.8472" width="32" height="9.2" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<text x="46.028" y="117.0472" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="start" font-weight="bold">Acorn CLE-215+</text>
+<rect x="40" y="96.1152" width="39.2" height="29.4" fill="none" stroke="#005f5f" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="59.6" cy="110.8152" r="1.6" fill="#ffffff" stroke="#005f5f" stroke-width="0.25"/>
+<line x1="55.4" y1="110.8152" x2="63.8" y2="110.8152" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="59.6" y1="115.0152" x2="59.6" y2="106.6152" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="79.2" cy="96.1152" r="3.2" fill="#ffffff" stroke="#005f5f" stroke-width="0.25"/>
+<text x="79.2" y="97.3652" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#005f5f" text-anchor="middle" font-weight="bold">A</text>
+<rect x="42.028" y="100.9472" width="36" height="27" fill="none" stroke="#7a4a00" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="60.028" cy="114.4472" r="1.6" fill="#ffffff" stroke="#7a4a00" stroke-width="0.25"/>
+<line x1="55.828" y1="114.4472" x2="64.228" y2="114.4472" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="60.028" y1="118.6472" x2="60.028" y2="110.2472" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="42.028" cy="100.9472" r="3.2" fill="#ffffff" stroke="#7a4a00" stroke-width="0.25"/>
+<text x="42.028" y="102.1972" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a4a00" text-anchor="middle" font-weight="bold">B</text>
+<circle cx="42" cy="121.7512" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
+<path d="M 42.0 121.7511955803898 L 44.0 121.7511955803898 A 2.0 2.0 0 0 1 42.0 119.7511955803898 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 42.0 121.7511955803898 L 40.0 121.7511955803898 A 2.0 2.0 0 0 1 42.0 123.7511955803898 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30.0492" y="128.2512" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X0 Y0</text>
+<text x="58.375" y="16" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">END ELEVATION</text>
+<text x="113.7" y="16" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">FRONT ELEVATION</text>
+<text x="59.6" y="93.1152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PLAN, 1:2.5</text>
 <text x="243" y="18.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">FRAMES, AND Z ABOVE THE FRAME PLANE, mm</text>
 <line x1="243" y1="19.9" x2="405" y2="19.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <rect x="243" y="22.1" width="133.8328" height="5.5556" fill="#e6e6e6" stroke="#000000" stroke-width="0.25"/>
@@ -187,111 +210,118 @@
 <text x="266" y="95.3389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">LED, display or connector</text>
 <line x1="243" y1="98.6889" x2="263" y2="98.6889" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <text x="266" y="99.9389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Adjacent part or connector body</text>
-<line x1="243" y1="103.2889" x2="263" y2="103.2889" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<text x="266" y="104.5389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame A, the rectangle the picture must cover</text>
-<line x1="243" y1="107.8889" x2="263" y2="107.8889" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<text x="266" y="109.1389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame B, the rectangle the picture must cover</text>
-<line x1="243" y1="112.4889" x2="263" y2="112.4889" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="263,112.4889 260,111.5889 260,113.3889" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="266" y="113.7389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Dimension, extension and leader</text>
-<text x="24" y="136.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES</text>
-<line x1="24" y1="137.9" x2="125.5" y2="137.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="24" y="142.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
-<text x="30.5045" y="142.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The camera looks straight down. X and Y locate the optical</text>
-<text x="30.5045" y="147.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">axis in the subject&#x27;s plan frame; Z is the lens height above</text>
-<text x="30.5045" y="151.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the plane its target lies in. ASSUMED: Z is to the entrance</text>
-<text x="30.5045" y="156.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">pupil, which no vendor locates; set it from the lens face.</text>
-<text x="24" y="161.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
-<text x="30.5045" y="161.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">A frame is the smallest rectangle of the sensor&#x27;s own 4:3</text>
-<text x="30.5045" y="166.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">holding its target plus 5.00 mm all round; LONG says which</text>
-<text x="30.5045" y="170.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">way the camera is turned. It is the shape of the picture, not</text>
-<text x="30.5045" y="175.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">of the optics, so both lenses share it and differ only in Z.</text>
-<text x="24" y="180.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
-<text x="30.5045" y="180.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PLANE, which Z is measured from: A/B from the ACORN</text>
-<text x="30.5045" y="185.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">CARD&#x27;s top face, not the Pi&#x27;s -- nobody publishes how far the</text>
-<text x="30.5045" y="189.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">card stands above the Pi, so measure the stack. Set from the</text>
-<text x="30.5045" y="194.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pi&#x27;s face the camera sits too low, and the picture at the card</text>
-<text x="30.5045" y="198.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">loses the ends of it. A stand set h mm too low covers only (Z</text>
-<text x="30.5045" y="203.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">- h) / Z of what is drawn, so the error always loses the edges.</text>
-<text x="24" y="208.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="30.5045" y="208.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FOCUS: Raspberry Pi give the depth of field as &quot;Approx 1 m</text>
-<text x="30.5045" y="213.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">to infinity&quot;, so 1000 mm is the nearest this lens focuses.</text>
-<text x="30.5045" y="218.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Every height here is nearer than that, so a stock OV5647</text>
-<text x="30.5045" y="222.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">cannot focus on any of these boards. Use one whose lens</text>
-<text x="30.5045" y="227.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">focuses closer.</text>
-<text x="24" y="232.6082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
-<text x="30.5045" y="232.6082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">AUTOFOCUS: an autofocus OV5647 is a different part --</text>
-<text x="30.5045" y="237.135" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arducam&#x27;s B0176, declared 54 x 44 deg against the stock</text>
-<text x="30.5045" y="241.6617" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">lens&#x27;s 53.50 x 41.41, with a motorised lens and a close focus</text>
-<text x="30.5045" y="246.1885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">setting. Arducam publish no near limit and no lens height for</text>
-<text x="30.5045" y="250.7152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">it. Raspberry Pi&#x27;s focusable modules, other sensors, are</text>
-<text x="30.5045" y="255.242" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">given as &quot;Approx 10 cm to infinity&quot; and &quot;Approx 5 cm to</text>
-<text x="30.5045" y="259.7687" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">infinity&quot;.</text>
-<text x="133.5" y="136.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
-<line x1="133.5" y1="137.9" x2="235" y2="137.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="133.5" y="142.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
-<text x="140.0045" y="142.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The 120 deg lens&#x27;s declared pair is not self-consistent: 120</text>
-<text x="140.0045" y="147.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">across a 4:3 sensor implies 104.82 down it, not 90. Z is the</text>
-<text x="140.0045" y="151.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">greater of what the two ask for, so the picture runs OVER the</text>
-<text x="140.0045" y="156.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">rectangle -- A by 29.31 mm in X, B by 26.91 mm in X --</text>
-<text x="140.0045" y="160.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">which is still covered.</text>
-<text x="133.5" y="166.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="140.0045" y="166.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The &quot;65 deg&quot; name is the stock lens&#x27;s diagonal, which no</text>
-<text x="140.0045" y="170.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">vendor prints. DERIVED: 2 x atan(sqrt(3.76^2 + 2.74^2) / 2</text>
-<text x="140.0045" y="175.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">/ 3.60) = 65.74 deg from the image area, 64.42 from the</text>
-<text x="140.0045" y="179.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">pixel array.</text>
-<text x="133.5" y="185.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
-<text x="140.0045" y="185.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Quotes here are transliterated to ASCII: x for the</text>
-<text x="140.0045" y="189.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">multiplication sign, um for micro, infinity for its symbol. The</text>
-<text x="140.0045" y="194.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">cached pages carry them as printed.</text>
-<text x="133.5" y="199.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">9.</text>
-<text x="140.0045" y="199.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame A, Whole assembly: Pi 5 with a Waveshare PoE M.2</text>
-<text x="140.0045" y="204.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">HAT+ (B) and the Acorn seated in it; the HAT is the Pi&#x27;s own</text>
-<text x="140.0045" y="208.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">85 x 56 mm and its 2280 standoff reaches 88.00.</text>
-<text x="133.5" y="214.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">10.</text>
-<text x="140.0045" y="214.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame B, Acorn card: 23 x 80 mm: the M.2 specification&#x27;s</text>
-<text x="140.0045" y="219.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Type 2280 outline with SQRL&#x27;s own extra millimetre of width.</text>
-<text x="133.5" y="224.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">11.</text>
-<text x="140.0045" y="224.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The Acorn&#x27;s own LED positions are not published: SQRL</text>
-<text x="140.0045" y="229.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">issued no mechanical drawing and their site is gone, so</text>
-<text x="140.0045" y="233.6082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">frame B is the card, not its indicators. Its seated position and</text>
-<text x="140.0045" y="238.135" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the assembly&#x27;s far edge are accessories/parts.py&#x27;s, which</text>
-<text x="140.0045" y="242.6617" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">ACC-HAT-M2POE is drawn from too.</text>
-<text x="133.5" y="249.1885" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
-<line x1="133.5" y1="250.5885" x2="235" y2="250.5885" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="133.5" y="255.2885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
-<text x="140.0045" y="255.2885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board geometry: raspberry_pi/boards.py - Pi 5 outline and</text>
-<text x="140.0045" y="259.8152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">connectors; see RPI-5.</text>
-<text x="133.5" y="265.342" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
-<text x="140.0045" y="265.342" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PCI Express M.2 Specification: PCI-SIG, Revision 1.0, 1</text>
-<text x="140.0045" y="269.8687" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">November 2013 - Figure 13: Type 2280 is 22 x 80, both</text>
-<text x="140.0045" y="274.3955" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">+/-0.15.</text>
-<text x="243" y="136.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES (continued)</text>
-<line x1="243" y1="137.9" x2="405" y2="137.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="243" y="142.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
-<text x="249.5045" y="142.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">SQRL Acorn CLE-215+ product page:</text>
-<text x="249.5045" y="147.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://web.archive.org/web/2020/http://www.squirrelsresearch.com/acorn-cle-215-plus/ - Captured</text>
-<text x="249.5045" y="151.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2020; the site is gone. Quoted: &quot;it is one millimeter wider than the official specifications.&quot;</text>
-<text x="243" y="157.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="249.5045" y="157.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Waveshare PoE M.2 HAT+ (B) dimension drawing:</text>
-<text x="249.5045" y="161.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.waveshare.com/w/upload/d/d9/PoE-M.2-HAT-Plus-B-details-size.jpg - Annotated 85.00,</text>
-<text x="249.5045" y="166.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">56.00 and 3.00, &quot;Unit: mm&quot;: the 3.00 is the standoff past the board edge. It dimensions no height.</text>
-<text x="243" y="171.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
-<text x="249.5045" y="171.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi camera documentation:</text>
-<text x="249.5045" y="176.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://web.archive.org/web/20241230011811/https://www.raspberrypi.com/documentation/</text>
-<text x="249.5045" y="180.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">accessories/camera.html - Camera Module 1 column: the &quot;OmniVision OV5647&quot;, its &quot;2592 x 1944</text>
-<text x="249.5045" y="185.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">pixels&quot; at &quot;1.4 um x 1.4 um&quot;, &quot;3.76 x 2.74 mm&quot;, &quot;3.60 mm +/- 0.01&quot;, &quot;53.50 +/- 0.13 degrees&quot;,</text>
-<text x="249.5045" y="189.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">&quot;41.41 +/- 0.11 degrees&quot;, focus &quot;Fixed&quot;, &quot;Approx 1 m to infinity&quot;.</text>
-<text x="243" y="195.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
-<text x="249.5045" y="195.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arducam 5MP OV5647 documentation:</text>
-<text x="249.5045" y="199.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://docs.arducam.com/Raspberry-Pi-Camera/Native-camera/5MP-OV5647/ - Product catalogue:</text>
-<text x="249.5045" y="204.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">B0033 &quot;Stock Lens 54 (H) x 41 (V) Fixed Focus&quot;, B006604 &quot;120 (H) x 90 (V)&quot;, B0176 &quot;54(H)x44 (V)</text>
-<text x="249.5045" y="208.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Auto Focus&quot;.</text>
-<text x="243" y="214.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="249.5045" y="214.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arducam motorized focus camera:</text>
-<text x="249.5045" y="219.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://docs.arducam.com/Raspberry-Pi-Camera/Motorized-Focus-Camera/Motorized-Focus-Camera/</text>
-<text x="249.5045" y="223.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">- Quoted: &quot;you can understand it the same as autofocus&quot;; its OV5647 guide adds a voice-coil device</text>
-<text x="249.5045" y="228.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">tree line and a close-focus range.</text>
+<line x1="243" y1="103.2889" x2="263" y2="103.2889" stroke="#a00000" stroke-width="0.7" stroke-linecap="round"/>
+<text x="266" y="104.5389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame A&#x27;s target, on the plane Z is measured from</text>
+<line x1="243" y1="107.8889" x2="263" y2="107.8889" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round"/>
+<text x="266" y="109.1389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The 65 deg lens&#x27;s field of view, to frame A&#x27;s edges</text>
+<line x1="243" y1="112.4889" x2="263" y2="112.4889" stroke="#005f5f" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<text x="266" y="113.7389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame A, the rectangle the picture must cover</text>
+<line x1="243" y1="117.0889" x2="263" y2="117.0889" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<text x="266" y="118.3389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame B, the rectangle the picture must cover</text>
+<line x1="243" y1="121.6889" x2="263" y2="121.6889" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="263,121.6889 260,120.7889 260,122.5889" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="266" y="122.9389" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Dimension, extension and leader</text>
+<text x="89.2" y="92.6152" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES</text>
+<line x1="89.2" y1="94.0152" x2="235" y2="94.0152" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="89.2" y="98.7152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="95.7045" y="98.7152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">First angle; the end elevation is seen from the right. The camera, a Camera Module v1.3</text>
+<text x="95.7045" y="103.2419" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">from its own data, looks straight down, in a mode reading the whole sensor. Z is to its</text>
+<text x="95.7045" y="107.7687" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">entrance pupil, which nobody locates; ASSUMED behind the lens face by at most the</text>
+<text x="95.7045" y="112.2954" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">lens&#x27;s 5.20 mm, so set the FACE at Z and the picture is up to 5.3% larger, never smaller.</text>
+<text x="89.2" y="117.8222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="95.7045" y="117.8222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">A frame is the smallest rectangle of the sensor&#x27;s own 4:3 holding its target plus 5.00 mm</text>
+<text x="95.7045" y="122.3489" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">all round, turned whichever way needs the lower camera; LONG says which. The margin</text>
+<text x="95.7045" y="126.8757" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">is what absorbs where the stand ends up: 5.00 mm of lateral error, or a lean of 2.9 deg at</text>
+<text x="95.7045" y="131.4024" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">frame A&#x27;s Z, not both.</text>
+<text x="24" y="140.4472" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
+<line x1="24" y1="141.8472" x2="125.5" y2="141.8472" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="24" y="146.5472" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="30.5045" y="146.5472" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PLANE, which Z is measured from: A/B from the ACORN</text>
+<text x="30.5045" y="151.0739" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">CARD&#x27;s top face, not the Pi&#x27;s -- nobody publishes how far the</text>
+<text x="30.5045" y="155.6007" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">card stands above the Pi, so measure the stack. Set from the</text>
+<text x="30.5045" y="160.1274" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pi&#x27;s face the camera sits too low, and the picture at the card</text>
+<text x="30.5045" y="164.6542" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">loses the ends of it. A stand set h mm too low covers only (Z</text>
+<text x="30.5045" y="169.1809" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">- h) / Z of what is drawn, so the error always loses the edges.</text>
+<text x="24" y="174.7077" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="30.5045" y="174.7077" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FOCUS: Raspberry Pi give the depth of field as &quot;Approx 1 m</text>
+<text x="30.5045" y="179.2344" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">to infinity&quot;, so 1000 mm is the nearest this lens focuses.</text>
+<text x="30.5045" y="183.7612" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Every Z here is nearer, so on a stock OV5647 the board is</text>
+<text x="30.5045" y="188.2879" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">OUT OF FOCUS: at frame A&#x27;s Z a point spreads to 31 pixels,</text>
+<text x="30.5045" y="192.8147" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">about 1.1 mm on the board (DERIVED, thin lens ASSUMED</text>
+<text x="30.5045" y="197.3414" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">set at the 2 m that implies). Raspberry Pi&#x27;s focusable</text>
+<text x="30.5045" y="201.8682" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">modules, other sensors: &quot;Approx 10 cm to infinity&quot;, no Z here</text>
+<text x="30.5045" y="206.3949" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">inside it; &quot;Approx 5 cm to infinity&quot;, every Z here inside it. The</text>
+<text x="30.5045" y="210.9217" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">OV5647 that focuses is Arducam&#x27;s B0176, 54 x 44 deg.</text>
+<text x="30.5045" y="215.4484" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arducam publish no near limit and no lens height for it.</text>
+<text x="24" y="220.9752" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
+<text x="30.5045" y="220.9752" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The 120 deg lens&#x27;s declared pair is not self-consistent: 120</text>
+<text x="30.5045" y="225.5019" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">across a 4:3 sensor implies 104.82 down it, not 90. Z is the</text>
+<text x="30.5045" y="230.0287" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">greater of what the two ask for, so the picture runs OVER the</text>
+<text x="30.5045" y="234.5554" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">rectangle -- A by 29.31 mm in X, B by 26.91 mm in X --</text>
+<text x="30.5045" y="239.0822" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">which is still covered.</text>
+<text x="24" y="244.6089" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="30.5045" y="244.6089" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The &quot;65 deg&quot; name is the stock lens&#x27;s DIAGONAL, which no</text>
+<text x="30.5045" y="249.1357" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">vendor prints: 2 x atan(sqrt(3.76^2 + 2.74^2) / 2 / 3.60) =</text>
+<text x="30.5045" y="253.6624" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">65.74 deg from the image area, 64.42 from the pixel array.</text>
+<text x="30.5045" y="258.1892" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Every Z here is from the declared angle along each axis</text>
+<text x="30.5045" y="262.7159" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">instead. 65 deg across frame A&#x27;s long side would give Z 76.9</text>
+<text x="30.5045" y="267.2427" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">and lose 10.2 mm off each end of it.</text>
+<text x="24" y="272.7694" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="30.5045" y="272.7694" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Quotes are transliterated to ASCII: x, um and infinity for the</text>
+<text x="30.5045" y="277.2962" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">signs the cached pages print.</text>
+<text x="133.5" y="140.4472" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
+<line x1="133.5" y1="141.8472" x2="235" y2="141.8472" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="133.5" y="146.5472" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
+<text x="140.0045" y="146.5472" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame A, Whole assembly: Pi 5 with a Waveshare PoE M.2</text>
+<text x="140.0045" y="151.0739" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">HAT+ (B) and the Acorn seated in it; the HAT is the Pi&#x27;s own</text>
+<text x="140.0045" y="155.6007" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">85 x 56 mm and its 2280 standoff reaches 88.00.</text>
+<text x="133.5" y="161.1274" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">9.</text>
+<text x="140.0045" y="161.1274" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Frame B, Acorn card: 23 x 80 mm: the M.2 specification&#x27;s</text>
+<text x="140.0045" y="165.6542" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Type 2280 outline with SQRL&#x27;s own extra millimetre of width.</text>
+<text x="133.5" y="171.1809" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">10.</text>
+<text x="140.0045" y="171.1809" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The Acorn&#x27;s own LED positions are not published: SQRL</text>
+<text x="140.0045" y="175.7077" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">issued no mechanical drawing and their site is gone, so</text>
+<text x="140.0045" y="180.2344" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">frame B is the card, not its indicators. Its seated position and</text>
+<text x="140.0045" y="184.7612" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the assembly&#x27;s far edge are accessories/parts.py&#x27;s, which</text>
+<text x="140.0045" y="189.2879" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">ACC-HAT-M2POE is drawn from too.</text>
+<text x="133.5" y="195.8147" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
+<line x1="133.5" y1="197.2147" x2="235" y2="197.2147" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="133.5" y="201.9147" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="140.0045" y="201.9147" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board geometry: raspberry_pi/boards.py - Pi 5 outline and</text>
+<text x="140.0045" y="206.4414" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">connectors; see RPI-5.</text>
+<text x="133.5" y="211.9682" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="140.0045" y="211.9682" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PCI Express M.2 Specification: PCI-SIG, Revision 1.0, 1</text>
+<text x="140.0045" y="216.4949" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">November 2013 - Figure 13: Type 2280 is 22 x 80, both</text>
+<text x="140.0045" y="221.0217" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">+/-0.15.</text>
+<text x="133.5" y="226.5484" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="140.0045" y="226.5484" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">SQRL Acorn CLE-215+ product page:</text>
+<text x="140.0045" y="231.0752" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://web.archive.org/web/2020/http://</text>
+<text x="140.0045" y="235.6019" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">www.squirrelsresearch.com/acorn-cle-215-plus/ - Captured</text>
+<text x="140.0045" y="240.1287" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2020; the site is gone. Quoted: &quot;it is one millimeter wider</text>
+<text x="140.0045" y="244.6554" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">than the official specifications.&quot;</text>
+<text x="133.5" y="250.1822" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="140.0045" y="250.1822" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Waveshare PoE M.2 HAT+ (B) dimension drawing:</text>
+<text x="140.0045" y="254.7089" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.waveshare.com/w/upload/d/d9/</text>
+<text x="140.0045" y="259.2357" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE-M.2-HAT-Plus-B-details-size.jpg - Annotated 85.00, 56.00</text>
+<text x="140.0045" y="263.7624" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">and 3.00, &quot;Unit: mm&quot;: the 3.00 is the standoff past the board</text>
+<text x="140.0045" y="268.2892" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">edge. It dimensions no height.</text>
+<text x="243" y="170.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES (continued)</text>
+<line x1="243" y1="171.9" x2="405" y2="171.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="243" y="176.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
+<text x="249.5045" y="176.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi camera documentation:</text>
+<text x="249.5045" y="181.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://web.archive.org/web/20241230011811/https://www.raspberrypi.com/documentation/</text>
+<text x="249.5045" y="185.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">accessories/camera.html - Camera Module 1 column: OV5647, 2592 x 1944 at 1.4 um, image area</text>
+<text x="249.5045" y="190.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.76 x 2.74, 3.60 mm, 53.50 x 41.41 deg, &quot;Approx 1 m to infinity&quot;; the close limits of the other</text>
+<text x="249.5045" y="194.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">modules.</text>
+<text x="243" y="200.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="249.5045" y="200.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arducam 5MP OV5647 documentation:</text>
+<text x="249.5045" y="204.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://docs.arducam.com/Raspberry-Pi-Camera/Native-camera/5MP-OV5647/ - Product catalogue:</text>
+<text x="249.5045" y="209.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">B0033 &quot;Stock Lens 54 (H) x 41 (V) Fixed Focus&quot;, B006604 &quot;120 (H) x 90 (V)&quot;, B0176 &quot;54(H)x44 (V)</text>
+<text x="249.5045" y="213.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Auto Focus&quot;.</text>
+<text x="243" y="219.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="249.5045" y="219.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arducam motorized focus camera:</text>
+<text x="249.5045" y="223.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://docs.arducam.com/Raspberry-Pi-Camera/Motorized-Focus-Camera/Motorized-Focus-Camera/</text>
+<text x="249.5045" y="228.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">- Quoted: &quot;you can understand it the same as autofocus&quot;.</text>
 <rect x="243" y="237" width="165" height="48" fill="none" stroke="#000000" stroke-width="0.7"/>
 <line x1="243" y1="252" x2="408" y2="252" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <text x="245.5" y="245.8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="6.8587" fill="#000000" text-anchor="start" font-weight="bold">CAMERA OVER THE ACORN CLE-215+</text>
@@ -300,13 +330,13 @@
 <text x="244.6" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="284.25" y1="263" x2="284.25" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="285.85" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-323-g23d6079</text>
+<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-343-g4fd0390</text>
 <line x1="325.5" y1="263" x2="325.5" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="327.1" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="327.1" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>
 <line x1="366.75" y1="263" x2="366.75" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="368.35" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">SCALE</text>
-<text x="368.35" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">1:1</text>
+<text x="368.35" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">1:2, PLAN 1:2.5</text>
 <line x1="243" y1="263" x2="408" y2="263" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="244.6" y="266.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">SIZE</text>
 <text x="244.6" y="272.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">A3</text>
@@ -322,7 +352,13 @@
 <line x1="243" y1="274" x2="408" y2="274" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="244.6" y="277.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">SUBJECT</text>
 <text x="244.6" y="283.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">Acorn CLE-215+, Pi 5</text>
-<line x1="299.1" y1="285" x2="299.1" y2="274" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="300.7" y="277.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">GENERAL TOLERANCE</text>
-<text x="300.7" y="283.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">Pi 5 +/-0.20, card +/-0.20 DERIVED, Z DERIVED</text>
+<line x1="289.2" y1="285" x2="289.2" y2="274" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="290.8" y="277.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">GENERAL TOLERANCE</text>
+<text x="290.8" y="283.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">Pi 5 +/-0.20, card +/-0.20 DERIVED, Z DERIVED</text>
+<line x1="381.6" y1="285" x2="381.6" y2="274" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="383.2" y="277.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">PROJECTION</text>
+<line x1="387.98" y1="282.14" x2="401.62" y2="282.14" stroke="#666666" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<polygon points="389.22,281.396 394.18,280.652 394.18,283.628 389.22,282.884" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<circle cx="398.148" cy="282.14" r="1.488" fill="none" stroke="#000000" stroke-width="0.5"/>
+<circle cx="398.148" cy="282.14" r="0.744" fill="none" stroke="#000000" stroke-width="0.5"/>
 </svg>
