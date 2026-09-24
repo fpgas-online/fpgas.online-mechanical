@@ -68,7 +68,7 @@ are, and only the name is cut:
   them, has the set's prefix and its kind, `FPGA-LP`, and a one-row table,
   `LP_NAMES`, saying which board it clips onto: `FPGA-LP-ARTY`.
 - a camera sheet is named for its module, `RPICAM-3`, the lens sheet
-  `RPICAM-LENS`, and the four that put a camera over a subject are OVER and
+  `RPICAM-LENS`, and those that put a camera over a subject are OVER and
   one word for the subject, `RPICAM-OVER-ARTY`: a table, `RPICAM_NAMES`,
   since the stem says the subject in full.
 - the camera holders, a made part filed in a directory of their own like the
