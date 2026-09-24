@@ -19,9 +19,9 @@ it, so a new board is a new directory and does not disturb the others.
 |-----------|------------------------------|
 | [`tinytapeout/`](tinytapeout/README.md) | `TT-DB-*` -- Tiny Tapeout demo boards, one sheet per distinct geometry |
 | [`tinytapeout/mounting_plate/`](tinytapeout/mounting_plate/README.md) | `TT-MP-*` -- The plate every demo board revision bolts onto, and its drill templates |
-| [`tinytapeout/camera_holder/`](tinytapeout/camera_holder/README.md) | `TT-MP-CAMERA` -- A printed stand on the plate that holds a Camera Module v1.3 over whichever board is on it, with STEP solids and a DXF |
+| [`tinytapeout/camera_holder/`](tinytapeout/camera_holder/README.md) | `TT-MP-CAM65`, `TT-MP-CAM120` -- A printed stand on the plate that holds a Camera Module v1.3 over whichever board is on it, one per lens, with STEP solids and a DXF |
 | [`raspberry_pi/`](raspberry_pi/README.md) | `RPI-*` -- Pi 3B/3B+, 4B and 5, each with a Digilent Pmod HAT Adapter overlaid |
-| [`raspberry_pi_camera/`](raspberry_pi_camera/README.md) | `RPICAM-*` -- Camera Module 2 and Camera Module 3, with the lens module, its optical axis and the FFC connector marked; then where to put an OV5647 camera over the mounting plate, the Arty A7 and an Acorn: how high, in two elevations with the 65 degree lens's field of view drawn, and where, with a 120 degree lens's heights beside it |
+| [`raspberry_pi_camera/`](raspberry_pi_camera/README.md) | `RPICAM-*` -- Camera Module 2 and Camera Module 3, with the lens module, its optical axis and the FFC connector marked; the OV5647's stock, autofocus and 120 degree lenses, every figure declared and derived, and their focus; then where to put an OV5647 camera over the mounting plate, the Arty A7 and an Acorn: how high, in two elevations drawing both lenses' fields of view, whether it is in focus there, and where |
 | [`fpga/`](fpga/README.md) | `FPGA-*` -- Digilent Arty A7, ULX3S, TUL PYNQ-Z2, ButterStick, the Icepi Zero, the Cynthion, the Digilent Zybo Z7 and the Avnet Ultra96-V2, with Pmod, USB, Ethernet and LEDs marked |
 | [`fpga/light_pipe/`](fpga/light_pipe/README.md) | `FPGA-LP-ARTY` -- A printed clip that brings the Arty A7's Ethernet LEDs, which face forwards, round to a face you can see from above |
 | [`accessories/`](accessories/README.md) | `ACC-*` -- Pmod HAT Adapter, two PoE splitters as envelope drawings, the Raspmod, with [a comparison of the two Pi-to-Pmod adapters](accessories/raspmod-vs-pmod-hat.md), and an Acorn CLE-215+ in a Waveshare PoE M.2 HAT+ on a Pi 5 |
@@ -67,13 +67,14 @@ are, and only the name is cut:
 - the light pipe, a made part filed beside the FPGA boards and bound with
   them, has the set's prefix and its kind, `FPGA-LP`, and a one-row table,
   `LP_NAMES`, saying which board it clips onto: `FPGA-LP-ARTY`.
-- a camera sheet is named for its module, `RPICAM-3`, and the four that put
-  a camera over a subject are OVER and one word for the subject,
-  `RPICAM-OVER-ARTY`: a table, `RPICAM_NAMES`, since the stem says the
-  subject in full.
-- the camera holder, a made part filed in a directory of its own like the
-  light pipe, takes the plate's prefix, since it bolts through the plate's
-  own fixings, and one word from `HOLDER_NAMES`: `TT-MP-CAMERA`.
+- a camera sheet is named for its module, `RPICAM-3`, the lens sheet
+  `RPICAM-LENS`, and the four that put a camera over a subject are OVER and
+  one word for the subject, `RPICAM-OVER-ARTY`: a table, `RPICAM_NAMES`,
+  since the stem says the subject in full.
+- the camera holders, a made part filed in a directory of their own like the
+  light pipe, take the plate's prefix, since they bolt through the plate's
+  own fixings, and CAM and the lens's angle from `HOLDER_NAMES`:
+  `TT-MP-CAM65` and `TT-MP-CAM120`.
 
 Nothing is numbered. A number is a position in a list, so it depends on what
 else is in the list: two branches each adding a board sheet gave it the same
