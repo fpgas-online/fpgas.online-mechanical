@@ -19,8 +19,9 @@ it, so a new board is a new directory and does not disturb the others.
 |-----------|------------------------------|
 | [`tinytapeout/`](tinytapeout/README.md) | `TT-DB-*` -- Tiny Tapeout demo boards, one sheet per distinct geometry |
 | [`tinytapeout/mounting_plate/`](tinytapeout/mounting_plate/README.md) | `TT-MP-*` -- The plate every demo board revision bolts onto, and its drill templates |
+| [`tinytapeout/camera_holder/`](tinytapeout/camera_holder/README.md) | `TT-MP-CAMERA` -- A printed stand on the plate that holds a Camera Module v1.3 over whichever board is on it, with STEP solids and a DXF |
 | [`raspberry_pi/`](raspberry_pi/README.md) | `RPI-*` -- Pi 3B/3B+, 4B and 5, each with a Digilent Pmod HAT Adapter overlaid |
-| [`raspberry_pi_camera/`](raspberry_pi_camera/README.md) | `RPICAM-*` -- Camera Module 2 and Camera Module 3, with the lens module, its optical axis and the FFC connector marked; then where to put an OV5647 camera over the mounting plate, the Arty A7 and an Acorn, for a 65 and a 120 degree lens |
+| [`raspberry_pi_camera/`](raspberry_pi_camera/README.md) | `RPICAM-*` -- Camera Module 2 and Camera Module 3, with the lens module, its optical axis and the FFC connector marked; then where to put an OV5647 camera over the mounting plate, the Arty A7 and an Acorn: how high, in two elevations with the 65 degree lens's field of view drawn, and where, with a 120 degree lens's heights beside it |
 | [`fpga/`](fpga/README.md) | `FPGA-*` -- Digilent Arty A7, ULX3S, TUL PYNQ-Z2, ButterStick, the Icepi Zero, the Cynthion, the Digilent Zybo Z7 and the Avnet Ultra96-V2, with Pmod, USB, Ethernet and LEDs marked |
 | [`fpga/light_pipe/`](fpga/light_pipe/README.md) | `FPGA-LP-ARTY` -- A printed clip that brings the Arty A7's Ethernet LEDs, which face forwards, round to a face you can see from above |
 | [`accessories/`](accessories/README.md) | `ACC-*` -- Pmod HAT Adapter, two PoE splitters as envelope drawings, the Raspmod, with [a comparison of the two Pi-to-Pmod adapters](accessories/raspmod-vs-pmod-hat.md), and an Acorn CLE-215+ in a Waveshare PoE M.2 HAT+ on a Pi 5 |
@@ -70,6 +71,9 @@ are, and only the name is cut:
   a camera over a subject are OVER and one word for the subject,
   `RPICAM-OVER-ARTY`: a table, `RPICAM_NAMES`, since the stem says the
   subject in full.
+- the camera holder, a made part filed in a directory of its own like the
+  light pipe, takes the plate's prefix, since it bolts through the plate's
+  own fixings, and one word from `HOLDER_NAMES`: `TT-MP-CAMERA`.
 
 Nothing is numbered. A number is a position in a list, so it depends on what
 else is in the list: two branches each adding a board sheet gave it the same
@@ -316,7 +320,7 @@ make check     # render every sheet, refresh the grids, then run the checks
 ```
 
 Rebuilding is deterministic, and that is checked rather than hoped for: three
-full `make clean && make diagrams` cycles produce all 105 output files
+full `make clean && make diagrams` cycles produced every output file
 byte-identical, so `git status` is silent after a rebuild unless a drawing
 actually changed. (On a branch that has added a sheet, that silence returns
 only once the whole set has been restamped with the new `VERSION`, which is
@@ -335,13 +339,14 @@ never answered the question a reader actually has, which is which version of
 the data the drawing was made from. A `+` on the end means it was rendered
 with uncommitted changes.
 
-Nine checks run over the output. The eight that predate the camera position
-sheets have each caught a real defect, from text colliding on a sheet to a
-mounting hole no M3 screw actually fits. The ninth is newer than the sheets
-it checks and has caught nothing yet: it reads back the vendor pages those
-sheets quote their optics from, re-derives Raspberry Pi's own declared field
-of view from their own focal length and pixel count, and proves every camera
-frame holds its target at the height printed.
+Every check run over the output that predates the camera position
+sheets has caught a real defect, from text colliding on a sheet to a
+mounting hole no M3 screw actually fits. The two newest have caught nothing
+yet: one reads back the vendor pages the camera position sheets quote their
+optics from, re-derives Raspberry Pi's own declared field of view from their
+own focal length and pixel count, and proves every camera frame holds its
+target at the height printed; the other proves the camera holder puts the
+lens there and fouls nothing on any board.
 [`tools/README.md`](tools/README.md) says what each one does and what it
 found.
 

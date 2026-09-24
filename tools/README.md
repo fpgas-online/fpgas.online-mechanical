@@ -41,14 +41,16 @@ The extractors are not here. Each lives with its subject:
 [`fpga/light_pipe/design.py`](../fpga/light_pipe/README.md),
 [`accessories/extract.py`](../accessories/README.md), and
 [`tinytapeout/mounting_plate/design.py`](../tinytapeout/mounting_plate/README.md).
+The camera holder has no extractor: [`tinytapeout/camera_holder/holder.py`](../tinytapeout/camera_holder/README.md)
+is derived at import from the modules it is built on.
 
 ## Checks
 
 `make check` runs all but `crosscheck_gerber.py`, which needs network. Each of
 the ones listed below has caught a real defect.
 
-Three more are specific to one family or one made part and live with it, a
-`verify.py` each. None is in that list, and for different reasons:
+Some checks are specific to one family or one made part and live with it,
+a `verify.py` each. None is in that list, and for different reasons:
 
 - [`tinytapeout/mounting_plate/verify.py`](../tinytapeout/mounting_plate/README.md)
   proves the finished plate accepts every demo board revision, with a real M3
@@ -57,6 +59,12 @@ Three more are specific to one family or one made part and live with it, a
 - [`fpga/light_pipe/verify.py`](../fpga/light_pipe/README.md) proves the cable
   still fits, the pipes see the LED windows, and the jack's own springs hold
   the part on.
+- [`tinytapeout/camera_holder/verify.py`](../tinytapeout/camera_holder/README.md)
+  proves the camera holder puts the lens where the camera position sheet
+  says it has to be, that every revision's whole board is then in the
+  picture with none of it hidden, that the holder touches no board,
+  standoff or cable, and that every fastener fits.  Newer than anything it
+  could have caught.
 - [`raspberry_pi_camera/verify.py`](../raspberry_pi_camera/README.md) has not
   caught one yet -- it is newer than the sheets it checks. It proves that
   every figure quoted in `raspberry_pi_camera/optics.py` is in the vendor page
@@ -67,8 +75,11 @@ Three more are specific to one family or one made part and live with it, a
   say it does; that every frame is the smallest 4:3 rectangle holding its
   target plus the stated margin, and that both declared angles reach it at the
   height printed; that a target whose plane is not the subject's own top face
-  says so; and that the focus verdict each sheet prints is the one the
-  arithmetic gives.
+  says so; that the focus verdict each sheet prints is the one the
+  arithmetic gives; and that what the elevations draw is right -- the angle
+  each labels lies along its axis, the camera is turned the way that needs
+  it lower, and the figures the notes derive come out the same by another
+  route.
 
 - **`check_sheets.py`** re-reads the generated SVGs, recomputes every text
   bounding box from the same font metrics the layout used, and reports text
