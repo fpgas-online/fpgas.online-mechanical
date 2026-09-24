@@ -292,6 +292,19 @@ Each thumbnail links to the PDF. The same sheet is also there as SVG.
 </tr>
 </table>
 
+### Camera holder
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="tinytapeout/camera_holder/output/tt-camera-holder.pdf"><img src="tinytapeout/camera_holder/output/previews/tt-camera-holder.png" width="270" alt="TT-MP-CAMERA Camera Holder, TT Mounting Plate"></a><br>
+<b>TT-MP-CAMERA</b> Camera Holder, TT Mounting Plate<br>Holds a Camera Module over every demo board revision
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
+
 <!-- sheets:end -->
 
 ## Printing at true size
