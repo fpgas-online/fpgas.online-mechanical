@@ -185,7 +185,7 @@
 <circle cx="91.7333" cy="111.6588" r="3.2" fill="#ffffff" stroke="#005f5f" stroke-width="0.25"/>
 <text x="91.7333" y="112.9088" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#005f5f" text-anchor="middle" font-weight="bold">A</text>
 <rect x="45.4607" y="140.8258" width="13.072" height="9.804" fill="none" stroke="#7a4a00" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<circle cx="51.9967" cy="145.7278" r="1.6" fill="#ffffff" stroke="#7a4a00" stroke-width="0.25"/>
+<circle cx="51.9967" cy="145.7278" r="1.6" fill="none" stroke="#7a4a00" stroke-width="0.25"/>
 <line x1="47.7967" y1="145.7278" x2="56.1967" y2="145.7278" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="51.9967" y1="149.9278" x2="51.9967" y2="141.5278" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round"/>
 <circle cx="58.5327" cy="140.8258" r="3.2" fill="#ffffff" stroke="#7a4a00" stroke-width="0.25"/>
@@ -413,7 +413,7 @@
 <text x="244.6" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="284.25" y1="263" x2="284.25" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="285.85" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-352-g967eb38</text>
+<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-461-g1cb9be3</text>
 <line x1="325.5" y1="263" x2="325.5" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="327.1" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="327.1" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>
