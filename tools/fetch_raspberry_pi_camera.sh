@@ -159,3 +159,9 @@ fetch_optics \
 fetch_optics \
   'https://web.archive.org/web/20250810012231/https://thepihut.com/products/raspberry-pi-camera-board-fisheye-160-lens-5mp' \
   pihut-fisheye-160.html
+# Raspberry Pi's own post on turning the Camera Module's glued lens in to
+# focus close.  It gives no distance; the sheets' close limit for a v1.3 so
+# turned is the user's own observation, and say so.
+fetch_optics \
+  'https://web.archive.org/web/20250819072009/https://www.raspberrypi.com/news/macro-photography-with-the-camera-board/' \
+  raspberry-pi-macro-photography.html

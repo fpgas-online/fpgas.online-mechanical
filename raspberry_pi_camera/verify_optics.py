@@ -154,6 +154,13 @@ QUOTES = {
     "waveshare-rpi-camera-g-wiki.html": [
         "Approximately 10cm to infinity",
     ],
+    # Raspberry Pi's own word that the v1.3's lens turns and focuses closer,
+    # which gives no distance: the close limit used for it is the user's.
+    "raspberry-pi-macro-photography.html": [
+        "The lens is attached to the rest of the unit by a screw thread",
+        "screw it out so that the lens is as far from the sensor as you can "
+        "get it",
+    ],
     "pihut-fisheye-160.html": [
         "Aperture (F): 2.35",
         "Diagonal angle: 160 degree Horizontal angle: 120 degree",
@@ -473,7 +480,48 @@ def check_focus() -> int:
                       f"{letter} {lens.short:>3} Z {p.z:6.1f} against "
                       f"{lens.near:5.0f}: "
                       f"{'OUT OF RANGE' if truth else 'in range'}{extra}")
+    bad += check_variants()
     print()
+    return bad
+
+
+def check_variants() -> int:
+    """Every variant's close limit against its own words, and its height.
+
+    The close limit is read back out of the quote, so a figure typed beside
+    it cannot drift from it.  The height in focus is checked by the thin
+    lens directly: focused at Z, a lens covers 2 (Z - f) tan(A/2) on each
+    axis, which has to reach the frame on both, exactly on one where the
+    field of view sets the height, and Z is never below the close limit.
+    """
+    bad = 0
+    print("Focus per variant: the lowest Z framed and in focus")
+    for v in optics.FOCUS_VARIANTS:
+        m = re.search(r"(\d+) ?(m|cm|mm) to infinity", v.quote)
+        said = float(m.group(1)) * {"m": 1000, "cm": 10, "mm": 1}[m.group(2)]
+        ok = abs(said - v.near) < 1e-9
+        bad += not ok
+        print(f"   {'ok  ' if ok else 'FAIL'} {v.module:<34} "
+              f"\"{v.quote}\" is {v.near:.0f} mm ({v.basis})")
+    for subject in subjects().values():
+        for letter, frame in zip("AB", subject.frames()):
+            for v in optics.FOCUS_VARIANTS:
+                lens, f = v.lens, v.lens.focal_length
+                z = optics.in_focus_z(frame, v)
+                along_h = frame.width if frame.long_axis == "X" \
+                    else frame.height
+                along_v = frame.height if frame.long_axis == "X" \
+                    else frame.width
+                cover_h = 2 * (z - f) * math.tan(math.radians(lens.fov_h / 2))
+                cover_v = 2 * (z - f) * math.tan(math.radians(lens.fov_v / 2))
+                spare = min(cover_h - along_h, cover_v - along_v)
+                ok = (spare >= -EPS and z >= v.near - EPS
+                      and (abs(spare) < 1e-6 or abs(z - v.near) < 1e-9))
+                bad += not ok
+                print(f"   {'ok  ' if ok else 'FAIL'} {subject.key:<20} "
+                      f"{letter} {v.key:<10} Z {z:7.1f}: "
+                      f"{'close limit' if z == v.near else 'field of view'}"
+                      f" sets it")
     return bad
 
 

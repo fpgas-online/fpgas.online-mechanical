@@ -31,6 +31,10 @@ Focus is the other half.  Every lens carries the near end of its declared
 focus range, and the depth of field figures are DERIVED from its focal
 length and F number at a circle of confusion of two pixels, with every
 figure that is not published marked as derived or assumed where it is set.
+How close a camera focuses is the module's, not the lens's: the v1.3 as
+sold and with its lens turned in by hand, an adjustable-lens module and a
+motorised one each have their own close limit, each from the module it is
+published for; see :data:`FOCUS_VARIANTS`.
 
 Coordinates
 -----------
@@ -723,6 +727,119 @@ def near_limits() -> list[tuple[str, float]]:
             raise SystemExit(f"cannot read a near limit out of {quote!r}")
         out.append((quote, float(cm.group(1)) * 10))
     return out
+
+
+# ---------------------------------------------------------------------------
+# Focus, per variant of the camera
+# ---------------------------------------------------------------------------
+#
+# A Lens above is a field of view.  What a camera can focus on is a property
+# of the module, and the OV5647 is sold three ways that matter here: the
+# Camera Module v1.3, fixed and set far, whose glued lens can be broken free
+# and turned in by hand; modules with an adjustable lens, turned by hand by
+# design; and modules with a motorised lens, a voice coil and its driver on
+# the I2C bus, focused by software.  Each has its own close limit, and each
+# figure below belongs to the module named beside it, not to its class.
+
+RPI_MACRO_BLOG = Source(
+    label="Raspberry Pi blog, Liz Upton, 28 June 2013, macro photography "
+          "with the camera board",
+    ref="https://web.archive.org/web/20250819072009/https://www.raspberrypi."
+        "com/news/macro-photography-with-the-camera-board/",
+    note='"The lens is attached to the rest of the unit by a screw thread"; '
+         '"screw it out so that the lens is as far from the sensor as you can '
+         'get it". No distance.',
+)
+
+#: What the user, who has these cameras on the bench, says the v1.3 does.
+#: Not published anywhere found: Raspberry Pi's own post says the lens turns
+#: and focuses close, and gives no distance.
+USER_V13 = Source(
+    label="The user's own observation, 3 October 2026",
+    ref="not published",
+    note='The Camera Module v1.3 "focuses from roughly 10 cm to infinity" '
+         "with its glued lens twisted by hand.",
+)
+
+
+@dataclass(frozen=True)
+class FocusVariant:
+    """One way an OV5647 module is sold, and how close it can focus.
+
+    ``module`` is the product the figure belongs to, ``near`` its close
+    limit in millimetres and ``quote`` the words it is read from; ``basis``
+    is DECLARED for a vendor's figure and OBSERVED for the user's own.
+    ``lens`` is whose field of view frames the subject, and ``lens_basis``
+    says whether that is the module's own or ASSUMED.
+    """
+
+    key: str
+    kind: str
+    variant: str
+    module: str
+    near: float
+    quote: str
+    basis: str
+    lens: Lens
+    lens_basis: str
+    source: Source
+
+
+#: Every variant a height in focus is given for, in the order the sheets
+#: list them.  The adjustable row's figure is the one adjustable OV5647
+#: whose close limit any vendor publishes: Waveshare's RPi Camera (G), a
+#: fisheye.  Their (B) and (I), also "Manual-Focus" OV5647s, print no focus
+#: distance.  Its height is worked with the stock lens's angles, ASSUMED, as
+#: the module it stands in for is a Camera Module v1 sized one of unknown
+#: angle; where the close limit sets the height, which it does wherever it
+#: is above the field of view's, the angle does not enter.
+FOCUS_VARIANTS = (
+    FocusVariant("v13", "fixed", "v1.3 as sold, fixed",
+                 "Raspberry Pi Camera Module v1.3", LENS_65.near,
+                 LENS_65.near_quote, "DECLARED", LENS_65, "own", RPI_DOC),
+    FocusVariant("v13-turned", "fixed", "v1.3, lens turned in",
+                 "the user's own v1.3", 100.0, "roughly 10 cm to infinity",
+                 "OBSERVED", LENS_65, "own", USER_V13),
+    FocusVariant("manual", "adjustable", "adjustable lens",
+                 "Waveshare RPi Camera (G)", 100.0,
+                 "Approximately 10cm to infinity", "DECLARED", LENS_65,
+                 "ASSUMED", WAVESHARE_G),
+    FocusVariant("af", "motorised", "motorised, voice coil",
+                 "Arducam B0176", AUTOFOCUS.near, AUTOFOCUS.near_quote,
+                 "DECLARED", AUTOFOCUS, "own", UCTRONICS_B0176),
+    FocusVariant("af-b0121", "motorised", "motorised, voice coil",
+                 "Arducam B0121", 40.0, "4 cm to infinity", "DECLARED",
+                 AUTOFOCUS, "own", ARDUCAM_B0121),
+    FocusVariant("wide", "fixed", "120 deg as sold, fixed",
+                 "Arducam B006604", LENS_120.near, LENS_120.near_quote,
+                 "DECLARED", LENS_120, "own", ARDUCAM_B006604),
+)
+
+
+def framed_in_focus(frame: Frame, lens: Lens) -> float:
+    """The lowest Z that frames *frame* with *lens* focused at that Z.
+
+    A lens focused at a distance s stands v = f s / (s - f) from the sensor,
+    further than f, so it covers less than the pinhole model at f gives:
+    s (sensor / v) = (s - f) (sensor / f), which is the pinhole's cover at s
+    - f.  The height that frames the subject in focus is therefore the
+    field-of-view height plus f.  DERIVED, thin lens.  The declared angles
+    are taken to be the lens's at infinity.
+    """
+    return place(frame, lens).z + lens.focal_length
+
+
+def in_focus_z(frame: Frame, v: FocusVariant) -> float:
+    """The lowest Z at which variant *v* both frames *frame* and is in focus.
+
+    The higher of the field-of-view height, focused there, and the module's
+    close limit: raising the camera only grows the picture, so above the
+    framing height the close limit is all that can push it up.  Z is to the
+    entrance pupil as on every position sheet; no vendor says whether its
+    close limit is from the lens face, the pupil or the sensor, which are
+    within a few millimetres of each other on these modules.
+    """
+    return max(framed_in_focus(frame, v.lens), v.near)
 
 # ---------------------------------------------------------------------------
 # Framing
