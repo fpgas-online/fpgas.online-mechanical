@@ -544,10 +544,13 @@ def _dimension_front(c: Canvas, v: View, r: Rect) -> None:
     # The skirts' own span goes below the view: three dimensions above it
     # want thirty millimetres of paper that the notes band needs more.  Five
     # millimetres down clears the plan's caption, which sits three and a half
-    # above the plan.
+    # above the plan.  Its value is written over the left skirt's half, not
+    # the middle: the middle is under the Y0 Z0 marker, whose circle cut into
+    # the digits.
     dims.linear(c, v.pt(-A.SKIRT_Y0, A.SKIRT_Z0), v.pt(A.SKIRT_Y0, A.SKIRT_Z0),
                 r.y - 5.0 - v.y(A.SKIRT_Z0), horizontal=True,
-                value=2 * A.SKIRT_Y0, ext_start=r.y - 1.5)
+                value=2 * A.SKIRT_Y0, ext_start=r.y - 1.5,
+                text_at=v.x(-A.SKIRT_Y0 / 2))
     dims.linear(c, v.pt(A.ROOF_Y1, A.SKIRT_Z0), v.pt(A.ROOF_Y1, A.CHEEK_Z1),
                 7.0, horizontal=False, value=A.CHEEK_Z1 - A.SKIRT_Z0)
     # Beside the marker, not under it: under it is where the skirts' span is
@@ -641,7 +644,7 @@ def _dimension_section(c: Canvas, v: View, r: Rect) -> None:
         (v.pt(0.0, A.APERTURE_Z1),
          f"{A.CHEEK_Z0 - A.APERTURE_Z1:.2f} clear of the plug", {}),
         (v.pt(0.5, A.SHIELD_H),
-         f"{A.ROOF_Z0 - A.SHIELD_H - A.BEL_TOL / 2:.2f} clear of the shield "
+         f"{A.ROOF_Z0 - A.SHIELD_H - A.BEL_TOL:.2f} clear of the shield "
          "at MMC", {}),
         (v.pt(0.3, (A.WINDOW_Z0 + A.WINDOW_Z1) / 2),
          f"LED window in {A.JACK_DESIGNATOR}", {"colour": style.C_HIGHLIGHT}),
@@ -666,12 +669,15 @@ def _dimension_section(c: Canvas, v: View, r: Rect) -> None:
                       label_dy=-5.2)
 
 
-#: The cutting plane's ends: how far past the part each runs, and the
-#: length of the wide stroke that marks it (ISO 128-44: a narrow chain line,
-#: wide at its ends), and of the arrow's shaft across it.
-CUT_PAST = 2.5
+#: The cutting plane's ends: the length of the wide stroke that marks each
+#: (ISO 128-44: a narrow chain line, wide at its ends), and of the arrow's
+#: shaft across it.  The wide strokes are outside the view, clear of its
+#: outline by the gap an extension line leaves, so each end runs that far
+#: past the part; the narrow line joins them across the view.  At 2.5 past
+#: with a 4.0 stroke, the stroke ran 1.5 into the plan across its outline.
 CUT_END = 4.0
 CUT_SHAFT = 5.0
+CUT_PAST = style.EXT_GAP + CUT_END
 
 
 def _section_marks(c: Canvas, plan: View, r: Rect) -> None:
@@ -680,7 +686,9 @@ def _section_marks(c: Canvas, plan: View, r: Rect) -> None:
     The plane is the right-hand bore's axis, X-Z, so in the plan it is a line
     up the sheet at Y = BORE_Y.  The section looks inboard, from +Y towards
     -Y, so each end carries an arrow across the line pointing left, the
-    direction of viewing, with its letter at the arrow.  Only the plan
+    direction of viewing, with its letter beyond the arrowhead, level with
+    the shaft.  Not above the top arrow: with the wide strokes moved out of
+    the view, a letter there met the skirts' span dimensioned above.  Only the plan
     carries it: the plan is where the plane passes through the part from
     back to front, and the elevation's ends would land on its stack of width
     dimensions and among the jack's phantom lines.
@@ -689,12 +697,13 @@ def _section_marks(c: Canvas, plan: View, r: Rect) -> None:
     top, bottom = r.y1 + CUT_PAST, r.y - CUT_PAST
     c.line(x, bottom + CUT_END, x, top - CUT_END, w=style.W_CENTRE,
            colour=style.C_DIM, dash=style.D_CENTRE)
-    for end, inward, letter_dy in ((top, -1, 1.2),
-                                   (bottom, 1, -1.2 - style.T_LABEL)):
+    for end, inward in ((top, -1), (bottom, 1)):
         c.line(x, end, x, end + inward * CUT_END, w=style.W_OUTLINE,
                colour=style.C_DIM)
         c.line(x, end, x - CUT_SHAFT + style.ARROW_LEN, end, w=style.W_THIN,
                colour=style.C_DIM)
         c.arrow(x - CUT_SHAFT, end, 180, colour=style.C_DIM)
-        c.text(x - CUT_SHAFT / 2, end + letter_dy, "A", size=style.T_LABEL,
-               colour=style.C_DIM, bold=True, anchor="middle")
+        c.text(x - CUT_SHAFT - style.DIM_TEXT_GAP,
+               end - style.text_height(style.T_LABEL) / 2, "A",
+               size=style.T_LABEL, colour=style.C_DIM, bold=True,
+               anchor="end")
