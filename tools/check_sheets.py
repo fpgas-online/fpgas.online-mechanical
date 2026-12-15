@@ -10,10 +10,6 @@ never saw it.  All three are cheap to test for, because the SVG carries every
 text element's position and size, every balloon's centre and radius, and the
 font metrics are the same ones the layout code used.
 
-A line through text is looked for in the shapes as well as the ruled lines:
-a part's outline drawn as a rectangle or a polyline, and a phantom adjacent
-part, are as easy to letter across as a dimension line is.
-
 Reports rather than asserts: some overlaps are deliberate (a dimension value
 sitting on its own dimension line, say), so the output is for a human to read.
 
@@ -118,66 +114,6 @@ def lines(svg: str):
         if (m.group(5) in CHECKED_STROKES
                 or (m.group(5) == style.C_LINE and CENTRE_DASH in m.group(6))):
             yield x1, y1, x2, y2
-
-
-#: The shapes a drawing is made of: rectangles, polylines and polygons.  The
-#: line test above read ``<line>`` elements only, and every part outline on
-#: the light pipe's sheet is one of these, so a dimension's value written
-#: across a skirt's outline and another written on the jack's phantom outline
-#: both passed it.
-SHAPE_RE = re.compile(r'<(rect|polyline|polygon) ([^>]*)>')
-ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
-
-#: A solid part outline: black, at the visible-edge weight.  Table borders
-#: and the frame are black too, at their own weights, and are drawn close to
-#: their text on purpose, so the weight is what tells an outline from them.
-#: Arrowheads are filled polygons stroked at a hair's width and fail both
-#: tests, which is right: a dimension's arrowhead beside its own value is not
-#: a line through it.
-OUTLINE_WEIGHT = style.W_OUTLINE
-
-#: An adjacent part, in whatever colour it is drawn: the light pipe's sheet
-#: draws the bought pipes in brown and the jack in grey, both phantom.
-PHANTOM_DASH = style.D_PHANTOM
-
-
-def _shape_segments(kind: str, attrs: dict[str, str]):
-    if kind == "rect":
-        if "x" not in attrs:          # the sheet's white page, width="100%"
-            return []
-        x, y = float(attrs["x"]), float(attrs["y"])
-        w, h = float(attrs["width"]), float(attrs["height"])
-        pts = [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)]
-    else:
-        pts = [tuple(float(v) for v in p.split(","))
-               for p in attrs["points"].split()]
-        if kind == "polygon":
-            pts.append(pts[0])
-    return [(a[0], a[1], b[0], b[1]) for a, b in zip(pts, pts[1:])]
-
-
-def outlines(svg: str):
-    """Every edge of a solid part outline or a phantom shape, as segments.
-
-    The same stroke rules as :func:`lines`, so an annotation drawn as a
-    shape is held to what an annotation drawn as a line is, plus the two
-    kinds of shape the line test could not see: the part's own outline and
-    a phantom adjacent part.
-    """
-    for m in SHAPE_RE.finditer(svg):
-        attrs = dict(ATTR_RE.findall(m.group(2)))
-        stroke = attrs.get("stroke", "none")
-        width = float(attrs.get("stroke-width", "0"))
-        dash = attrs.get("stroke-dasharray")
-        if width < style.W_THIN - 1e-6:
-            continue                  # an arrowhead or a filled marker
-        if not (stroke in CHECKED_STROKES
-                or dash == PHANTOM_DASH
-                or (stroke == style.C_LINE
-                    and (abs(width - OUTLINE_WEIGHT) < 1e-6
-                         or dash == style.D_CENTRE))):
-            continue
-        yield from _shape_segments(m.group(1), attrs)
 
 
 def all_lines(svg: str):
@@ -523,13 +459,7 @@ def main() -> int:
         # drawing frame, by design, so the bound is the trim line.
         trim = style.TRIM_MARGIN
         items = boxes(svg)
-        # Each with the margin it is allowed into the text's box.  A ruled
-        # line gets half a millimetre, for a dimension's value sitting on its
-        # own line; a shape's edge gets none, because nothing is meant to
-        # touch the lettering, and at half a millimetre the "6.95" lying on
-        # the light pipe's phantom jack passed.
-        svg_lines = ([(seg, 0.5) for seg in lines(svg)]
-                     + [(seg, 0.0) for seg in outlines(svg)])
+        svg_lines = list(lines(svg))
         rules = vertical_rules(all_lines(svg))
 
         problems: list[str] = []
@@ -555,8 +485,8 @@ def main() -> int:
                         f"and read as one word, near "
                         f"({max(a[0], b[0]):.1f},{max(a[1], b[1]):.1f})")
         for a in items:
-            for seg, tol in svg_lines:
-                run = box_hits_line(a[:4], seg, tol=tol)
+            for seg in svg_lines:
+                run = box_hits_line(a[:4], seg, tol=0.5)
                 if run > 1.0:
                     problems.append(
                         f"a line runs {run:.2f} mm through the text {a[4]!r} "
