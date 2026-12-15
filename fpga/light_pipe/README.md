@@ -11,7 +11,7 @@ opening and the latch alone.
 | | |
 |---|---|
 | `adapter.py` | **Generated.** The jack, the pipe, and every dimension of the part |
-| `design.py` | Reads the three published drawings and writes `adapter.py` |
+| `design.py` | Reads the four published drawings and writes `adapter.py` |
 | `verify.py` | Proves the cable still fits, the pipes see the windows, and the part fits the jack |
 | `export_step.py` | Writes the STEP solid to print from |
 | `output/` | `FPGA-LP-ARTY`, as SVG and PDF, and the STEP |
@@ -45,7 +45,9 @@ Each thumbnail links to the PDF. The same sheet is also there as SVG.
 
 ## Where the numbers come from
 
-Three drawings and one chain between them, all machine-read by `design.py`:
+Four drawings and one chain between them, read by `design.py`. Everything
+is read out of the files by machine except the figures Bel's drawing states
+in words, which are typed, because that drawing's text is outlines:
 
 - **Digilent's Arty A7 schematic** names the jack. Sheet 8, ETHERNET, carries
   `J9` and the part number `08B0-1X1T-36-F` beside it. Everything below hangs
@@ -57,9 +59,19 @@ Three drawings and one chain between them, all machine-read by `design.py`:
   keyway and the EMI springs can be measured off it. That is the same bargain
   [`fpga/extract.py`](../extract.py) strikes with Digilent's Arty plot:
   identification by hand, measurement by machine. Figures read that way are
-  good to about ±0.20 mm and are marked MEASURED on the sheet; figures Bel
-  dimensions carry Bel's own ±0.254 mm (`.XXX ±0.010 in`) and are marked
-  STATED.
+  marked MEASURED on the sheet and given ±0.20 mm; `design.py` works out how
+  far a reading can actually be off -- the two axes' disagreement over the
+  housing, plus a drawn line's width, 0.15 mm -- and stops if that ever
+  exceeds the ±0.20. Figures Bel dimensions carry Bel's own ±0.254 mm
+  (`.XXX ±0.010 in`) and are marked STATED. Those are **typed**, not read:
+  every letter and digit on Bel's mechanical page is drawn as outlines, and
+  pdfplumber finds no text on it. They come from Bel's drawing 08B01X1T36-F,
+  rev E: the shield's `0.642 [16.31]` and `0.531 [13.49]`, the body's
+  `1.005 [25.53]`, the EMI springs' `0.055 ±0.020 [1.40 ±0.51]` and
+  `0.250 [6.35]`, the LED windows' `0.025 [0.64]` and the `0.305 [7.75]` on
+  page 3, MECHANICAL SPECIFICATION; the board locks' `0.635 [16.13]` and
+  `Ø0.062 [1.57]` on page 4, RECOMMENDED PCB FOOTPRINT. `design.py` stops if
+  page 3 ever carries real text, so that this cannot go quietly stale.
 - **Digilent's Arty A7 DXF** puts that jack on the board. Its two Ø1.575 mm
   pads are the jack's board locks; they are 16.104 mm apart against Bel's
   `0.635 [16.13]`, which is what says the two drawings are of the same part,
@@ -78,9 +90,14 @@ Three drawings and one chain between them, all machine-read by `design.py`:
   reading and carries ±0.63 on it, and that uncertainty is on **where the
   part sits on the board**, not on the part: the adapter butts against the
   front face, wherever the front face is.
-- **Bivar's PLP2 drawing** is the bore. The pipe is a Ø2.8 mm rod on Ø3.1 mm
-  press-fit ribs with a Ø3.3 x 0.8 mm domed flange, for a Ø2.92 mm hole in a
-  1.19 to 2.36 mm panel, and the bore is built from exactly those figures.
+- **Bivar's PLP2 drawing**, rev Y, is the bore. Its text is real text, so
+  `design.py` reads every figure of the pipe out of it: each dimension by the
+  word Bivar writes under it (`LIGHT PIPE`, `REF.`, `FLANGE`, `Mounting
+  Hole`), the `PLP2-4MM` row of the ordering table, the material note and the
+  revision, and checks that each figure given in both units is one figure.
+  The pipe is a Ø2.8 mm rod on Ø3.1 mm press-fit ribs with a Ø3.3 x 0.8 mm
+  domed flange, for a Ø0.115 in (2.92 mm) hole in a 0.047 to 0.093 in (1.19
+  to 2.36 mm) panel, and the bore is built from exactly those figures.
 
 ## Why it is shaped like this
 
@@ -128,6 +145,35 @@ to be, and 0.55 mm clear of one as drawn. So:
   because nothing else fixes the part: no screw, no glue, and nothing that
   has to be got at once the board is in a box. It has still never been tried
   on a real jack.
+
+## Fitting it
+
+Worked out from the part's geometry; **nobody has yet put one on a real
+board**, so treat this as the design's intent, not as tried advice.
+
+1. **Pipes first, on the bench.** A pipe goes in only from the facet -- its
+   flange is wider than the bore -- and is pressed along the bore, which runs
+   back and down. With the part already on the jack that push would go into
+   J9's LED windows, which are what the part comes to rest on (step 3). So
+   ream the bores if they need it, then press both pipes in until their
+   flanges sit on the facets, with the part on the bench.
+2. **Then down onto J9 from above**, the cheeks' back faces flat against the
+   jack's front face and the skirts either side of the shield. The design
+   lets it go on that way: the pockets in the cheeks' back faces are open at
+   the bottom, so the LED windows, which stand 0.64 mm proud of the face,
+   rise into them; the roof's slots go right through it, so the top EMI
+   springs rise into them; and the side EMI springs are pushed in by the
+   skirts as those slide down past them. (Pushed straight back from the
+   front instead, the window and spring clearances work just as well -- the
+   pockets are open at the back and the slots at the front -- but the skirts'
+   front ends would meet the side springs end on, and Bel's drawing does not
+   say how those springs are shaped there.)
+3. **Nothing stops it at the drawn height.** The cheeks' back faces stop it
+   going back; going down, the first thing it meets is the pockets' ceilings
+   on the tops of the LED windows, 0.15 mm below where it is drawn. Pushed
+   home, it sits there: the cheeks are then 0.30 mm clear of the plug instead
+   of 0.45, and the roof 0.84 mm over the shield. `verify.py` checks that
+   the windows are what it lands on and that the plug still clears.
 
 ## Printing it
 

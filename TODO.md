@@ -552,7 +552,7 @@ checker that measures the finished PDFs rather than trusting them.
       Fixed: the figures are the square pad's, and `hat.py` stops if its
       pin 1 is not where `parts.py` puts it
 
-## Arty A7 Ethernet light pipe (issue #8)  -- DONE
+## Arty A7 Ethernet light pipe (issue #8)  -- DONE, unprinted
 - [x] Name the jack from Digilent's schematic: `J9`, Bel `08B0-1X1T-36-F`
 - [x] Measure its LED windows, plug aperture, latch keyway and EMI springs
       off Bel's own drawing, scale recovered per axis from the figures it
@@ -561,14 +561,20 @@ checker that measures the finished PDFs rather than trusting them.
       pads are 16.104 mm apart, Bel's are 16.13
 - [x] Bore the part for a catalogue light pipe, Bivar `PLP2-4MM`, to Bivar's
       own mounting hole and panel thickness
-- [x] `fpga/light_pipe/verify.py`: 37 checks over the cable, the light path
-      and the fit, and one figure it reports rather than claims
+- [x] `fpga/light_pipe/verify.py`: checks over the cable, the light path
+      and the fit, and the figures it reports rather than claims
 - [x] `FPGA-LP-ARTY`, three views at 5:1, bound into
       `fpga-sheets.pdf`
 - [x] STEP solid, `fpga/light_pipe/output/arty-ethernet-light-pipe.step`
 - [x] Act on the review: the 7.75 reading, the proud LED window, the skirt
       clearance against the grip, the section's hatch angle, the tautologies
       in verify.py, and `make clean`
+- [x] Act on the review of PR 29: the plan turned to first angle and the
+      A-A cutting plane marked across, on the plan; the section's heights
+      off the skirt and the jack's phantom edge, and `check_sheets.py`
+      reading shapes as well as lines, so it would have caught them;
+      Bivar's figures read out of the PDF and Bel's typed ones named; the
+      fitting order on the sheet and in the README
 - [ ] Print one and try it. Two things are calculated and neither has been
       put on a real jack: the retention, which is 0.33 mm of deflection in
       the jack's own EMI spring at minimum material and nothing else, and the
