@@ -438,11 +438,13 @@ def read_jack() -> dict:
                 "figures from it instead of typing them")
         face = Face(page)
     # How far a reading off this view can be wrong: the error of scale the
-    # two axes' disagreement shows, over the widest thing on the view, and a
-    # line's width.  READ_TOL is what the sheet allows; this is what it has
-    # to cover.
+    # two axes' disagreement shows, over the widest thing on the view, and
+    # half a line's width -- a reading is taken on the stroke's centre, and
+    # the edge it stands for is somewhere within the stroke, so at most half
+    # of it away.  READ_TOL is what the sheet allows; this is what it has to
+    # cover.
     read_err = round(abs(face.aniso - 1.0) * max(SHIELD_W, SHIELD_H)
-                     + face.stroke_mm, 3)
+                     + face.stroke_mm / 2, 3)
     if read_err > READ_TOL:
         raise SystemExit(
             f"{BEL_PDF.name}: a reading off the front view can be {read_err} "
@@ -776,8 +778,12 @@ def design(jack: dict, pipe: dict) -> dict:
     top_y0, top_y1, top_z = jack["top_spring"]
 
     half = math.sqrt(0.5)
+    # The width is symmetric about the jack's centre plane, so its tolerance
+    # splits between the two sides.  The height is measured up from the
+    # seating plane, which is where the jack sits whatever its size, so all
+    # of its tolerance is at the top.
     shield_half_max = SHIELD_W / 2 + BEL_TOL / 2
-    shield_top_max = SHIELD_H + BEL_TOL / 2
+    shield_top_max = SHIELD_H + BEL_TOL
 
     # The bore is centred on the LED window, so the pipe's aperture -- a
     # circle seen from the window at 45 degrees, which projects to an
@@ -1091,7 +1097,7 @@ ADAPTER = BoardSpec(
     notes=(
         "J9's LED windows stand {window_proud} mm proud of the face the cheeks land on, so the pipe tips are set from the window, at maximum material.",
         "Only J9's own side EMI springs hold it on, bearing on the skirts: {spring_proud} +/-{spring_tol} proud of a {shield_w} +/-{bel_tol} shield, they deflect {grip_min} mm at minimum material and {grip_max} at maximum.",
-        "Print upside down, on the top face: the facets and bores are then 45 degree overhangs, needing no support.",
+        "Print upside down, on the top face: its 45 degree facets and bores then need no support.",
         "The press fit is Bivar's Ø{hole} +{hole_plus}/-{hole_minus}, not the general tolerance; ream a hole printed undersize.",
         "A plug and a plain boot pass under the cheeks; a snagless boot proud of the plug's top face within 7 mm of the jack fouls them.",
         "STATED is Bel's own dimension, +/-{bel_tol}; MEASURED is read off its geometry, +/-{read_tol} (read to {read_err}); DERIVED is worked out from those and Bivar's pipe.",

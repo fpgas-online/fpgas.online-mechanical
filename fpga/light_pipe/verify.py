@@ -118,6 +118,14 @@ def light_path() -> None:
     # window's edges are only known to READ_TOL -- and it does not matter:
     # light that lands on the shield beside the window is light not
     # collected, not a part that does not fit.
+    # READ_TOL is a choice; READ_ERR is how far a reading can be out, from
+    # the drawing's own scale error and half its widest stroke.  The run that
+    # wrote the adapter stops if the second exceeds the first; this holds the
+    # emitted figures to the same.
+    clearance(A.READ_TOL - A.READ_ERR, 0.0,
+              "a figure read off Bel's front view is good to the tolerance "
+              "the sheet gives it",
+              f"read to {A.READ_ERR} mm against +/-{A.READ_TOL}")
     clearance(A.READ_TOL - max(off_y, off_z), 0.0,
               "the pipe's tip is centred on the LED window",
               f"off centre by {off_y:.3f} mm across and {off_z:.3f} mm up, "
@@ -186,9 +194,11 @@ def cable() -> None:
 # -- the adapter on the jack -------------------------------------------------
 
 def on_the_jack() -> None:
+    # The width's tolerance splits about the centre plane; the height is
+    # measured from the seating plane, so all of its tolerance is at the top.
     half_max = A.SHIELD_W / 2 + A.BEL_TOL / 2
     half_min = A.SHIELD_W / 2 - A.BEL_TOL / 2
-    top_max = A.SHIELD_H + A.BEL_TOL / 2
+    top_max = A.SHIELD_H + A.BEL_TOL
 
     clearance(A.SKIRT_Y0 - half_max, A.CLEARANCES["skirt to shield"],
               "the skirts pass the shield at maximum material",

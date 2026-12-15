@@ -44,7 +44,7 @@ BEL_TOL = 0.254
 #: to 0.58 %; figures from this
 #: may be off by the first figure below (the axes' disagreement over
 #: the housing, plus a line's width), and are given the second.
-READ_ERR = 0.152
+READ_ERR = 0.123
 READ_TOL = 0.2
 PLOT_ANISO = 0.99420
 
@@ -108,7 +108,7 @@ FACET_X, FACET_Z = -5.012, 14.908
 #: The cheek: the block the bore runs through, cut off at the facet.
 CHEEK_X0, CHEEK_X1 = -6.427, 0.0
 CHEEK_Y0, CHEEK_Y1 = 4.08, 9.99
-CHEEK_Z0, CHEEK_Z1 = 11.09, 16.377
+CHEEK_Z0, CHEEK_Z1 = 11.09, 16.504
 
 #: The light pocket in the cheek's back face, open at the bottom: it
 #: keeps the adapter off the LED window and lets the window see the
@@ -121,7 +121,7 @@ POCKET_Z0, POCKET_Z1 = 11.09, 13.354
 #: skirts, and the slot in it that clears a top EMI spring.
 ROOF_X0, ROOF_X1 = 0.0, 10.0
 ROOF_Y1 = 9.99
-ROOF_Z0, ROOF_Z1 = 14.477, 16.377
+ROOF_Z0, ROOF_Z1 = 14.604, 16.504
 SLOT_X0, SLOT_X1 = 0.0, 7.3
 SLOT_Y0, SLOT_Y1 = 2.64, 4.4
 
@@ -129,11 +129,11 @@ SLOT_Y0, SLOT_Y1 = 2.64, 4.4
 #: spring bears on it, and that is what holds the adapter on.
 SKIRT_X0, SKIRT_X1 = 0.0, 10.0
 SKIRT_Y0, SKIRT_Y1 = 8.59, 9.99
-SKIRT_Z0, SKIRT_Z1 = 6.95, 16.377
+SKIRT_Z0, SKIRT_Z1 = 6.95, 16.504
 
 #: The envelope, for the sheet's views and for anything designing a
 #: box around the board.
-WIDTH, DEPTH, HEIGHT = 19.98, 16.427, 9.427
+WIDTH, DEPTH, HEIGHT = 19.98, 16.427, 9.554
 
 #: The clearances the design was built to, which verify.py checks the
 #: finished geometry against.
@@ -157,7 +157,7 @@ ADAPTER = BoardSpec(
     family="lightpipe",
     body="enclosure",
     front_edge="left",
-    outline=Outline(width=16.427, height=19.98, z_height=9.427),
+    outline=Outline(width=16.427, height=19.98, z_height=9.554),
     tolerance="printed +/-0.20   bores: see note on the press fit",
     sources=(
         Source(label="Board schematic",
@@ -176,9 +176,9 @@ ADAPTER = BoardSpec(
     notes=(
         "J9's LED windows stand 0.64 mm proud of the face the cheeks land on, so the pipe tips are set from the window, at maximum material.",
         "Only J9's own side EMI springs hold it on, bearing on the skirts: 1.4 +/-0.51 proud of a 16.31 +/-0.254 shield, they deflect 0.33 mm at minimum material and 1.6 at maximum.",
-        "Print upside down, on the top face: the facets and bores are then 45 degree overhangs, needing no support.",
+        "Print upside down, on the top face: its 45 degree facets and bores then need no support.",
         "The press fit is Bivar's Ø2.92 +0.08/-0.05, not the general tolerance; ream a hole printed undersize.",
         "A plug and a plain boot pass under the cheeks; a snagless boot proud of the plug's top face within 7 mm of the jack fouls them.",
-        "STATED is Bel's own dimension, +/-0.254; MEASURED is read off its geometry, +/-0.20 (read to 0.15); DERIVED is worked out from those and Bivar's pipe.",
+        "STATED is Bel's own dimension, +/-0.254; MEASURED is read off its geometry, +/-0.20 (read to 0.12); DERIVED is worked out from those and Bivar's pipe.",
     ),
 )

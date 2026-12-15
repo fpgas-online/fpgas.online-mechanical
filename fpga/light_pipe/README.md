@@ -61,8 +61,8 @@ in words, which are typed, because that drawing's text is outlines:
   identification by hand, measurement by machine. Figures read that way are
   marked MEASURED on the sheet and given ±0.20 mm; `design.py` works out how
   far a reading can actually be off -- the two axes' disagreement over the
-  housing, plus a drawn line's width, 0.15 mm -- and stops if that ever
-  exceeds the ±0.20. Figures Bel dimensions carry Bel's own ±0.254 mm
+  housing, plus half a drawn line's width, 0.12 mm -- and stops if that
+  ever exceeds the ±0.20. Figures Bel dimensions carry Bel's own ±0.254 mm
   (`.XXX ±0.010 in`) and are marked STATED. Those are **typed**, not read:
   every letter and digit on Bel's mechanical page is drawn as outlines, and
   pdfplumber finds no text on it. They come from Bel's drawing 08B01X1T36-F,
@@ -172,7 +172,7 @@ board**, so treat this as the design's intent, not as tried advice.
    going back; going down, the first thing it meets is the pockets' ceilings
    on the tops of the LED windows, 0.15 mm below where it is drawn. Pushed
    home, it sits there: the cheeks are then 0.30 mm clear of the plug instead
-   of 0.45, and the roof 0.84 mm over the shield. `verify.py` checks that
+   of 0.45, and the roof 0.96 mm over the shield. `verify.py` checks that
    the windows are what it lands on and that the plug still clears.
 
 ## Printing it
