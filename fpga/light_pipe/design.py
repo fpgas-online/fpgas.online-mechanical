@@ -7,7 +7,9 @@ part clips over the front of that jack and carries two catalogue light pipes
 from those windows up to a face you can see from above, leaving the cable
 opening and the latch alone.
 
-Three sources, machine-read, and one chain between them:
+Four drawings and one chain between them, read by machine except for the
+figures Bel's drawing states in words: its text is drawn as outlines, so
+those are typed, and the block of constants for them says which they are.
 
 ``tmp/src/arty_a7/arty_a7_sch.pdf``
     Digilent's schematic.  The Ethernet jack is J9 and its part number is
@@ -30,9 +32,11 @@ Three sources, machine-read, and one chain between them:
     part; they agree to 0.03 mm.
 
 ``tmp/src/bivar/PLP2-XXX.pdf``
-    Bivar's drawing of the light pipe the adapter carries.  Read for the
-    pipe's diameters, its recommended mounting hole and the panel thickness
-    the press fit is designed for, which is what the bore is built from.
+    Bivar's drawing of the light pipe the adapter carries, rev Y, whose text
+    is real text.  Read for the pipe's diameters, its flange, the length of
+    the part chosen, its recommended mounting hole and the panel thickness
+    the press fit is designed for, which is what the bore is built from; each
+    figure Bivar gives in inches and millimetres is checked to be one figure.
 
 Run: uv run --no-project --with ezdxf --with pdfplumber \\
          python fpga/light_pipe/design.py
@@ -74,8 +78,15 @@ JACK_DESIGNATOR = "J9"
 # -- what Bel's drawing states in words --------------------------------------
 #
 # These are the numbers the drawing dimensions, in the [mm] reference figures
-# it prints beside its inch dimensions.  Everything else about the jack is
-# measured off the drawn geometry below.
+# it prints beside its inch dimensions, TYPED here from Bel's drawing
+# dr-mag-08b0-1x1t-36-f.pdf, drawing 08B01X1T36-F, rev E: SHIELD_W, SHIELD_H,
+# BODY_D, SPRING_PROUD, SPRING_PROUD_TOL, SPRING_TOP_LEN, WINDOW_PROUD,
+# FACE_TO_PEG and the .XXX tolerance behind BEL_TOL from its page 3,
+# MECHANICAL SPECIFICATION; PEG_SPACING_BEL and PEG_DIA_BEL from its page 4,
+# RECOMMENDED PCB FOOTPRINT.  They cannot be read out of the file: every
+# letter and digit on page 3 is drawn as outlines and pdfplumber finds no
+# text on it at all, which read_jack checks, so that this stops being true
+# loudly.  Everything else about the jack is measured off the drawn geometry.
 
 SHIELD_W = 16.31            # 0.642, overall width of the shield
 SHIELD_H = 13.49            # 0.531, overall height above the seating plane
@@ -114,20 +125,12 @@ PLOT_TOL = 0.3
 BEL_TOL = round(0.010 * 25.4, 3)
 
 # -- what Bivar's drawing states ---------------------------------------------
+#
+# Chosen, not read: the series and the length in it.  Every figure of that
+# pipe is read off Bivar's drawing by read_pipe, whose text is real text.
 
 PIPE_SERIES = "PLP2"
 PIPE_PART = "PLP2-4MM"
-PIPE_LEN = 4.0              # "4mm (0.157\")", the body length X
-PIPE_DIA = 2.8              # Ø0.112, the light pipe itself
-PIPE_RIB_DIA = 3.1          # Ø0.122 REF, over the press-fit ribs
-FLANGE_DIA = 3.3            # Ø0.130, the flange
-FLANGE_T = 0.8              # 0.030
-PIPE_HOLE = 2.92            # Ø0.115 +0.003/-0.002 recommended mounting hole
-PIPE_HOLE_PLUS = 0.08
-PIPE_HOLE_MINUS = 0.05
-PANEL_MIN = 1.19            # 0.047 in
-PANEL_MAX = 2.36            # 0.093 in
-PIPE_MATERIAL = "polycarbonate, 94V-0, clear"
 
 # -- design decisions, as clearances ------------------------------------------
 #
@@ -162,6 +165,12 @@ POCKET_CLEAR = 0.05     # pocket walls outside the bore
 POCKET_TOP = 0.15       # pocket ceiling above the LED window
 PRESS_LEN = 2.00        # length of bore at the pipe's press-fit diameter
 FACET_EDGE = 0.35       # flange rim to the nearest edge of its seat
+#: The tolerance the sheet puts on a figure measured off Bel's front view.  A
+#: choice, not a measurement: read_jack works out how far a reading can be
+#: off -- the drawing's own error of scale, which is how far its two axes
+#: disagree, over the widest thing read, plus the width of a drawn line --
+#: and stops if that comes to more than this.
+READ_TOL = 0.20
 
 #: Where the pipe sits in the bore: the bore is exactly the pipe's body long,
 #: so the flange seats on the facet when the tip is on the entry plane.
@@ -263,6 +272,12 @@ class Face:
         self._cx = (x_left + x_right) / 2
         self._y0 = y_bot
         self.segs = view
+        # The widest stroke in the view, in millimetres: where in its width
+        # an edge is cannot be told, so a reading is good to no better.
+        strokes = [o["linewidth"] for o in page.lines
+                   if all(x < 400 and page.height - y > 300
+                          for x, y in o["pts"])]
+        self.stroke_mm = max(strokes) * max(self.sx, self.sy)
         self.rects = rectangles(
             [(self.y(s[0]), self.z(s[1]), self.y(s[2]), self.z(s[3]))
              for s in view])
@@ -415,7 +430,23 @@ def read_jack() -> dict:
     if not BEL_PDF.exists():
         raise SystemExit(f"missing {BEL_PDF}; run tools/fetch_fpga.sh")
     with pdfplumber.open(str(BEL_PDF)) as pdf:
-        face = Face(pdf.pages[BEL_MECH_PAGE])
+        page = pdf.pages[BEL_MECH_PAGE]
+        if page.chars:
+            raise SystemExit(
+                f"{BEL_PDF.name}: the mechanical page now carries "
+                f"{len(page.chars)} characters of real text; read the STATED "
+                "figures from it instead of typing them")
+        face = Face(page)
+    # How far a reading off this view can be wrong: the error of scale the
+    # two axes' disagreement shows, over the widest thing on the view, and a
+    # line's width.  READ_TOL is what the sheet allows; this is what it has
+    # to cover.
+    read_err = round(abs(face.aniso - 1.0) * max(SHIELD_W, SHIELD_H)
+                     + face.stroke_mm, 3)
+    if read_err > READ_TOL:
+        raise SystemExit(
+            f"{BEL_PDF.name}: a reading off the front view can be {read_err} "
+            f"mm out, more than the +/-{READ_TOL} the sheet allows")
 
     # The two LED windows: hatched squares in the top corners of the front
     # face.  Bel labels them on the drawing -- LED 2 bi-colour green/orange on
@@ -465,7 +496,7 @@ def read_jack() -> dict:
         and z1 < SHIELD_H + SPRING_PROUD + SPRING_PROUD_TOL)
 
     return dict(
-        aniso=face.aniso,
+        aniso=face.aniso, read_err=read_err,
         window=(win_y0, win_y1, win_z0, win_z1),
         aperture=(ap_y, ap_z0, ap_z1),
         keyway=(key_y, ap_z1, key_z1),
@@ -478,26 +509,188 @@ def read_jack() -> dict:
 # Bivar's drawing: the light pipe
 # ---------------------------------------------------------------------------
 
-def read_pipe() -> str:
-    """Confirm the pipe's figures are the ones on Bivar's drawing.
+#: Page of Bivar's PDF with the pipe drawn and dimensioned; the second page
+#: is the colour options.
+BIVAR_PAGE = 0
 
-    The drawing's dimensions are outlined text, so the numbers cannot be read
-    out of it; the ordering table and the notes are real text, and they are
-    what says this length exists and what the pipe is made of.
+#: A figure Bivar gives in both units has to be the same figure twice: the
+#: inch value converted and rounded to the places the millimetre one is
+#: printed to.  0.030 in is 0.762 mm and is printed [0.8mm], so the check is
+#: the rounding, not a tolerance.
+INCH = 25.4
+
+_INCH_RE = r"(\d*\.\d+)"
+
+
+def _bivar_words(page) -> list[dict]:
+    return page.extract_words(keep_blank_chars=False)
+
+
+def _same_line(a: dict, b: dict, reach: float) -> bool:
+    return abs(a["top"] - b["top"]) < 2.0 and 0 < b["x0"] - a["x1"] < reach
+
+
+def _dual(inch: float, mm_text: str, what: str) -> float:
+    places = len(mm_text.split(".")[1]) if "." in mm_text else 0
+    mm = float(mm_text)
+    if round(inch * INCH, places) != mm:
+        raise SystemExit(
+            f"{BIVAR_PDF.name}: the {what} is {inch} in and [{mm_text}mm], "
+            f"and {inch} in is {inch * INCH:.3f} mm; the two figures read "
+            "are not one dimension")
+    return mm
+
+
+def read_pipe() -> dict:
+    """Every figure of the pipe, read off Bivar's drawing.
+
+    The drawing is real text: its dimensions, the ordering table, the
+    material note and the title block all come out of pdfplumber as words
+    with their positions.  So, as with Bel's front view, identification is by
+    hand and the reading by machine -- what says which dimension is which is
+    the label Bivar writes under it, and a label that is missing, or a figure
+    that turns up twice, stops the build.
     """
+    import re
+
     import pdfplumber
 
     if not BIVAR_PDF.exists():
         raise SystemExit(f"missing {BIVAR_PDF}; run tools/fetch_fpga.sh")
     with pdfplumber.open(str(BIVAR_PDF)) as pdf:
+        page = pdf.pages[BIVAR_PAGE]
+        words = _bivar_words(page)
         text = "\n".join((p.extract_text() or "") for p in pdf.pages)
     flat = " ".join(text.split())
-    for want in (PIPE_PART, "POLYCARBONATE", "Recommended Mounting Hole"):
-        if want.lower() not in flat.lower():
-            raise SystemExit(
-                f"{BIVAR_PDF.name} does not carry {want!r}; the pipe this "
-                "adapter is bored for is not the pipe on the drawing")
-    return f"{PIPE_PART} is on the offering list; material {PIPE_MATERIAL}"
+    if "Recommended Mounting Hole".lower() not in flat.lower():
+        raise SystemExit(f"{BIVAR_PDF.name} does not carry a recommended "
+                         "mounting hole; it is not the drawing the bore is "
+                         "built from")
+
+    def one(found: list, what: str):
+        if len(found) != 1:
+            raise SystemExit(f"{BIVAR_PDF.name}: {len(found)} readings of the "
+                             f"{what}, not one")
+        return found[0]
+
+    # The three diameters, each an inch figure with its millimetre figure in
+    # brackets beside it, and Bivar's word for it under the pair.
+    diameters = {}
+    for w in words:
+        m = re.fullmatch("Ø" + _INCH_RE, w["text"])
+        if not m:
+            continue
+        mm = [b for b in words if _same_line(w, b, 15.0)
+              and re.fullmatch(r"\[Ø([\d.]+)mm\]", b["text"])]
+        if not mm:
+            continue
+        label = [b["text"] for b in words
+                 if 10.0 < b["top"] - w["top"] < 25.0
+                 and 0.0 <= b["x0"] - w["x0"] < 45.0]
+        mm_text = re.fullmatch(r"\[Ø([\d.]+)mm\]", mm[0]["text"]).group(1)
+        for key in ("LIGHT", "REF.", "FLANGE"):
+            if key in label:
+                diameters.setdefault(key, []).append(
+                    _dual(float(m.group(1)), mm_text, f"Ø over {key}"))
+    pipe_dia = one(diameters.get("LIGHT", []), "pipe's diameter (LIGHT PIPE)")
+    rib_dia = one(diameters.get("REF.", []), "diameter over the ribs (REF.)")
+    flange_dia = one(diameters.get("FLANGE", []), "flange's diameter (FLANGE)")
+
+    # The flange's thickness: the one figure in both units that is not a
+    # diameter.
+    thick = []
+    for w in words:
+        m = re.fullmatch(_INCH_RE, w["text"])
+        if not m:
+            continue
+        for b in words:
+            mm = re.fullmatch(r"\[([\d.]+)mm\]", b["text"])
+            if mm and _same_line(w, b, 15.0):
+                thick.append(_dual(float(m.group(1)), mm.group(1),
+                                   "flange thickness"))
+    flange_t = one(thick, "flange's thickness")
+    if flange_t >= flange_dia / 2:
+        raise SystemExit(f"{BIVAR_PDF.name}: a flange {flange_t} thick on a "
+                         f"Ø{flange_dia} is not a flange; the wrong figure "
+                         "was read")
+
+    # The recommended mounting hole: the one diameter with no millimetre
+    # figure, its limits written beside it, and the panel range under it.
+    hole = []
+    for w in words:
+        m = re.fullmatch("Ø" + _INCH_RE, w["text"])
+        if not m or any(_same_line(w, b, 15.0) and b["text"].startswith("[")
+                        for b in words):
+            continue
+        # Stacked against the figure's right-hand end, a little above and
+        # below it; Bivar's stack starts a fraction of a point inside it.
+        near = [b["text"] for b in words
+                if abs(b["top"] - w["top"]) < 10.0
+                and -2.0 < b["x0"] - w["x1"] < 15.0]
+        plus = [re.fullmatch(r"\+(\.\d+)", t) for t in near]
+        minus = [re.fullmatch(r"-(\.\d+)", t) for t in near]
+        plus = [float(x.group(1)) for x in plus if x]
+        minus = [float(x.group(1)) for x in minus if x]
+        if len(plus) == 1 and len(minus) == 1:
+            hole.append((float(m.group(1)), plus[0], minus[0], w))
+    hole_in, plus_in, minus_in, hole_w = one(hole, "recommended mounting hole")
+    label = [b for b in words if b["text"] == "Mounting"
+             and 0 < b["top"] - hole_w["top"] < 100.0
+             and abs(b["x0"] - hole_w["x0"]) < 30.0]
+    one(label, "'Mounting Hole' label under the hole's diameter")
+    panel = []
+    for w in words:
+        m = re.fullmatch(_INCH_RE + '"-', w["text"])
+        if not m:
+            continue
+        for b in words:
+            n = re.fullmatch(_INCH_RE + '"', b["text"])
+            if n and _same_line(w, b, 10.0):
+                panel.append((float(m.group(1)), float(n.group(1))))
+    panel_min_in, panel_max_in = one(panel, "panel thickness range")
+
+    # The body length of the part chosen, from the ordering table: the row
+    # that starts with the part number, in millimetres and in inches.
+    row = one([w for w in words if w["text"] == PIPE_PART],
+              f"ordering table row for {PIPE_PART}")
+    cells = sorted((b for b in words if abs(b["top"] - row["top"]) < 2.0
+                    and b["x0"] > row["x1"]), key=lambda b: b["x0"])
+    texts = [c["text"] for c in cells]
+    length_mm = one([float(t[:-2]) for t in texts
+                     if re.fullmatch(r"[\d.]+mm", t)], f"{PIPE_PART} length")
+    length_in = one([float(t[:-1]) for t in texts
+                     if re.fullmatch(_INCH_RE + '"', t)],
+                    f"{PIPE_PART} length in inches")
+    if abs(length_in * INCH - length_mm) > 0.05:
+        raise SystemExit(f"{BIVAR_PDF.name}: {PIPE_PART} is {length_mm} mm and "
+                         f"{length_in} in, which are not one length")
+
+    # The material note, and the revision in the title block.
+    mat = one([w for w in words if w["text"] == "MATERIAL:"], "material note")
+    tokens = [b["text"] for b in sorted(
+        (b for b in words if abs(b["top"] - mat["top"]) < 2.0
+         and b["x0"] > mat["x1"] and b["x0"] < 500.0), key=lambda b: b["x0"])]
+    material = " ".join(t if any(ch.isdigit() for ch in t) else t.lower()
+                        for t in tokens).rstrip(".")
+    rev_label = one([w for w in words if w["text"] == "REVISION:"],
+                    "title block's REVISION")
+    rev = one([b["text"] for b in words
+               if 2.0 < b["top"] - rev_label["top"] < 12.0
+               and abs(b["x0"] - rev_label["x0"]) < 15.0], "revision")
+
+    return dict(
+        dia=pipe_dia, rib_dia=rib_dia, flange_dia=flange_dia,
+        flange_t=flange_t, length=length_mm,
+        hole=round(hole_in * INCH, 2), hole_plus=round(plus_in * INCH, 2),
+        hole_minus=round(minus_in * INCH, 2),
+        hole_in=(hole_in, plus_in, minus_in),
+        panel=(round(panel_min_in * INCH, 2), round(panel_max_in * INCH, 2)),
+        panel_in=(panel_min_in, panel_max_in),
+        material=material, rev=rev,
+        on_sheet=(f"{PIPE_PART} is on the offering list, {length_mm:g} mm "
+                  f"({length_in}\"); Bivar PLP2-XXX rev {rev}; material "
+                  f"{material}"),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -514,11 +707,12 @@ def read_board() -> dict:
 
     Digilent's plot of the jack is an independent second opinion and it does
     not agree.  Read as the body plus what stands in front of it, the plot
-    puts the same face about half a millimetre further back, which is outside
-    both the plot's +/-0.3 and Bel's tolerance.  So the plot's rectangle is
+    puts the same face further back, by the ``plot_disagreement`` returned
+    here (design.py prints it; 0.628 mm when this was written), which is
+    outside both the plot's +/-0.3 and Bel's tolerance.  So the plot's rectangle is
     not the jack's envelope -- a courtyard, or a footprint drawn with
     clearance -- and the honest figure for the board placement is the DXF
-    reading with about +/-0.6 mm on it.  Nothing about the part depends on
+    reading with that disagreement on it as its tolerance.  Nothing about the part depends on
     it: the adapter butts against the face, wherever the face is.
     """
     import ezdxf
@@ -567,7 +761,7 @@ def read_board() -> dict:
 # The adapter
 # ---------------------------------------------------------------------------
 
-def design(jack: dict) -> dict:
+def design(jack: dict, pipe: dict) -> dict:
     """Every dimension of the part, from the jack and the pipe.
 
     Jack frame: X back into the board from the jack's front face, Y across
@@ -592,21 +786,21 @@ def design(jack: dict) -> dict:
     # The tip's lowest point sits on the cheek's underside, which is the
     # clearance above the plug aperture: that is what decides the height.
     cheek_z0 = round(ap_z1 + APERTURE_CLEAR, 3)
-    bore_z = round(cheek_z0 + PIPE_DIA / 2 * half, 3)
+    bore_z = round(cheek_z0 + pipe["dia"] / 2 * half, 3)
     # And its rearmost point clears the LED window, which stands proud of the
     # face the cheeks land on -- at maximum material, because the tolerance on
     # that 0.025 is a quarter of a millimetre and the gap is only 0.30.
     window_face = WINDOW_PROUD + BEL_TOL
-    bore_x = round(-(window_face + FACE_GAP + PIPE_DIA / 2 * half), 3)
+    bore_x = round(-(window_face + FACE_GAP + pipe["dia"] / 2 * half), 3)
 
-    bore_dia = round(PIPE_RIB_DIA + 0.1, 2)
+    bore_dia = round(pipe["rib_dia"] + 0.1, 2)
     # z - x is constant along the bore's axis, so the two planes across it --
     # where the pipe's tip sits and where its flange seats -- are two values
     # of it, PIPE_LEN apart along the axis.
     entry_k = round(bore_z - bore_x, 3)
-    facet_k = round(entry_k + PIPE_LEN / half, 3)
-    facet = (round(bore_x - PIPE_LEN * half, 3),
-             round(bore_z + PIPE_LEN * half, 3))
+    facet_k = round(entry_k + pipe["length"] / half, 3)
+    facet = (round(bore_x - pipe["length"] * half, 3),
+             round(bore_z + pipe["length"] * half, 3))
 
     # The skirt is what fixes the part's width: it has to pass the shield at
     # maximum material and meet the side EMI spring inside that.  The cheek
@@ -633,7 +827,7 @@ def design(jack: dict) -> dict:
     # rim.  Both coordinates of that crossing move together, so the distance
     # along the facet is the step in X over sqrt(1/2).
     cheek_x0 = math.floor(
-        (facet[0] - (FLANGE_DIA / 2 + FACET_EDGE) * half) * 1000) / 1000
+        (facet[0] - (pipe["flange_dia"] / 2 + FACET_EDGE) * half) * 1000) / 1000
 
     # The pocket: the window's own size plus the bore's, so that the bore's
     # mouth is open to the window and nothing of the adapter lands on the
@@ -648,9 +842,9 @@ def design(jack: dict) -> dict:
     return dict(
         window_face=round(window_face, 3), grip=grip,
         bore=dict(y=bore_y, x=bore_x, z=bore_z, dia=bore_dia,
-                  press_dia=PIPE_HOLE, press_len=PRESS_LEN,
+                  press_dia=pipe["hole"], press_len=PRESS_LEN,
                   entry_k=entry_k, facet_k=facet_k, facet=facet,
-                  length=PIPE_LEN),
+                  length=pipe["length"]),
         cheek=dict(x0=cheek_x0, x1=0.0, y0=cheek_y0, y1=cheek_y1,
                    z0=cheek_z0, z1=cheek_z1),
         pocket=dict(x0=pocket_x0, x1=0.0, y0=pocket_y0, y1=pocket_y1,
@@ -692,7 +886,7 @@ from tools.schema import BoardSpec, Outline, Source
 '''
 
 
-def emit(jack, board, adapter, provenance) -> str:
+def emit(jack, board, adapter, pipe, provenance) -> str:
     b = adapter["bore"]
     ch = adapter["cheek"]
     po = adapter["pocket"]
@@ -733,8 +927,10 @@ def emit(jack, board, adapter, provenance) -> str:
         "#: Measured off Bel's front view, whose plot scale is recovered per",
         "#: axis from the two overall dimensions it states.  The axes agree",
         f"#: to {abs(provenance['aniso'] - 1) * 100:.2f} %; figures from this",
-        "#: view are good to about +/-0.20 mm.",
-        "READ_TOL = 0.20",
+        "#: may be off by the first figure below (the axes' disagreement over",
+        "#: the housing, plus a line's width), and are given the second.",
+        f"READ_ERR = {jack['read_err']}",
+        f"READ_TOL = {READ_TOL}",
         f"PLOT_ANISO = {provenance['aniso']:.5f}",
         "",
         "#: One LED window, as distances from the jack's centre plane and the",
@@ -767,19 +963,19 @@ def emit(jack, board, adapter, provenance) -> str:
         f"PEG_SPACING_DXF = {board['spacing']}",
         f"PEG_SPACING_BEL = {PEG_SPACING_BEL}",
         "",
-        "#: The light pipe, from Bivar's drawing.",
+        "#: The light pipe, every figure read off Bivar's drawing.",
         f"PIPE_PART = {PIPE_PART!r}",
         f"PIPE_SERIES = {PIPE_SERIES!r}",
-        f"PIPE_LEN = {PIPE_LEN}",
-        f"PIPE_DIA = {PIPE_DIA}",
-        f"PIPE_RIB_DIA = {PIPE_RIB_DIA}",
-        f"FLANGE_DIA = {FLANGE_DIA}",
-        f"FLANGE_T = {FLANGE_T}",
-        f"PIPE_HOLE = {PIPE_HOLE}",
-        f"PIPE_HOLE_PLUS, PIPE_HOLE_MINUS = {PIPE_HOLE_PLUS}, {PIPE_HOLE_MINUS}",
-        f"PANEL_MIN, PANEL_MAX = {PANEL_MIN}, {PANEL_MAX}",
-        f"PIPE_MATERIAL = {PIPE_MATERIAL!r}",
-        f"PIPE_ON_SHEET = {provenance['pipe']!r}",
+        f"PIPE_LEN = {pipe['length']}",
+        f"PIPE_DIA = {pipe['dia']}",
+        f"PIPE_RIB_DIA = {pipe['rib_dia']}",
+        f"FLANGE_DIA = {pipe['flange_dia']}",
+        f"FLANGE_T = {pipe['flange_t']}",
+        f"PIPE_HOLE = {pipe['hole']}",
+        f"PIPE_HOLE_PLUS, PIPE_HOLE_MINUS = {pipe['hole_plus']}, {pipe['hole_minus']}",
+        f"PANEL_MIN, PANEL_MAX = {pipe['panel'][0]}, {pipe['panel'][1]}",
+        f"PIPE_MATERIAL = {pipe['material']!r}",
+        f"PIPE_ON_SHEET = {pipe['on_sheet']!r}",
         "",
         "#: The bore: a cylinder at 45 degrees in the X-Z plane, rising",
         "#: forwards.  Along its axis z - x does not change, so the plane the",
@@ -830,6 +1026,7 @@ def emit(jack, board, adapter, provenance) -> str:
         f"    'plug aperture': {APERTURE_CLEAR},",
         f"    'pipe tip to the LED window at maximum material': {FACE_GAP},",
         f"    'bore to cheek inner face': {WALL},",
+        f"    'bore to cheek outer face': {OUTER_WALL},",
         f"    'skirt to shield': {SKIRT_CLEAR},",
         f"    'side EMI spring deflection': {SPRING_GRIP},",
         f"    'roof to shield': {ROOF_CLEAR},",
@@ -846,7 +1043,15 @@ def emit(jack, board, adapter, provenance) -> str:
         z_height=round(height, 3),
         bel_url=BEL_URL, bivar_url=BIVAR_URL,
         arty_sch_url=ARTY_SCH_URL, arty_zip=ARTY_ZIP,
-        schematic=provenance["schematic"], pipe=provenance["pipe"],
+        schematic=provenance["schematic"],
+        read_tol=f"{READ_TOL:.2f}", read_err=f"{jack['read_err']:.2f}",
+        pipe_rev=pipe["rev"], pipe_dia=pipe["dia"], rib_dia=pipe["rib_dia"],
+        flange_dia=pipe["flange_dia"], flange_t=pipe["flange_t"],
+        hole=f"{pipe['hole']:.2f}", hole_plus=f"{pipe['hole_plus']:.2f}",
+        hole_minus=f"{pipe['hole_minus']:.2f}",
+        hole_in=f"{pipe['hole_in'][0]:.3f}",
+        panel_min=f"{pipe['panel_in'][0]:.3f}",
+        panel_max=f"{pipe['panel_in'][1]:.3f}",
         aniso=f"{abs(provenance['aniso'] - 1) * 100:.2f}",
         spacing=board["spacing"], face_x=board["face_x"],
         face_front=board["face_from_front"], face_back=board["face_from_back"],
@@ -875,35 +1080,41 @@ ADAPTER = BoardSpec(
                note="Digilent, Arty A7 rev E.0, {schematic}."),
         Source(label="Jack drawing",
                ref="{bel_url}",
-               note="Bel 08B01X1T36-F rev E; MEASURED figures are scaled off its front and side views."),
+               note="Bel 08B01X1T36-F rev E; its text is outlines, so STATED figures are typed from it, and MEASURED figures are scaled off its front and side views."),
         Source(label="Board drawing",
                ref="{arty_zip}",
                note="Digilent, Arty_A7_DXF.DXF: board locks {spacing} apart against Bel's 16.13; centre plane y = {centre_y}, and through Bel's 7.75 the front face x = {face_x} +/-{face_tol}, which is how far Digilent's own plot of the jack disagrees."),
         Source(label="Light pipe drawing",
                ref="{bivar_url}",
-               note="Bivar PLP2-XXX rev Y: Ø2.8 pipe on Ø3.1 ribs, Ø3.3 flange, Ø0.115 in hole, 0.047-0.093 in panel."),
+               note="Bivar PLP2-XXX rev {pipe_rev}, read as text: Ø{pipe_dia} pipe on Ø{rib_dia} ribs, Ø{flange_dia} x {flange_t} flange, Ø{hole_in} in hole, {panel_min}-{panel_max} in panel."),
     ),
     notes=(
         "J9's LED windows stand {window_proud} mm proud of the face the cheeks land on, so the pipe tips are set from the window, at maximum material.",
         "Nothing holds the adapter on but J9's own side EMI springs, {spring_proud} +/-{spring_tol} proud of a {shield_w} +/-{bel_tol} shield, bearing on the skirts: deflected {grip_min} mm at minimum material and {grip_max} at maximum, the shield never touching.",
         "Print upside down, on the top face: the facets and the bores are then 45 degree overhangs and nothing needs support.",
-        "The press fit is Bivar's Ø2.92 +0.08/-0.05 and that governs, not the general tolerance; ream it if the printed hole comes out undersize.",
+        "The press fit is Bivar's Ø{hole} +{hole_plus}/-{hole_minus} and that governs, not the general tolerance; ream it if the printed hole comes out undersize.",
         "A plug and a plain boot pass under the cheeks; a snagless boot standing proud of the plug's own top face within 7 mm of the jack will foul them.",
-        "STATED is Bel's own dimension, +/-{bel_tol}; MEASURED is read off its geometry, +/-0.20; DERIVED is worked out from those and Bivar's pipe.",
+        "STATED is Bel's own dimension, +/-{bel_tol}; MEASURED is read off its geometry, +/-{read_tol} (a reading may be {read_err} out); DERIVED is worked out from those and Bivar's pipe.",
     ),
 )
 '''
 
 def main() -> None:
-    provenance = dict(schematic=read_schematic(), pipe=read_pipe())
+    provenance = dict(schematic=read_schematic())
+    pipe = read_pipe()
     jack = read_jack()
     provenance["aniso"] = jack["aniso"]
     board = read_board()
-    adapter = design(jack)
-    OUT.write_text(emit(jack, board, adapter, provenance))
+    adapter = design(jack, pipe)
+    OUT.write_text(emit(jack, board, adapter, pipe, provenance))
 
     print(f"schematic : {provenance['schematic']}")
-    print(f"pipe      : {provenance['pipe']}")
+    print(f"pipe      : {pipe['on_sheet']}: Ø{pipe['dia']} on Ø"
+          f"{pipe['rib_dia']} ribs, flange Ø{pipe['flange_dia']} x "
+          f"{pipe['flange_t']}, hole Ø{pipe['hole']} +{pipe['hole_plus']}/"
+          f"-{pipe['hole_minus']}, panel {pipe['panel'][0]}..{pipe['panel'][1]}")
+    print(f"read error: {jack['read_err']} mm off Bel's front view, against "
+          f"the +/-{READ_TOL} allowed")
     print(f"jack      : LED window y {jack['window'][0]}..{jack['window'][1]}, "
           f"z {jack['window'][2]}..{jack['window'][3]} mm; aperture "
           f"|y| <= {jack['aperture'][0]}, z <= {jack['aperture'][2]}; keyway "

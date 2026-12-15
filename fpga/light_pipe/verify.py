@@ -49,9 +49,9 @@ results: list[tuple[bool, str, str, bool]] = []
 def check(ok: bool, what: str, detail: str, *, report: bool = False) -> None:
     """Record a check, or -- with *report* -- a figure that is only printed.
 
-    A line that cannot fail is not a check and is not counted as one; two of
-    them are here because the number they print is worth having beside the
-    checks it bears on.
+    A line that cannot fail is not a check and is not counted as one; such a
+    line is here only where the number it prints is worth having beside the
+    checks it bears on, and the summary counts them apart.
     """
     results.append((bool(ok), what, detail, report))
 
@@ -248,7 +248,7 @@ def the_part() -> None:
     outer = A.CHEEK_Y1 - (A.BORE_Y + A.BORE_DIA / 2)
     clearance(inner, A.CLEARANCES["bore to cheek inner face"],
               "wall inboard of the bore", "cheek inner face to bore")
-    clearance(outer, A.CLEARANCES["bore to cheek inner face"],
+    clearance(outer, A.CLEARANCES["bore to cheek outer face"],
               "wall outboard of the bore", "bore to cheek outer face")
     clearance(A.ROOF_Z1 - A.ROOF_Z0, 1.2, "roof thickness", "roof")
     clearance(A.SKIRT_Y1 - A.SKIRT_Y0, 1.2, "skirt thickness", "skirt")

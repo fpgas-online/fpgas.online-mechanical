@@ -42,8 +42,10 @@ BEL_TOL = 0.254
 #: Measured off Bel's front view, whose plot scale is recovered per
 #: axis from the two overall dimensions it states.  The axes agree
 #: to 0.58 %; figures from this
-#: view are good to about +/-0.20 mm.
-READ_TOL = 0.20
+#: may be off by the first figure below (the axes' disagreement over
+#: the housing, plus a line's width), and are given the second.
+READ_ERR = 0.152
+READ_TOL = 0.2
 PLOT_ANISO = 0.99420
 
 #: One LED window, as distances from the jack's centre plane and the
@@ -76,7 +78,7 @@ PEG_X = 7.649
 PEG_SPACING_DXF = 16.104
 PEG_SPACING_BEL = 16.13
 
-#: The light pipe, from Bivar's drawing.
+#: The light pipe, every figure read off Bivar's drawing.
 PIPE_PART = 'PLP2-4MM'
 PIPE_SERIES = 'PLP2'
 PIPE_LEN = 4.0
@@ -88,7 +90,7 @@ PIPE_HOLE = 2.92
 PIPE_HOLE_PLUS, PIPE_HOLE_MINUS = 0.08, 0.05
 PANEL_MIN, PANEL_MAX = 1.19, 2.36
 PIPE_MATERIAL = 'polycarbonate, 94V-0, clear'
-PIPE_ON_SHEET = 'PLP2-4MM is on the offering list; material polycarbonate, 94V-0, clear'
+PIPE_ON_SHEET = 'PLP2-4MM is on the offering list, 4 mm (0.157"); Bivar PLP2-XXX rev Y; material polycarbonate, 94V-0, clear'
 
 #: The bore: a cylinder at 45 degrees in the X-Z plane, rising
 #: forwards.  Along its axis z - x does not change, so the plane the
@@ -139,6 +141,7 @@ CLEARANCES = {
     'plug aperture': 0.45,
     'pipe tip to the LED window at maximum material': 0.3,
     'bore to cheek inner face': 0.8,
+    'bore to cheek outer face': 1.8,
     'skirt to shield': 0.3,
     'side EMI spring deflection': 0.3,
     'roof to shield': 0.86,
@@ -162,13 +165,13 @@ ADAPTER = BoardSpec(
                note="Digilent, Arty A7 rev E.0, sheet 8 of 12 (ETHERNET): J9 is 08B0-1X1T-36-F."),
         Source(label="Jack drawing",
                ref="https://www.belfuse.com/media/drawings/products/magjack%20ICMs/dr-mag-08b0-1x1t-36-f.pdf",
-               note="Bel 08B01X1T36-F rev E; MEASURED figures are scaled off its front and side views."),
+               note="Bel 08B01X1T36-F rev E; its text is outlines, so STATED figures are typed from it, and MEASURED figures are scaled off its front and side views."),
         Source(label="Board drawing",
                ref="https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7.zip",
                note="Digilent, Arty_A7_DXF.DXF: board locks 16.104 apart against Bel's 16.13; centre plane y = 44.0, and through Bel's 7.75 the front face x = -0.101 +/-0.628, which is how far Digilent's own plot of the jack disagrees."),
         Source(label="Light pipe drawing",
                ref="https://www.bivar.com/parts_content/Datasheets/PLP2-XXX.pdf",
-               note="Bivar PLP2-XXX rev Y: Ø2.8 pipe on Ø3.1 ribs, Ø3.3 flange, Ø0.115 in hole, 0.047-0.093 in panel."),
+               note="Bivar PLP2-XXX rev Y, read as text: Ø2.8 pipe on Ø3.1 ribs, Ø3.3 x 0.8 flange, Ø0.115 in hole, 0.047-0.093 in panel."),
     ),
     notes=(
         "J9's LED windows stand 0.64 mm proud of the face the cheeks land on, so the pipe tips are set from the window, at maximum material.",
@@ -176,6 +179,6 @@ ADAPTER = BoardSpec(
         "Print upside down, on the top face: the facets and the bores are then 45 degree overhangs and nothing needs support.",
         "The press fit is Bivar's Ø2.92 +0.08/-0.05 and that governs, not the general tolerance; ream it if the printed hole comes out undersize.",
         "A plug and a plain boot pass under the cheeks; a snagless boot standing proud of the plug's own top face within 7 mm of the jack will foul them.",
-        "STATED is Bel's own dimension, +/-0.254; MEASURED is read off its geometry, +/-0.20; DERIVED is worked out from those and Bivar's pipe.",
+        "STATED is Bel's own dimension, +/-0.254; MEASURED is read off its geometry, +/-0.20 (a reading may be 0.15 out); DERIVED is worked out from those and Bivar's pipe.",
     ),
 )
