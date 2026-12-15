@@ -1,10 +1,14 @@
 """Fabrication drawing for the Arty A7 Ethernet light pipe adapter.
 
-Three views of a part 20 mm across, so 5:1, first angle: the front elevation
-at the top, the plan under it, and a section through one bore to its left.
-The section is the view the part exists for -- it is the only one that shows
-the 45 degree bore, the light pipe in it and the LED window it looks at, all
-in true shape.
+Three views of a part 20 mm across, so 5:1, first angle (ISO 5456-2): the
+front elevation at the top; the plan under it, which is where first angle
+puts the view from above, and so drawn with the part's back towards the
+elevation and its front, the cheeks, at the bottom; and a section through
+the right-hand bore, looking inboard, to the elevation's left, which is where
+first angle puts a view looking from right to left, with the part's back
+towards the elevation again.  The section is the view the part exists for --
+it is the only one that shows the 45 degree bore, the light pipe in it and
+the LED window it looks at, all in true shape.
 
 The jack the adapter clips onto is drawn in every view as an adjacent part,
 because every dimension on the sheet is to a feature of that jack and a
@@ -28,10 +32,17 @@ from .view import View
 H = math.sqrt(0.5)
 
 GAP = 14.0              # between views, for the dimensions that go there
+#: Between the section and the elevation, which is wider: the section's
+#: three heights from the board are dimensioned there, and at GAP the third
+#: of them landed on the elevation's skirt.
+SIDE_GAP = 20.0
 #: Room above the view block for a caption and the overall width dimension,
-#: and below it for the stack of dimensions under the plan.
+#: and below it for what is under the plan: the roof slots' callout and the
+#: lower end of the A-A cutting plane, whose letter reaches 6.2 below it.
+#: Not the 14 there was when the bore's Y was dimensioned there too: the
+#: fitting note needed the notes band's two millimetres.
 TOP_ROOM = 18.0
-BOTTOM_ROOM = 14.0
+BOTTOM_ROOM = 12.0
 SCALE = 5.0
 
 #: Room in front of the cheek for the light pipe's flange, which stands
@@ -52,7 +63,8 @@ PIPE = "#7a4a00"
 
 LEGEND = [
     ("outline", "The printed part"),
-    ("hidden", "Hidden detail: bores and the pocket"),
+    (("line", style.W_HIDDEN, style.C_HIGHLIGHT, style.D_HIDDEN),
+     "Hidden detail: bores, pockets, LED windows"),
     ("phantom", "The RJ45 J9 and its EMI springs, adjacent parts"),
     ("usbc", "The two Bivar light pipes, bought"),
 ]
@@ -213,14 +225,25 @@ def draw_front(c: Canvas, v: View) -> None:
            colour=style.C_LINE, dash=style.D_CENTRE)
 
 
+def plan_pt(v: View, x: float, y: float) -> tuple[float, float]:
+    """A point of the part in the plan: Y across, X up the sheet.
+
+    First angle puts the view from above under the elevation with the side
+    nearest the elevation the side furthest from the viewer of the
+    elevation: the part's back at the top, its front at the bottom.
+    """
+    return v.pt(y, x)
+
+
 def draw_plan(c: Canvas, v: View) -> None:
-    """Looking down.  The front of the part is at the top of the view, which
-    is where first angle projection puts it under the elevation."""
+    """Looking down.  The back of the part is at the top of the view and its
+    front, the cheeks, at the bottom, which is how first angle projection
+    puts the plan under the elevation."""
     def box(x0, x1, y0, y1, **kw):
-        _box(c, v, y0, y1, -x1, -x0, **kw)
+        _box(c, v, y0, y1, x0, x1, **kw)
 
     def pt(x, y):
-        return v.pt(y, -x)
+        return plan_pt(v, x, y)
 
     box(0.0, A.BODY_D, -A.SHIELD_W / 2, A.SHIELD_W / 2, **PHANTOM)
     for side in (1, -1):
@@ -248,7 +271,8 @@ def draw_plan(c: Canvas, v: View) -> None:
         ellipse(c, cx, cy, v.d(A.PRESS_DIA / 2 * H), v.d(A.PRESS_DIA / 2),
                 w=style.W_OUTLINE)
         dims.centre_mark(c, cx, cy, v.d(A.PRESS_DIA / 2), over=1.2)
-    # Barely past the part at the front, where the PLAN caption is.
+    # Barely past the part at the front, under the view, and stopping at
+    # the back, where the PLAN caption is.
     c.line(*pt(A.CHEEK_X0 - 0.4, 0), *pt(JACK_BACK, 0),
            w=style.W_CENTRE, colour=style.C_LINE, dash=style.D_CENTRE)
 
@@ -275,8 +299,15 @@ def section_outline() -> list[tuple[float, float]]:
 def draw_section(c: Canvas, v: View) -> None:
     """Through one bore: the part cut, the pipe in it, the jack beside it."""
     # The jack, cut by the same plane.  At this Y the plane passes through an
-    # LED window, which is the whole reason the bore is where it is.
-    _box(c, v, 0.0, A.BODY_D, 0.0, A.SHIELD_H, **PHANTOM)
+    # LED window, which is the whole reason the bore is where it is.  Its
+    # front face and its top only: it runs on 25.5 mm behind the view's
+    # edge, and a closing line drawn there is an edge the jack does not
+    # have, which the section's height dimensions and its callouts' text
+    # then sat on.
+    c.line(*v.pt(0.0, 0.0), *v.pt(0.0, A.SHIELD_H), w=style.W_PHANTOM,
+           colour=JACK, dash=style.D_PHANTOM)
+    c.line(*v.pt(0.0, A.SHIELD_H), *v.pt(v.model_x1, A.SHIELD_H),
+           w=style.W_PHANTOM, colour=JACK, dash=style.D_PHANTOM)
     c.line(*v.pt(v.model_x0, 0.0), *v.pt(v.model_x1, 0.0),
            w=style.W_PHANTOM, colour=JACK, dash=style.D_PHANTOM)
     c.line(*v.pt(0.0, A.APERTURE_Z1), *v.pt(v.model_x1, A.APERTURE_Z1),
@@ -318,15 +349,36 @@ def draw_section(c: Canvas, v: View) -> None:
     c.line(*a, *b, w=style.W_CENTRE, colour=style.C_LINE, dash=style.D_CENTRE)
 
 
+def fitting_note() -> str:
+    """How the part goes on, worked out from its geometry.
+
+    Every figure is the data's: the pocket is open at the bottom and the
+    roof's slots go through it, so lowered from above the LED windows rise
+    into the pockets and the top EMI springs into the slots.  Nothing is at
+    the drawn height to stop it; the first thing it lands on is the pockets'
+    ceilings on the windows' tops, and what that leaves over the plug is
+    worked here.  The pipes go in first because they are pressed in along
+    the bore, back and down, and on the jack that load would go into the
+    LED windows.
+    """
+    drop = round(A.POCKET_Z1 - A.WINDOW_Z1, 2)
+    left = round(A.CHEEK_Z0 - A.APERTURE_Z1 - drop, 2)
+    return (
+        "Fit (from the geometry, untried): pipes in first, on the bench; "
+        f"then down onto {A.JACK_DESIGNATOR} from above, cheeks on its face, "
+        "LED windows up into the pockets, top springs into the slots. Pushed "
+        f"home it sits {drop:.2f} low, {left:.2f} clear of the plug.")
+
+
 def _text() -> tuple[list[str], list[str]]:
     notes = [
         "First angle; SECTION A-A is on the right-hand bore's axis. Origin "
         "on the jack's centre plane, in its front face, at the board's top "
         "surface: X back, Y across, Z up. Symmetric about Y = 0.",
-        f"Two Bivar {A.PIPE_PART} pipes in clear polycarbonate, pressed in "
-        "from the facet until the flange seats. Each lens looks up and "
-        "forward at 45 degrees, so a camera looking straight down sees it "
-        "obliquely.",
+        f"Two Bivar {A.PIPE_PART} pipes, pressed in from the facet until the "
+        "flange seats. Each lens looks up and forward at 45 degrees, so a "
+        "camera looking straight down sees it obliquely.",
+        fitting_note(),
     ]
     notes += list(A.ADAPTER.notes)
     src = [f"{s.label}: {s.ref}" + (f" - {s.note}" if s.note else "")
@@ -392,7 +444,7 @@ def render_light_pipe(*, drawing_no: str, version: str,
     view_h = A.CHEEK_Z1 * SCALE
     plan_h = (JACK_BACK - A.CHEEK_X0) * SCALE
     sect_w = (JACK_BACK - A.CHEEK_X0 + SECT_NOSE) * SCALE
-    block_w = sect_w + GAP + front_w
+    block_w = sect_w + SIDE_GAP + front_w
     block_h = view_h + GAP + plan_h
 
     max_band = (style.SHEET_SIZES[sheet_size][1] - 2 * style.FRAME_MARGIN
@@ -414,14 +466,14 @@ def render_light_pipe(*, drawing_no: str, version: str,
     left = area.x + 2.0
     top = area.y1 - TOP_ROOM
 
-    front = Rect(left + sect_w + GAP, top - view_h, front_w, view_h)
+    front = Rect(left + sect_w + SIDE_GAP, top - view_h, front_w, view_h)
     plan = Rect(front.x, front.y - GAP - plan_h, front_w, plan_h)
     sect = Rect(left, front.y, sect_w, view_h)
 
     front_v = View(front, -A.WIDTH / 2, 0.0, A.WIDTH / 2, A.CHEEK_Z1,
                    SCALE, "5:1", front.cx, front.y)
-    plan_v = View(plan, -A.WIDTH / 2, -JACK_BACK, A.WIDTH / 2, -A.CHEEK_X0,
-                  SCALE, "5:1", plan.cx, plan.y + JACK_BACK * SCALE)
+    plan_v = View(plan, -A.WIDTH / 2, A.CHEEK_X0, A.WIDTH / 2, JACK_BACK,
+                  SCALE, "5:1", plan.cx, plan.y - A.CHEEK_X0 * SCALE)
     sect_v = View(sect, A.CHEEK_X0 - SECT_NOSE, 0.0, JACK_BACK, A.CHEEK_Z1,
                   SCALE, "5:1", sect.x - (A.CHEEK_X0 - SECT_NOSE) * SCALE,
                   sect.y)
@@ -438,7 +490,7 @@ def render_light_pipe(*, drawing_no: str, version: str,
     _dimension_front(c, front_v, front)
     _dimension_plan(c, plan_v, plan)
     _dimension_section(c, sect_v, sect)
-    _section_marks(c, front_v, plan_v)
+    _section_marks(c, plan_v, plan)
 
     rows = _bore_rows()
     block = sheet.column_block(
@@ -505,14 +557,14 @@ def _dimension_front(c: Canvas, v: View, r: Rect) -> None:
 
 
 def _dimension_plan(c: Canvas, v: View, r: Rect) -> None:
-    """Depths in the gutter on the right, the bore across the bottom.
+    """Depths down both sides, the roof slots called out under the view.
 
     The slot is called out rather than dimensioned twice: there are two of
     them, they are identical, and a third row of dimensions under this view
     would take the notes band's last ten millimetres.
     """
     def pt(x, y):
-        return v.pt(y, -x)
+        return plan_pt(v, x, y)
 
     # One dimension each side: the gutter on the right is nine millimetres
     # to the annotation column.
@@ -520,16 +572,18 @@ def _dimension_plan(c: Canvas, v: View, r: Rect) -> None:
                 -10.0, horizontal=False, value=A.ROOF_X1 - A.CHEEK_X0)
     dims.linear(c, pt(A.CHEEK_X0, A.ROOF_Y1), pt(0.0, A.ROOF_Y1), 7.0,
                 horizontal=False, value=-A.CHEEK_X0)
-    dims.linear(c, pt(A.SLOT_X1, 0.0), pt(A.SLOT_X1, A.BORE_Y),
-                r.y - 9.0 - v.y(-A.SLOT_X1), horizontal=True,
-                value=A.BORE_Y, ext_start=r.y - 2.0)
-    # Out through the bottom edge and written leftwards under the view.
-    # From the paper on the left its leader had to cross the overall depth,
-    # which is dimensioned down that side; under the view, left of the
-    # bore's dimension, it crosses nothing but the part's own edge.
-    slot = pt(A.SLOT_X1 * 0.75, -(A.SLOT_Y0 + A.SLOT_Y1) / 2)
-    dims.leader(c, slot, (slot[0] - 5.0, r.y - 7.0),
-                f"2 slots {A.SLOT_Y1 - A.SLOT_Y0:.2f} x {A.SLOT_X1:.2f}, "
+    # The bores' Y is not dimensioned here: the bore schedule gives it, and
+    # ISO 129-1 gives a feature one dimension.  Under the view on the right
+    # is where the A-A cutting plane ends, on the bore's own axis.
+    #
+    # The slot's leader runs down the open channel between the cheeks and
+    # out through the bottom of the view, and is written leftwards under it:
+    # from the paper on the left it would cross the overall depth, which is
+    # dimensioned down that side.
+    slot = pt(A.SLOT_X1 * 0.2, -(A.SLOT_Y0 + A.SLOT_Y1) / 2)
+    dims.leader(c, slot, (pt(0.0, -A.CHEEK_Y0)[0] + 1.0, r.y - 7.0),
+                f"2 slots {A.SLOT_Y1 - A.SLOT_Y0:.2f} x {A.SLOT_X1:.2f} at "
+                f"Y +/-{A.SLOT_Y0:.2f}..{A.SLOT_Y1:.2f}, through, "
                 "clear of the top EMI springs")
     # Beside the marker, as in the elevation: directly under it is
     # the view's own centre line.
@@ -552,11 +606,15 @@ def _dimension_section(c: Canvas, v: View, r: Rect) -> None:
     # shares with the plan below it: the skirt's bottom edge, the cheeks'
     # underside and the roof, which between them tie every part of it to the
     # board.
+    # At 5, 11 and 17 mm from the section's edge: each value is written on
+    # the near side of its line, so this spacing keeps it off the line
+    # before it, and off the jack's phantom edge for the first, and the last
+    # line stays three millimetres short of the elevation's skirt.
     dims.linear(c, v.pt(JACK_BACK, 0.0), v.pt(JACK_BACK, A.SKIRT_Z0), 5.0,
                 horizontal=False, value=A.SKIRT_Z0)
-    dims.linear(c, v.pt(JACK_BACK, 0.0), v.pt(JACK_BACK, A.CHEEK_Z0), 12.0,
+    dims.linear(c, v.pt(JACK_BACK, 0.0), v.pt(JACK_BACK, A.CHEEK_Z0), 11.0,
                 horizontal=False, value=A.CHEEK_Z0, ext_start=r.x1 + 2.0)
-    dims.linear(c, v.pt(JACK_BACK, 0.0), v.pt(JACK_BACK, A.ROOF_Z0), 19.0,
+    dims.linear(c, v.pt(JACK_BACK, 0.0), v.pt(JACK_BACK, A.ROOF_Z0), 17.0,
                 horizontal=False, value=A.ROOF_Z0, ext_start=r.x1 + 2.0)
 
     # Every callout but the roof's points at something left of the column
@@ -583,7 +641,8 @@ def _dimension_section(c: Canvas, v: View, r: Rect) -> None:
         (v.pt(0.0, A.APERTURE_Z1),
          f"{A.CHEEK_Z0 - A.APERTURE_Z1:.2f} clear of the plug", {}),
         (v.pt(0.5, A.SHIELD_H),
-         f"{A.ROOF_Z0 - A.SHIELD_H:.2f} clear of the shield", {}),
+         f"{A.ROOF_Z0 - A.SHIELD_H - A.BEL_TOL / 2:.2f} clear of the shield "
+         "at MMC", {}),
         (v.pt(0.3, (A.WINDOW_Z0 + A.WINDOW_Z1) / 2),
          f"LED window in {A.JACK_DESIGNATOR}", {"colour": style.C_HIGHLIGHT}),
     ]
@@ -607,20 +666,35 @@ def _dimension_section(c: Canvas, v: View, r: Rect) -> None:
                       label_dy=-5.2)
 
 
-def _section_marks(c: Canvas, front: View, plan: View) -> None:
-    """The A-A cutting plane, marked on the two views it is taken from."""
-    for v, a, b in ((front, front.pt(A.BORE_Y, 0.0),
-                     front.pt(A.BORE_Y, A.CHEEK_Z1)),
-                    (plan, plan.pt(A.BORE_Y, -JACK_BACK),
-                     plan.pt(A.BORE_Y, -A.CHEEK_X0))):
-        # Inside the view at the top end: above it is the stack of width
-        # dimensions, and the arrow and its letter landed on the first of
-        # them.
-        c.line(a[0], a[1] - 4.0, b[0], b[1] - 1.0, w=style.W_CENTRE,
-               colour=style.C_DIM, dash=style.D_CENTRE)
-        c.arrow(a[0], a[1] - 4.0, 90, colour=style.C_DIM)
-        c.arrow(b[0], b[1] - 1.0, -90, colour=style.C_DIM)
-        c.text(a[0] + 2.2, a[1] - 5.6, "A", size=style.T_LABEL,
-               colour=style.C_DIM, bold=True)
-        c.text(b[0] + 2.2, b[1] - 5.0, "A", size=style.T_LABEL,
-               colour=style.C_DIM, bold=True)
+#: The cutting plane's ends: how far past the part each runs, and the
+#: length of the wide stroke that marks it (ISO 128-44: a narrow chain line,
+#: wide at its ends), and of the arrow's shaft across it.
+CUT_PAST = 2.5
+CUT_END = 4.0
+CUT_SHAFT = 5.0
+
+
+def _section_marks(c: Canvas, plan: View, r: Rect) -> None:
+    """The A-A cutting plane, on the plan, where it cuts the part end to end.
+
+    The plane is the right-hand bore's axis, X-Z, so in the plan it is a line
+    up the sheet at Y = BORE_Y.  The section looks inboard, from +Y towards
+    -Y, so each end carries an arrow across the line pointing left, the
+    direction of viewing, with its letter at the arrow.  Only the plan
+    carries it: the plan is where the plane passes through the part from
+    back to front, and the elevation's ends would land on its stack of width
+    dimensions and among the jack's phantom lines.
+    """
+    x = plan.x(A.BORE_Y)
+    top, bottom = r.y1 + CUT_PAST, r.y - CUT_PAST
+    c.line(x, bottom + CUT_END, x, top - CUT_END, w=style.W_CENTRE,
+           colour=style.C_DIM, dash=style.D_CENTRE)
+    for end, inward, letter_dy in ((top, -1, 1.2),
+                                   (bottom, 1, -1.2 - style.T_LABEL)):
+        c.line(x, end, x, end + inward * CUT_END, w=style.W_OUTLINE,
+               colour=style.C_DIM)
+        c.line(x, end, x - CUT_SHAFT + style.ARROW_LEN, end, w=style.W_THIN,
+               colour=style.C_DIM)
+        c.arrow(x - CUT_SHAFT, end, 180, colour=style.C_DIM)
+        c.text(x - CUT_SHAFT / 2, end + letter_dy, "A", size=style.T_LABEL,
+               colour=style.C_DIM, bold=True, anchor="middle")

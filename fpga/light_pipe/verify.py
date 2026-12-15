@@ -233,6 +233,25 @@ def on_the_jack() -> None:
     check(A.ROOF_X1 <= A.BODY_D,
           "the roof stays on the jack",
           f"it reaches x {A.ROOF_X1} of a {A.BODY_D} mm body")
+    # Nothing stops the part at its drawn height: lowered on from above, as
+    # the open-bottomed pockets and the through slots let it be, it goes
+    # down until the first of these meets the jack.  The sheet's fitting
+    # note says that is the pockets' ceilings on the LED windows, and that
+    # the cheeks then still clear the plug; both are checked here.
+    landings = {
+        "the pockets' ceilings on the LED windows": A.POCKET_Z1 - A.WINDOW_Z1,
+        "the roof on the shield": A.ROOF_Z0 - A.SHIELD_H,
+        "the skirts on the board": A.SKIRT_Z0,
+    }
+    first = min(landings, key=landings.get)
+    drop = landings[first]
+    check(first == "the pockets' ceilings on the LED windows",
+          "pushed home, it lands on the LED windows, as the sheet says",
+          "; ".join(f"{k} {v:.3f} mm down" for k, v in landings.items()))
+    clearance(A.CHEEK_Z0 - drop - A.APERTURE_Z1, 0.0,
+              "and pushed home, the cheeks still clear the plug aperture",
+              f"cheek underside at z {A.CHEEK_Z0 - drop:.3f}, aperture top at "
+              f"{A.APERTURE_Z1}")
     # The cheeks' back faces are the only stop; they have to land on the
     # front face and not on the side springs where those wrap round it.
     check(A.CHEEK_Y1 > half_max and A.SIDE_SPRING_Z1 < A.CHEEK_Z0,
