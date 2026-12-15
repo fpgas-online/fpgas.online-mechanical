@@ -818,7 +818,7 @@ def dim_text_band() -> float:
     Named because two separate reservations want it -- the overall dimensions
     and the Pmod host spacing -- and they were two copies of the same sum.
     """
-    return style.T_DIM + style.descender(style.T_DIM) + style.DIM_TEXT_GAP
+    return dims.value_reach(style.T_DIM)
 
 
 def overall_width_line(board: Rect, chain_edge: str) -> tuple[float, float]:
@@ -977,12 +977,17 @@ def _edge_reach(view: View, spec: BoardSpec, height_edge: str) -> float:
     The board's own edge if nothing overhangs it.  On FPGA-ULX3S a
     connector on the right reaches far enough past the board that the
     height's value, written on the inner side of a line OVERALL_GAP out,
-    lay on its outline.
+    lay on its outline.  To the outside of each line's ink, not its
+    middle: the board's edge is drawn at W_OUTLINE and a part at
+    W_COMPONENT, and half of each stands outside the coordinate.
     """
     o = spec.outline
+    board_ink, part_ink = style.W_OUTLINE / 2, style.W_COMPONENT / 2
     if height_edge == "right":
-        return max([view.x(o.width)] + [view.x(f.x1) for f in spec.features])
-    return min([view.x(0.0)] + [view.x(f.x0) for f in spec.features])
+        return max([view.x(o.width) + board_ink]
+                   + [view.x(f.x1) + part_ink for f in spec.features])
+    return min([view.x(0.0) - board_ink]
+               + [view.x(f.x0) - part_ink for f in spec.features])
 
 
 def _height_line(board: Rect, height_edge: str,
