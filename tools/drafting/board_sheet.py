@@ -1328,7 +1328,7 @@ def legend_height(rows: int) -> float:
 
 
 def draw_legend(sheet: Sheet,
-                entries: list[tuple[str | tuple, str]]) -> None:
+                entries: list[tuple[str | tuple, str]]) -> Rect | None:
     """A key to the line styles, in the annotation column.
 
     Each entry is a style and its label.  The style is the name of one of
@@ -1339,9 +1339,11 @@ def draw_legend(sheet: Sheet,
     Without one, the only thing telling a reader that a grey chain-double-dot
     rectangle is an adjacent part and a red one is a component is the colour,
     and these sheets are meant to be printed.
+
+    Returns the block the legend took, or None if there was nothing to key.
     """
     if not entries:
-        return
+        return None
     rect = sheet.column_block(legend_height(len(entries)))
     c = sheet.canvas
     y = sheet.heading(rect, "LEGEND")
@@ -1379,6 +1381,7 @@ def draw_legend(sheet: Sheet,
         c.text(rect.x + LEGEND_SWATCH + 3.0, cy - style.T_NOTE / 2, label,
                size=style.T_NOTE)
         y -= LEGEND_ROW
+    return rect
 
 
 def _legend_entries(spec: BoardSpec, overlay: BoardSpec | None
@@ -1554,8 +1557,10 @@ def notes_spill_needed(sheet: Sheet, notes: list[str], sources: list[str],
 
 def _place_notes_and_sources(sheet: Sheet, notes: list[str],
                              sources: list[str], columns: int = 2,
-                             spill: float | None = None) -> None:
+                             spill: float | None = None) -> list[Rect]:
     """Draw the notes and sources in the band across the bottom of the sheet.
+
+    Returns the columns they were flowed into, in reading order.
 
     The band comes first and is used in full.  Only when it cannot hold
     everything does the tail spill into the annotation column, and then into
@@ -1571,6 +1576,7 @@ def _place_notes_and_sources(sheet: Sheet, notes: list[str],
     if spill > 0:
         cols = cols + [sheet.column_block_bottom(spill)]
     sheet.notes_columns(cols, blocks)
+    return cols
 
 
 def draw_overlay(c: Canvas, view: View, spec: BoardSpec) -> None:

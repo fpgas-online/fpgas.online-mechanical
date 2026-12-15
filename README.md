@@ -21,8 +21,9 @@ it, so a new board is a new directory and does not disturb the others.
 | [`tinytapeout/`](tinytapeout/README.md) | `TT-DB-*` -- Tiny Tapeout demo boards, one sheet per distinct geometry |
 | [`tinytapeout/mounting_plate/`](tinytapeout/mounting_plate/README.md) | `TT-MP-*` -- The plate every demo board revision bolts onto, and its drill templates |
 | [`tinytapeout/camera_holder/`](tinytapeout/camera_holder/README.md) | `TT-MP-CAM65`, `TT-MP-CAM120` -- A printed stand on the plate that holds a Camera Module v1.3 over whichever board is on it, one per lens, with STEP solids and a DXF |
+| [`tinytapeout/pmod_pin1/`](tinytapeout/pmod_pin1/README.md) | No sheet: pictures for the docs site, where pin 1 is on the demo board v3.2's Pmod sockets and on the Pmod HAT Adapter's ports |
 | [`raspberry_pi/`](raspberry_pi/README.md) | `RPI-*` -- Raspberry Pi boards, and boards that take their HATs, each with a Digilent Pmod HAT Adapter overlaid, and the Raspberry Pis all on the one outline they share |
-| [`raspberry_pi_camera/`](raspberry_pi_camera/README.md) | `RPICAM-*` -- Raspberry Pi camera modules, with the lens module, its optical axis and the FFC connector marked; the OV5647's stock, autofocus and 120 degree lenses, every figure declared and derived, and their focus; then where to put an OV5647 camera over a board to frame it: how high, in two elevations drawing both lenses' fields of view, whether it is in focus there, and where |
+| [`raspberry_pi_camera/`](raspberry_pi_camera/README.md) | `RPICAM-*` -- Raspberry Pi camera modules, with the lens module, its optical axis and the FFC connector marked; the OV5647's stock, autofocus and 120 degree lenses, every figure declared and derived, and their focus; then where to put an OV5647 camera over a board to frame it: over the plate, the Arty and the Acorn, how high the Camera Module v1.3's lens face goes and where, with its lens refocused, in two elevations |
 | [`fpga/`](fpga/README.md) | `FPGA-*` -- FPGA development boards, one sheet each, with Pmod, USB, Ethernet and LEDs marked |
 | [`fpga/light_pipe/`](fpga/light_pipe/README.md) | `FPGA-LP-ARTY` -- A printed clip that brings the Arty A7's Ethernet LEDs, which face forwards, round to a face you can see from above |
 | [`accessories/`](accessories/README.md) | `ACC-*` -- Parts that are none of the boards above but turn up in the same assemblies, such as Pi-to-Pmod adapters and PoE splitters, with [a comparison of the two Pi-to-Pmod adapters](accessories/raspmod-vs-pmod-hat.md) |
@@ -192,12 +193,20 @@ Each thumbnail links to the PDF. The same sheet is also there as SVG.
 </td>
 <td width="33%" valign="top" align="center">
 <a href="raspberry_pi_camera/output/over-tt-mounting-plate.pdf"><img src="raspberry_pi_camera/output/previews/over-tt-mounting-plate.png" width="270" alt="RPICAM-OVER-PLATE Camera over the TT Mounting Plate"></a><br>
-<b>RPICAM-OVER-PLATE</b> Camera over the TT Mounting Plate<br>Camera Module OV5647, 65 and 120 degree lenses
+<b>RPICAM-OVER-PLATE</b> Camera over the TT Mounting Plate<br>Camera Module v1.3, stock 65 degree lens: lens face heights
 </td>
 <td width="33%" valign="top" align="center">
 <a href="raspberry_pi_camera/output/over-arty-a7.pdf"><img src="raspberry_pi_camera/output/previews/over-arty-a7.png" width="270" alt="RPICAM-OVER-ARTY Camera over the Arty A7"></a><br>
-<b>RPICAM-OVER-ARTY</b> Camera over the Arty A7<br>Camera Module OV5647, 65 and 120 degree lenses
+<b>RPICAM-OVER-ARTY</b> Camera over the Arty A7<br>Camera Module v1.3, stock 65 degree lens: lens face heights
 </td>
+</tr>
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="raspberry_pi_camera/output/over-acorn-cle-215-plus.pdf"><img src="raspberry_pi_camera/output/previews/over-acorn-cle-215-plus.png" width="270" alt="RPICAM-OVER-ACORN Camera over the Acorn CLE-215+"></a><br>
+<b>RPICAM-OVER-ACORN</b> Camera over the Acorn CLE-215+<br>Camera Module v1.3, stock 65 degree lens: lens face heights
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
 </tr>
 </table>
 
@@ -348,6 +357,70 @@ printed 100 mm scale bar on each axis for exactly this reason: measure them
 before drilling. See
 [the mounting plate README](tinytapeout/mounting_plate/README.md).
 
+## Pictures for the docs site
+
+Some sheets are also drawn as pictures for
+[the fpgas.online docs](https://github.com/fpgas-online/fpgas.online-docs),
+in an `output/docs/` directory beside the sheet: the views on their own,
+for the page about the board, and the whole sheet, for a "full drawing"
+link, each as SVG and PNG and each twice -- as drafted, for the light theme,
+and recoloured to read on the dark theme's ground. Both have a transparent
+ground, so neither is a white page on a dark site. The views are the
+sheet's own layout cut into panels and stacked: on
+[`RPICAM-OVER-ACORN`](raspberry_pi_camera/output/docs/over-acorn-cle-215-plus-views-light.png)
+the two elevations, the plan, the notes beside the plan, the heights table
+and the legend, each a panel of its own so that the picture is narrow enough
+to print its smallest text at 2.5 mm or more across an A4 page. On
+[`TT-MP-PLATE`](tinytapeout/mounting_plate/output/docs/tt-generic-mounting-plate-views-light.png),
+for a builder fitting a demo board and not whoever cuts the plate, they are
+the plan, the legend, the table of which board revisions use each hole, and
+the notes (the standoffs and fasteners, and the sources), a column to a
+panel. Its whole-sheet pictures are PNG only: the whole-sheet SVG is over the
+commit-size hook's 400-line limit, so the docs link
+[the sheet's own PDF](tinytapeout/mounting_plate/output/tt-generic-mounting-plate.pdf)
+for the zoomable full drawing. On
+[`TT-MP-FIT`](tinytapeout/mounting_plate/output/docs/tt-generic-mounting-plate-fitting-guide-views-a-light.png),
+the guide to fitting a board, the views are two pictures, `-views-a` (each
+board revision on the plate, two to a panel, and the legend) and `-views-b`
+(the placement and USB-C tables, and the notes), because the SVG of them all
+is over the same limit; a third picture, `-v3`, is the two version 3 boards
+(DB ETR v3.2 and v3.3) and the legend alone, for the step that puts one on
+the plate. Its whole-sheet pictures are PNG only, linking
+[the sheet's PDF](tinytapeout/mounting_plate/output/tt-generic-mounting-plate-fitting-guide.pdf).
+On [`RPICAM-OVER-PLATE`](raspberry_pi_camera/output/docs/over-tt-mounting-plate-views-a-light.png),
+where the camera goes over the plate and how high, `-views-a` is the
+elevations with the lens-face dimension chain, the plan with frames A and B,
+the first notes, the heights and frames tables and the legend, and `-views-b`
+the notes that run on and the sources, so that neither is over two and a half
+A4 pages; its whole-sheet pictures are PNG only, linking
+[the sheet's PDF](raspberry_pi_camera/output/over-tt-mounting-plate.pdf).
+[`RPICAM-OVER-ARTY`](raspberry_pi_camera/output/docs/over-arty-a7-views-a-light.png),
+the camera over the Arty A7, is pictured the same way, `-views-a` and
+`-views-b`, its whole-sheet pictures PNG only, linking
+[its PDF](raspberry_pi_camera/output/over-arty-a7.pdf).
+
+Some pictures are of no sheet. [`tinytapeout/pmod_pin1/`](tinytapeout/pmod_pin1/README.md)
+draws where pin 1 is on
+[the demo board v3.2's Pmod sockets](tinytapeout/pmod_pin1/output/docs/tt-demoboard-v3.2-pmods-light.png),
+whose silkscreen corner mark beside pin 6 is easily taken for a pin 1 mark,
+and on
+[the Pmod HAT Adapter's ports](tinytapeout/pmod_pin1/output/docs/digilent-pmod-hat-ports-light.png),
+for the fitting page's cable step. They are written the same way, light and
+dark, SVG and PNG, and held to the same palette and checks, with no sheet to
+cut them from.
+
+The dark pictures' label masks are painted in Furo's page background,
+`#131416`, so they belong on the page background, not inside an admonition,
+a sidebar or a code block with another ground. The whole-sheet PNG is for
+linking; link the SVG for zoom, or the PDF where there is no SVG.
+
+[`tools/docs_images.py`](tools/docs_images.py) writes them as part of
+`make diagrams` and says how to add a sheet;
+[`tools/docs_palette.py`](tools/docs_palette.py) is what each colour becomes
+in the dark, and why. `make check` holds the committed pictures against the
+committed sheet, byte for byte. Text in the dark pictures keeps 7:1 against
+the ground and 4.5:1 against the table fills.
+
 ## Regenerating
 
 ```sh
@@ -407,6 +480,7 @@ derived from keep their own licences:
 | ButterStick board files | Its maker's open hardware licence |
 | Camera Module v1.3 hand-measured drawing | Gert van Loo's |
 | Cynthion board file | Great Scott Gadgets' under the CERN-OHL-P v2 |
+| Digilent Pmod HAT Adapter photographs and reference manual | Digilent's |
 | Icepi Zero board files | Solderpad Hardware Licence 2.1 |
 | Light pipe drawing | Bivar's |
 | Orange Pi PC photographs | Xunlong's, and linux-sunxi's contributors' |

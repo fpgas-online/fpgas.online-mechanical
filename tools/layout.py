@@ -393,6 +393,7 @@ RPICAM_NAMES = {
     LENS_STEM: "lens",                         # the OV5647's lens options
     "over-tt-mounting-plate": "over-plate",    # the TT mounting plate
     "over-arty-a7": "over-arty",               # the Arty A7
+    "over-acorn-cle-215-plus": "over-acorn",   # the Acorn CLE-215+ in its HAT
 }
 
 #: What a camera module sheet's stem leaves behind the lead: the module
@@ -655,6 +656,16 @@ def bundles() -> list[Path]:
 def preview_for(svg: Path) -> Path:
     """Where a sheet's small render belongs: beside it, not in a common pool."""
     return svg.parent / "previews" / f"{svg.stem}.png"
+
+
+def docs_dir_for(svg: Path) -> Path:
+    """Where a sheet's pictures for the docs site belong: beside it too.
+
+    A directory of its own inside the output directory, so that nothing
+    that walks a family's sheets -- ``sheets()``, the PDF check -- takes a
+    picture of a sheet for a sheet.  See ``tools/docs_images.py``.
+    """
+    return svg.parent / "docs"
 
 
 def rel(path: Path | str) -> str:

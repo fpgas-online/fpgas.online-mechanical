@@ -27,6 +27,8 @@ fetch:
 		https://github.com/TinyTapeout/tt123-demo-pcb tmp/src/tt123-demo-pcb
 	tools/fetch_fpga.sh
 	tools/fetch_orangepi_pc.sh
+	tools/fetch_acorn.sh
+	tools/fetch_pmod_pin1.sh
 	@test -d tmp/src/tinytapeout-demoboard-to-raspi || git clone --quiet \
 		https://github.com/psychogenic/tinytapeout-demoboard-to-raspi \
 		tmp/src/tinytapeout-demoboard-to-raspi
@@ -38,13 +40,17 @@ data:
 	$(UV) --with pdfplumber python raspberry_pi_camera/extract.py
 	$(UV) --with pdfplumber --with pillow --with numpy python raspberry_pi_camera/verify.py
 	$(EXTRACT) --with cadquery python fpga/extract.py
+	$(UV) --with cadquery --with pdfplumber python raspberry_pi_camera/arty_revc.py
 	$(UV) python accessories/extract.py
 	$(UV) python tinytapeout/mounting_plate/design.py
 	$(EXTRACT) python fpga/light_pipe/design.py
+	$(UV) python tinytapeout/pmod_pin1/extract.py
 
 ## diagrams: render every sheet as SVG, PDF and PNG, plus the cut files
+## and the docs site's pictures, of the sheets and of no sheet
 diagrams:
 	$(DRAW) python tools/generate_diagrams.py
+	$(DRAW) python tools/docs_images.py
 	$(UV) --with ezdxf python tinytapeout/mounting_plate/export_dxf.py
 	$(UV) --with cadquery python tinytapeout/camera_holder/export_step.py
 	$(UV) --with ezdxf python tinytapeout/camera_holder/export_dxf.py
@@ -64,6 +70,7 @@ check: diagrams
 	$(UV) --with pillow python tools/check_leader_arrows.py
 	$(UV) --with pdfplumber --with pillow python tools/check_drill_template.py
 	$(UV) --with pypdf --with pillow python tools/check_pdfs.py
+	$(DRAW) python tools/check_docs_images.py
 
 # Every output/ directory is build product: `make clean && make diagrams`
 # restores every file in them byte for byte, since
@@ -75,4 +82,5 @@ clean:
 	rm -rf accessories/output raspberry_pi/output fpga/output \
 	       fpga/light_pipe/output raspberry_pi_camera/output \
 	       tinytapeout/output tinytapeout/mounting_plate/output \
-	       tinytapeout/camera_holder/output
+	       tinytapeout/camera_holder/output \
+	       tinytapeout/pmod_pin1/output
