@@ -44,13 +44,13 @@
 <line x1="210" y1="17" x2="210" y2="0" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
 <line x1="0" y1="148.5" x2="25" y2="148.5" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
 <line x1="403" y1="148.5" x2="420" y2="148.5" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
-<line x1="61.135" y1="111.885" x2="61.135" y2="44.435" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<line x1="61.135" y1="44.435" x2="111.635" y2="44.435" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<line x1="22" y1="111.885" x2="111.635" y2="111.885" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<line x1="61.135" y1="58.685" x2="111.635" y2="58.685" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<line x1="61.135" y1="58.725" x2="61.135" y2="45.865" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
-<line x1="61.135" y1="58.725" x2="67.135" y2="58.725" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
-<line x1="61.135" y1="45.865" x2="67.135" y2="45.865" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="61.135" y1="112.52" x2="61.135" y2="45.07" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<line x1="61.135" y1="45.07" x2="111.635" y2="45.07" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<line x1="22" y1="112.52" x2="111.635" y2="112.52" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<line x1="61.135" y1="59.32" x2="111.635" y2="59.32" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<line x1="61.135" y1="59.36" x2="61.135" y2="46.5" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="61.135" y1="59.36" x2="67.135" y2="59.36" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
+<line x1="61.135" y1="46.5" x2="67.135" y2="46.5" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
 <line x1="108.8256" y1="39.5" x2="111.135" y2="35.5" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="106.5162" y1="39.5" x2="111.135" y2="31.5" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="104.2068" y1="39.5" x2="109.6916" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
@@ -71,79 +71,79 @@
 <line x1="69.5658" y1="39.5" x2="75.0506" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="67.2564" y1="39.5" x2="72.7412" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="64.947" y1="39.5" x2="70.4318" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="59.3958" y1="45.115" x2="61.135" y2="42.1025" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="59.0291" y1="45.75" x2="61.135" y2="42.1025" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="62.6376" y1="39.5" x2="68.1224" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="57.0864" y1="45.115" x2="65.813" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="54.777" y1="45.115" x2="63.5036" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="52.4676" y1="45.115" x2="61.1942" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="43.6225" y1="56.435" x2="44.31" y2="55.2443" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="50.1582" y1="45.115" x2="58.8848" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="41.3131" y1="56.435" x2="44.31" y2="51.2443" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="47.8488" y1="45.115" x2="56.5754" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="39.0037" y1="56.435" x2="44.31" y2="47.2443" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="45.5393" y1="45.115" x2="54.266" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="36.6943" y1="56.435" x2="51.9566" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="34.3849" y1="56.435" x2="49.6472" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="32.0755" y1="56.435" x2="47.3378" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="29.7661" y1="56.435" x2="45.0284" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="29" y1="53.762" x2="41.7682" y2="31.6468" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="29" y1="49.762" x2="36.3041" y2="37.1109" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="29" y1="45.762" x2="30.84" y2="42.575" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
-<polyline points="29,56.435 44.31,56.435 44.31,45.115 61.135,45.115 61.135,39.5 111.135,39.5 111.135,30 43.415,30 29,44.415 29,56.435" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
-<polyline points="55.8719,45.8281 48.8008,38.7571 48.3058,39.2521 41.2347,32.181 30.911,42.5047 37.9821,49.5758 37.4871,50.0708 44.5581,57.1419 55.8719,45.8281" fill="#ffffff" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
-<polyline points="55.1647,46.5353 41.0226,32.3931 41.9065,31.5092 39.0781,28.6808 27.4108,40.3481 30.2392,43.1765 31.1231,42.2926 45.2653,56.4347 55.1647,46.5353" fill="none" stroke="#7a4a00" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<line x1="55.8719" y1="57.1419" x2="27.5876" y2="28.8576" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
-<rect x="140.81" y="44.435" width="81.55" height="67.45" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="148.785" y="58.685" width="65.6" height="38.1" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="164.985" y="49.58" width="33.2" height="9.105" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="222.36" y="67.87" width="5.125" height="4.29" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="196.185" y="39.29" width="6" height="5.145" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="135.685" y="67.87" width="5.125" height="4.29" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="160.985" y="39.29" width="6" height="5.145" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<line x1="131.635" y1="111.885" x2="231.535" y2="111.885" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="224.535" y="30" width="7" height="47.135" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<rect x="131.635" y="30" width="7" height="47.135" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="56.7197" y1="45.75" x2="65.813" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="54.4103" y1="45.75" x2="63.5036" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="52.1009" y1="45.75" x2="61.1942" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="43.2559" y1="57.07" x2="44.31" y2="55.2443" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="49.7915" y1="45.75" x2="58.8848" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="40.9465" y1="57.07" x2="44.31" y2="51.2443" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="47.4821" y1="45.75" x2="56.5754" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="38.6371" y1="57.07" x2="44.31" y2="47.2443" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="45.1727" y1="45.75" x2="54.266" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="36.3277" y1="57.07" x2="51.9566" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="34.0183" y1="57.07" x2="49.6472" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="31.7089" y1="57.07" x2="47.3378" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="29.3995" y1="57.07" x2="45.0284" y2="30" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="29" y1="53.762" x2="40.9008" y2="33.1492" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="29" y1="49.762" x2="35.4367" y2="38.6133" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="29" y1="45.762" x2="29.9726" y2="44.0774" stroke="#1a1a1a" stroke-width="0.25" stroke-linecap="round"/>
+<polyline points="29,57.07 44.31,57.07 44.31,45.75 61.135,45.75 61.135,39.5 111.135,39.5 111.135,30 44.05,30 29,45.05 29,57.07" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<polyline points="55.8719,46.4631 48.8008,39.3921 48.3058,39.8871 41.2347,32.816 30.911,43.1397 37.9821,50.2108 37.4871,50.7058 44.5581,57.7769 55.8719,46.4631" fill="#ffffff" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<polyline points="55.1647,47.1703 41.0226,33.0281 41.9065,32.1442 39.0781,29.3158 27.4108,40.9831 30.2392,43.8115 31.1231,42.9276 45.2653,57.0697 55.1647,47.1703" fill="none" stroke="#7a4a00" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<line x1="55.8719" y1="57.7769" x2="27.5876" y2="29.4926" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<rect x="140.81" y="45.07" width="81.55" height="67.45" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="148.785" y="59.32" width="65.6" height="38.1" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="164.985" y="50.215" width="33.2" height="9.105" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="222.36" y="68.505" width="5.125" height="4.29" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="196.185" y="39.925" width="6" height="5.145" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="135.685" y="68.505" width="5.125" height="4.29" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="160.985" y="39.925" width="6" height="5.145" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<line x1="131.635" y1="112.52" x2="231.535" y2="112.52" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="224.535" y="30" width="7" height="47.77" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<rect x="131.635" y="30" width="7" height="47.77" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
 <rect x="131.635" y="30" width="99.9" height="9.5" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<rect x="201.985" y="30" width="29.55" height="26.435" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="201.985" y1="44.415" x2="231.535" y2="44.415" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
-<rect x="205.985" y="44.415" width="16" height="12.7269" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
-<rect x="205.735" y="45.115" width="16.5" height="11.32" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
-<rect x="206.785" y="45.865" width="14.4" height="12.86" fill="none" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
-<polyline points="221.285,37.345 221.2225,36.6712 221.0363,36.009 220.7293,35.3696 220.307,34.7641 219.7765,34.2026 219.1469,33.695 218.429,33.2498 217.635,32.8747 216.7786,32.576 215.8744,32.359 214.9378,32.2273 213.985,32.1831 213.0322,32.2273 212.0956,32.359 211.1914,32.576 210.335,32.8747 209.541,33.2498 208.8231,33.695 208.1935,34.2026 207.663,34.7641 207.2407,35.3696 206.9337,36.009 206.7475,36.6712 206.685,37.345 206.7475,38.0188 206.9337,38.681 207.2407,39.3204 207.663,39.9259 208.1935,40.4874 208.8231,40.995 209.541,41.4402 210.335,41.8153 211.1914,42.114 212.0956,42.331 213.0322,42.4627 213.985,42.5069 214.9378,42.4627 215.8744,42.331 216.7786,42.114 217.635,41.8153 218.429,41.4402 219.1469,40.995 219.7765,40.4874 220.307,39.9259 220.7293,39.3204 221.0363,38.681 221.2225,38.0188 221.285,37.345" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
-<line x1="213.985" y1="61.435" x2="213.985" y2="27.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
-<rect x="131.635" y="30" width="29.55" height="26.435" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<line x1="161.185" y1="44.415" x2="131.635" y2="44.415" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
-<rect x="141.185" y="44.415" width="16" height="12.7269" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
-<rect x="140.935" y="45.115" width="16.5" height="11.32" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
-<rect x="141.985" y="45.865" width="14.4" height="12.86" fill="none" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
-<polyline points="156.485,37.345 156.4225,36.6712 156.2363,36.009 155.9293,35.3696 155.507,34.7641 154.9765,34.2026 154.3469,33.695 153.629,33.2498 152.835,32.8747 151.9786,32.576 151.0744,32.359 150.1378,32.2273 149.185,32.1831 148.2322,32.2273 147.2956,32.359 146.3914,32.576 145.535,32.8747 144.741,33.2498 144.0231,33.695 143.3935,34.2026 142.863,34.7641 142.4407,35.3696 142.1337,36.009 141.9475,36.6712 141.885,37.345 141.9475,38.0188 142.1337,38.681 142.4407,39.3204 142.863,39.9259 143.3935,40.4874 144.0231,40.995 144.741,41.4402 145.535,41.8153 146.3914,42.114 147.2956,42.331 148.2322,42.4627 149.185,42.5069 150.1378,42.4627 151.0744,42.331 151.9786,42.114 152.835,41.8153 153.629,41.4402 154.3469,40.995 154.9765,40.4874 155.507,39.9259 155.9293,39.3204 156.2363,38.681 156.4225,38.0188 156.485,37.345" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
-<line x1="149.185" y1="61.435" x2="149.185" y2="27.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
-<line x1="181.585" y1="112.885" x2="181.585" y2="27.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
-<rect x="140.81" y="125.885" width="81.55" height="50.5" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="196.185" y="144.635" width="6" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="222.36" y="144.635" width="5.125" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="160.985" y="144.635" width="6" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="135.685" y="144.635" width="5.125" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
-<rect x="131.635" y="126.385" width="99.9" height="50" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<rect x="194.785" y="139.885" width="8.8" height="36.5" fill="none" stroke="#000000" stroke-width="0.5"/>
-<rect x="224.535" y="126.385" width="7" height="50" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
-<rect x="201.985" y="176.385" width="29.55" height="32.135" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<rect x="205.735" y="176.385" width="16.5" height="16.825" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="201.985" y="30" width="29.55" height="27.07" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="201.985" y1="45.05" x2="231.535" y2="45.05" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
+<rect x="205.985" y="45.05" width="16" height="12.7269" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="205.735" y="45.75" width="16.5" height="11.32" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="206.785" y="46.5" width="14.4" height="12.86" fill="none" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
+<polyline points="221.285,37.98 221.2225,37.3062 221.0363,36.644 220.7293,36.0046 220.307,35.3991 219.7765,34.8376 219.1469,34.33 218.429,33.8848 217.635,33.5097 216.7786,33.211 215.8744,32.994 214.9378,32.8623 213.985,32.8181 213.0322,32.8623 212.0956,32.994 211.1914,33.211 210.335,33.5097 209.541,33.8848 208.8231,34.33 208.1935,34.8376 207.663,35.3991 207.2407,36.0046 206.9337,36.644 206.7475,37.3062 206.685,37.98 206.7475,38.6538 206.9337,39.316 207.2407,39.9554 207.663,40.5609 208.1935,41.1224 208.8231,41.63 209.541,42.0752 210.335,42.4503 211.1914,42.749 212.0956,42.966 213.0322,43.0977 213.985,43.1419 214.9378,43.0977 215.8744,42.966 216.7786,42.749 217.635,42.4503 218.429,42.0752 219.1469,41.63 219.7765,41.1224 220.307,40.5609 220.7293,39.9554 221.0363,39.316 221.2225,38.6538 221.285,37.98" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="213.985" y1="62.07" x2="213.985" y2="27.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<rect x="131.635" y="30" width="29.55" height="27.07" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="161.185" y1="45.05" x2="131.635" y2="45.05" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
+<rect x="141.185" y="45.05" width="16" height="12.7269" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="140.935" y="45.75" width="16.5" height="11.32" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="141.985" y="46.5" width="14.4" height="12.86" fill="none" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
+<polyline points="156.485,37.98 156.4225,37.3062 156.2363,36.644 155.9293,36.0046 155.507,35.3991 154.9765,34.8376 154.3469,34.33 153.629,33.8848 152.835,33.5097 151.9786,33.211 151.0744,32.994 150.1378,32.8623 149.185,32.8181 148.2322,32.8623 147.2956,32.994 146.3914,33.211 145.535,33.5097 144.741,33.8848 144.0231,34.33 143.3935,34.8376 142.863,35.3991 142.4407,36.0046 142.1337,36.644 141.9475,37.3062 141.885,37.98 141.9475,38.6538 142.1337,39.316 142.4407,39.9554 142.863,40.5609 143.3935,41.1224 144.0231,41.63 144.741,42.0752 145.535,42.4503 146.3914,42.749 147.2956,42.966 148.2322,43.0977 149.185,43.1419 150.1378,43.0977 151.0744,42.966 151.9786,42.749 152.835,42.4503 153.629,42.0752 154.3469,41.63 154.9765,41.1224 155.507,40.5609 155.9293,39.9554 156.2363,39.316 156.4225,38.6538 156.485,37.98" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="149.185" y1="62.07" x2="149.185" y2="27.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<line x1="181.585" y1="113.52" x2="181.585" y2="27.5" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<rect x="140.81" y="126.52" width="81.55" height="50.5" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="196.185" y="145.27" width="6" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="222.36" y="145.27" width="5.125" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="160.985" y="145.27" width="6" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="135.685" y="145.27" width="5.125" height="31.75" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="131.635" y="127.02" width="99.9" height="50" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<rect x="194.785" y="140.52" width="8.8" height="36.5" fill="none" stroke="#000000" stroke-width="0.5"/>
+<rect x="224.535" y="127.02" width="7" height="50" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="201.985" y="177.02" width="29.55" height="32.135" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<rect x="205.735" y="177.02" width="16.5" height="16.825" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
 <line x1="201.985" y1="194.105" x2="231.535" y2="194.105" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
-<polyline points="219.1469,201.445 219.1027,200.4922 218.971,199.5556 218.754,198.6514 218.4553,197.795 218.0802,197.001 217.635,196.2831 217.1274,195.6535 216.5659,195.123 215.9604,194.7007 215.321,194.3937 214.6588,194.2075 213.985,194.145 213.3112,194.2075 212.649,194.3937 212.0096,194.7007 211.4041,195.123 210.8426,195.6535 210.335,196.2831 209.8898,197.001 209.5147,197.795 209.216,198.6514 208.999,199.5556 208.8673,200.4922 208.8231,201.445 208.8673,202.3978 208.999,203.3344 209.216,204.2386 209.5147,205.095 209.8898,205.889 210.335,206.6069 210.8426,207.2365 211.4041,207.767 212.0096,208.1893 212.649,208.4963 213.3112,208.6825 213.985,208.745 214.6588,208.6825 215.321,208.4963 215.9604,208.1893 216.5659,207.767 217.1274,207.2365 217.635,206.6069 218.0802,205.889 218.4553,205.095 218.754,204.2386 218.971,203.3344 219.1027,202.3978 219.1469,201.445" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
-<line x1="205.485" y1="201.445" x2="222.485" y2="201.445" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="213.985" y1="209.945" x2="213.985" y2="192.945" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<rect x="159.585" y="139.885" width="8.8" height="36.5" fill="none" stroke="#000000" stroke-width="0.5"/>
-<rect x="131.635" y="126.385" width="7" height="50" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
-<rect x="131.635" y="176.385" width="29.55" height="32.135" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-<rect x="140.935" y="176.385" width="16.5" height="16.825" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<polyline points="219.1469,202.08 219.1027,201.1272 218.971,200.1906 218.754,199.2864 218.4553,198.43 218.0802,197.636 217.635,196.9181 217.1274,196.2885 216.5659,195.758 215.9604,195.3357 215.321,195.0287 214.6588,194.8425 213.985,194.78 213.3112,194.8425 212.649,195.0287 212.0096,195.3357 211.4041,195.758 210.8426,196.2885 210.335,196.9181 209.8898,197.636 209.5147,198.43 209.216,199.2864 208.999,200.1906 208.8673,201.1272 208.8231,202.08 208.8673,203.0328 208.999,203.9694 209.216,204.8736 209.5147,205.73 209.8898,206.524 210.335,207.2419 210.8426,207.8715 211.4041,208.402 212.0096,208.8243 212.649,209.1313 213.3112,209.3175 213.985,209.38 214.6588,209.3175 215.321,209.1313 215.9604,208.8243 216.5659,208.402 217.1274,207.8715 217.635,207.2419 218.0802,206.524 218.4553,205.73 218.754,204.8736 218.971,203.9694 219.1027,203.0328 219.1469,202.08" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="205.485" y1="202.08" x2="222.485" y2="202.08" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="213.985" y1="210.58" x2="213.985" y2="193.58" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<rect x="159.585" y="140.52" width="8.8" height="36.5" fill="none" stroke="#000000" stroke-width="0.5"/>
+<rect x="131.635" y="127.02" width="7" height="50" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
+<rect x="131.635" y="177.02" width="29.55" height="32.135" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<rect x="140.935" y="177.02" width="16.5" height="16.825" fill="none" stroke="#a00000" stroke-width="0.25" stroke-dasharray="2.2,1.4"/>
 <line x1="161.185" y1="194.105" x2="131.635" y2="194.105" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
-<polyline points="154.3469,201.445 154.3027,200.4922 154.171,199.5556 153.954,198.6514 153.6553,197.795 153.2802,197.001 152.835,196.2831 152.3274,195.6535 151.7659,195.123 151.1604,194.7007 150.521,194.3937 149.8588,194.2075 149.185,194.145 148.5112,194.2075 147.849,194.3937 147.2096,194.7007 146.6041,195.123 146.0426,195.6535 145.535,196.2831 145.0898,197.001 144.7147,197.795 144.416,198.6514 144.199,199.5556 144.0673,200.4922 144.0231,201.445 144.0673,202.3978 144.199,203.3344 144.416,204.2386 144.7147,205.095 145.0898,205.889 145.535,206.6069 146.0426,207.2365 146.6041,207.767 147.2096,208.1893 147.849,208.4963 148.5112,208.6825 149.185,208.745 149.8588,208.6825 150.521,208.4963 151.1604,208.1893 151.7659,207.767 152.3274,207.2365 152.835,206.6069 153.2802,205.889 153.6553,205.095 153.954,204.2386 154.171,203.3344 154.3027,202.3978 154.3469,201.445" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
-<line x1="140.685" y1="201.445" x2="157.685" y2="201.445" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="149.185" y1="209.945" x2="149.185" y2="192.945" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="181.585" y1="210.52" x2="181.585" y2="125.885" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<polyline points="154.3469,202.08 154.3027,201.1272 154.171,200.1906 153.954,199.2864 153.6553,198.43 153.2802,197.636 152.835,196.9181 152.3274,196.2885 151.7659,195.758 151.1604,195.3357 150.521,195.0287 149.8588,194.8425 149.185,194.78 148.5112,194.8425 147.849,195.0287 147.2096,195.3357 146.6041,195.758 146.0426,196.2885 145.535,196.9181 145.0898,197.636 144.7147,198.43 144.416,199.2864 144.199,200.1906 144.0673,201.1272 144.0231,202.08 144.0673,203.0328 144.199,203.9694 144.416,204.8736 144.7147,205.73 145.0898,206.524 145.535,207.2419 146.0426,207.8715 146.6041,208.402 147.2096,208.8243 147.849,209.1313 148.5112,209.3175 149.185,209.38 149.8588,209.3175 150.521,209.1313 151.1604,208.8243 151.7659,208.402 152.3274,207.8715 152.835,207.2419 153.2802,206.524 153.6553,205.73 153.954,204.8736 154.171,203.9694 154.3027,203.0328 154.3469,202.08" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="140.685" y1="202.08" x2="157.685" y2="202.08" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="149.185" y1="210.58" x2="149.185" y2="193.58" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="181.585" y1="211.155" x2="181.585" y2="126.52" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
 <text x="181.585" y="26.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">FRONT ELEVATION</text>
-<text x="181.585" y="122.485" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PLAN</text>
+<text x="181.585" y="123.12" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PLAN</text>
 <text x="66.8175" y="26.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">SECTION A-A</text>
 <line x1="131.635" y1="28.8" x2="131.635" y2="21" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="231.535" y1="28.8" x2="231.535" y2="21" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
@@ -157,105 +157,105 @@
 <polygon points="161.185,17 164.185,17.9 164.185,16.1" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="201.985,17 198.985,16.1 198.985,17.9" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <text x="181.585" y="15.2907" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">8.16</text>
-<line x1="138.635" y1="113.385" x2="138.635" y2="118.885" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="224.535" y1="113.385" x2="224.535" y2="118.885" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="138.635" y1="116.885" x2="224.535" y2="116.885" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="138.635,116.885 141.635,117.785 141.635,115.985" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="224.535,116.885 221.535,115.985 221.535,117.785" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="181.585" y="115.1757" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">17.18</text>
-<line x1="232.735" y1="77.135" x2="240.535" y2="77.135" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="138.635" y1="114.02" x2="138.635" y2="119.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="224.535" y1="114.02" x2="224.535" y2="119.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="138.635" y1="117.52" x2="224.535" y2="117.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="138.635,117.52 141.635,118.42 141.635,116.62" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="224.535,117.52 221.535,116.62 221.535,118.42" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="160.11" y="115.8107" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">17.18</text>
+<line x1="232.735" y1="77.77" x2="240.535" y2="77.77" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="232.735" y1="30" x2="240.535" y2="30" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="238.535" y1="77.135" x2="238.535" y2="30" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="238.535,77.135 239.435,74.135 237.635,74.135" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="238.535" y1="77.77" x2="238.535" y2="30" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="238.535,77.77 239.435,74.77 237.635,74.77" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="238.535,30 237.635,33 239.435,33" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="235.9803" y="53.5675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 235.9803 53.5675)">9.43</text>
-<circle cx="181.585" cy="111.885" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
-<path d="M 181.58499999999998 111.88499999999999 L 183.58499999999998 111.88499999999999 A 2.0 2.0 0 0 1 181.58499999999998 109.88499999999999 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 181.58499999999998 111.88499999999999 L 179.58499999999998 111.88499999999999 A 2.0 2.0 0 0 1 181.58499999999998 113.88499999999999 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="175.585" y="108.685" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">Y0 Z0</text>
-<line x1="130.435" y1="208.52" x2="119.635" y2="208.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="130.435" y1="126.385" x2="119.635" y2="126.385" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="121.635" y1="208.52" x2="121.635" y2="126.385" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="121.635,208.52 122.535,205.52 120.735,205.52" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="121.635,126.385 120.735,129.385 122.535,129.385" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="119.0803" y="167.4525" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 119.0803 167.4525)">16.43</text>
-<line x1="232.735" y1="208.52" x2="240.535" y2="208.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="232.735" y1="176.385" x2="240.535" y2="176.385" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="238.535" y1="208.52" x2="238.535" y2="176.385" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="238.535,208.52 239.435,205.52 237.635,205.52" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="238.535,176.385 237.635,179.385 239.435,179.385" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="235.9803" y="192.4525" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 235.9803 192.4525)">6.43</text>
-<polygon points="163.985,169.085 162.9695,172.0479 164.7681,172.1176" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="163.985" y1="169.085" x2="162.185" y2="215.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="162.185" y1="215.52" x2="157.185" y2="215.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="155.985" y="214.62" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">2 slots 1.76 x 7.30 at Y +/-2.64..4.40, through, clear of the top EMI springs</text>
-<circle cx="181.585" cy="176.385" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
-<path d="M 181.58499999999998 176.385 L 183.58499999999998 176.385 A 2.0 2.0 0 0 1 181.58499999999998 174.385 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 181.58499999999998 176.385 L 179.58499999999998 176.385 A 2.0 2.0 0 0 1 181.58499999999998 178.385 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="175.585" y="181.585" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X0 Y0</text>
-<line x1="112.835" y1="111.885" x2="118.635" y2="111.885" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="112.835" y1="77.135" x2="118.635" y2="77.135" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="116.635" y1="111.885" x2="116.635" y2="77.135" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="116.635,111.885 117.535,108.885 115.735,108.885" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="116.635,77.135 115.735,80.135 117.535,80.135" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="114.0803" y="94.51" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 114.0803 94.51)">6.95</text>
-<line x1="113.635" y1="111.885" x2="124.635" y2="111.885" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="113.635" y1="56.435" x2="124.635" y2="56.435" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="122.635" y1="111.885" x2="122.635" y2="56.435" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="122.635,111.885 123.535,108.885 121.735,108.885" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<polygon points="122.635,56.435 121.735,59.435 123.535,59.435" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="120.0803" y="84.16" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 120.0803 84.16)">11.09</text>
-<line x1="113.635" y1="111.885" x2="130.635" y2="111.885" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="235.9803" y="53.885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 235.9803 53.885)">9.55</text>
+<circle cx="181.585" cy="112.52" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
+<path d="M 181.58499999999998 112.52000000000001 L 183.58499999999998 112.52000000000001 A 2.0 2.0 0 0 1 181.58499999999998 110.52000000000001 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 181.58499999999998 112.52000000000001 L 179.58499999999998 112.52000000000001 A 2.0 2.0 0 0 1 181.58499999999998 114.52000000000001 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="175.585" y="109.32" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">Y0 Z0</text>
+<line x1="130.435" y1="209.155" x2="119.635" y2="209.155" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="130.435" y1="127.02" x2="119.635" y2="127.02" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="121.635" y1="209.155" x2="121.635" y2="127.02" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="121.635,209.155 122.535,206.155 120.735,206.155" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="121.635,127.02 120.735,130.02 122.535,130.02" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="119.0803" y="168.0875" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 119.0803 168.0875)">16.43</text>
+<line x1="232.735" y1="209.155" x2="240.535" y2="209.155" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="232.735" y1="177.02" x2="240.535" y2="177.02" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="238.535" y1="209.155" x2="238.535" y2="177.02" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="238.535,209.155 239.435,206.155 237.635,206.155" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="238.535,177.02 237.635,180.02 239.435,180.02" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="235.9803" y="193.0875" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 235.9803 193.0875)">6.43</text>
+<polygon points="163.985,169.72 162.9695,172.6829 164.7681,172.7526" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="163.985" y1="169.72" x2="162.185" y2="216.155" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="162.185" y1="216.155" x2="157.185" y2="216.155" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="155.985" y="215.255" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">2 slots 1.76 x 7.30 at Y +/-2.64..4.40, through, clear of the top EMI springs</text>
+<circle cx="181.585" cy="177.02" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
+<path d="M 181.58499999999998 177.02 L 183.58499999999998 177.02 A 2.0 2.0 0 0 1 181.58499999999998 175.02 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 181.58499999999998 177.02 L 179.58499999999998 177.02 A 2.0 2.0 0 0 1 181.58499999999998 179.02 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="175.585" y="182.22" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X0 Y0</text>
+<line x1="112.835" y1="112.52" x2="118.635" y2="112.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="112.835" y1="77.77" x2="118.635" y2="77.77" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="116.635" y1="112.52" x2="116.635" y2="77.77" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="116.635,112.52 117.535,109.52 115.735,109.52" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="116.635,77.77 115.735,80.77 117.535,80.77" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="114.0803" y="95.145" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 114.0803 95.145)">6.95</text>
+<line x1="113.635" y1="112.52" x2="124.635" y2="112.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="113.635" y1="57.07" x2="124.635" y2="57.07" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="122.635" y1="112.52" x2="122.635" y2="57.07" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="122.635,112.52 123.535,109.52 121.735,109.52" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="122.635,57.07 121.735,60.07 123.535,60.07" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="120.0803" y="84.795" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 120.0803 84.795)">11.09</text>
+<line x1="113.635" y1="112.52" x2="130.635" y2="112.52" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="113.635" y1="39.5" x2="130.635" y2="39.5" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="128.635" y1="111.885" x2="128.635" y2="39.5" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="128.635,111.885 129.535,108.885 127.735,108.885" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="128.635" y1="112.52" x2="128.635" y2="39.5" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="128.635,112.52 129.535,109.52 127.735,109.52" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="128.635,39.5 127.735,42.5 129.535,42.5" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="126.0803" y="75.6925" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 126.0803 75.6925)">14.48</text>
-<polygon points="63.635,44.435 63.0406,47.5102 64.8315,47.3296" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="63.635" y1="44.435" x2="66.135" y2="69.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="69.225" x2="71.135" y2="69.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="68.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">0.86 clear of the shield at MMC</text>
-<polygon points="62.635,52.295 62.198,55.3965 63.9774,55.1248" fill="#a00000" stroke="#a00000" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="62.635" y1="52.295" x2="66.135" y2="75.225" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="75.225" x2="71.135" y2="75.225" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="74.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="start">LED window in J9</text>
-<polygon points="61.135,58.685 60.906,61.8087 62.6633,61.4189" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="61.135" y1="58.685" x2="66.135" y2="81.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="81.225" x2="71.135" y2="81.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="80.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">0.45 clear of the plug</text>
-<polygon points="58.1499,51.485 57.9257,54.6091 59.6824,54.2166" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="58.1499" y1="51.485" x2="66.135" y2="87.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="87.225" x2="71.135" y2="87.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="86.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">0.30 to the window</text>
-<polygon points="52.3363,42.2926 52.2521,45.4236 53.9895,44.9529" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="52.3363" y1="42.2926" x2="66.135" y2="93.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="93.225" x2="71.135" y2="93.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="92.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">Ø3.20 bore, 45 deg</text>
-<polygon points="41.2347,32.181 41.4355,35.3066 43.1229,34.6799" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="41.2347" y1="32.181" x2="66.135" y2="99.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="99.225" x2="71.135" y2="99.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="98.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">Ø2.92 x 2.00 press fit</text>
-<polygon points="44.31,50.775 44.5908,53.8945 46.2615,53.2248" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="44.31" y1="50.775" x2="66.135" y2="105.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="66.135" y1="105.225" x2="71.135" y2="105.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="72.335" y="104.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">pocket 3.37 deep</text>
+<text x="126.0803" y="76.01" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 126.0803 76.01)">14.60</text>
+<polygon points="63.635,45.07 63.0406,48.1452 64.8315,47.9646" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="63.635" y1="45.07" x2="66.135" y2="69.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="69.86" x2="71.135" y2="69.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="68.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">0.86 clear of the shield at MMC</text>
+<polygon points="62.635,52.93 62.198,56.0315 63.9774,55.7598" fill="#a00000" stroke="#a00000" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="62.635" y1="52.93" x2="66.135" y2="75.86" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="75.86" x2="71.135" y2="75.86" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="74.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="start">LED window in J9</text>
+<polygon points="61.135,59.32 60.906,62.4437 62.6633,62.0539" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="61.135" y1="59.32" x2="66.135" y2="81.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="81.86" x2="71.135" y2="81.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="80.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">0.45 clear of the plug</text>
+<polygon points="58.1499,52.12 57.9257,55.2441 59.6824,54.8516" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="58.1499" y1="52.12" x2="66.135" y2="87.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="87.86" x2="71.135" y2="87.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="86.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">0.30 to the window</text>
+<polygon points="52.3363,42.9276 52.2521,46.0586 53.9895,45.5879" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="52.3363" y1="42.9276" x2="66.135" y2="93.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="93.86" x2="71.135" y2="93.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="92.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">Ø3.20 bore, 45 deg</text>
+<polygon points="41.2347,32.816 41.4355,35.9416 43.1229,35.3149" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="41.2347" y1="32.816" x2="66.135" y2="99.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="99.86" x2="71.135" y2="99.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="98.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">Ø2.92 x 2.00 press fit</text>
+<polygon points="44.31,51.41 44.5908,54.5295 46.2615,53.8598" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="44.31" y1="51.41" x2="66.135" y2="105.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="66.135" y1="105.86" x2="71.135" y2="105.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="72.335" y="104.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">pocket 3.37 deep</text>
 <polygon points="69.135,39.5 68.235,42.5 70.035,42.5" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="69.135" y1="39.5" x2="69.135" y2="63.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="69.135" y1="63.225" x2="74.135" y2="63.225" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<text x="75.335" y="62.325" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">roof 1.90 thick</text>
-<circle cx="61.135" cy="111.885" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
-<path d="M 61.135 111.88499999999999 L 63.135 111.88499999999999 A 2.0 2.0 0 0 1 61.135 109.88499999999999 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 61.135 111.88499999999999 L 59.135 111.88499999999999 A 2.0 2.0 0 0 1 61.135 113.88499999999999 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="55.135" y="117.085" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X0 Z0</text>
-<line x1="213.985" y1="207.02" x2="213.985" y2="127.385" stroke="#004c99" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
-<line x1="213.985" y1="123.385" x2="213.985" y2="127.385" stroke="#004c99" stroke-width="0.5" stroke-linecap="round"/>
-<line x1="213.985" y1="123.385" x2="211.985" y2="123.385" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="208.985,123.385 211.985,124.285 211.985,122.485" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="211.485" y="122.185" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" font-weight="bold">A</text>
-<line x1="213.985" y1="211.02" x2="213.985" y2="207.02" stroke="#004c99" stroke-width="0.5" stroke-linecap="round"/>
-<line x1="213.985" y1="211.02" x2="211.985" y2="211.02" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
-<polygon points="208.985,211.02 211.985,211.92 211.985,210.12" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="211.485" y="214.72" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" font-weight="bold">A</text>
+<line x1="69.135" y1="39.5" x2="69.135" y2="63.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="69.135" y1="63.86" x2="74.135" y2="63.86" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="75.335" y="62.96" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="start">roof 1.90 thick</text>
+<circle cx="61.135" cy="112.52" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
+<path d="M 61.135 112.52000000000001 L 63.135 112.52000000000001 A 2.0 2.0 0 0 1 61.135 110.52000000000001 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 61.135 112.52000000000001 L 59.135 112.52000000000001 A 2.0 2.0 0 0 1 61.135 114.52000000000001 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55.135" y="117.72" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X0 Z0</text>
+<line x1="213.985" y1="210.355" x2="213.985" y2="125.32" stroke="#004c99" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
+<line x1="213.985" y1="121.32" x2="213.985" y2="125.32" stroke="#004c99" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="213.985" y1="121.32" x2="211.985" y2="121.32" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="208.985,121.32 211.985,122.22 211.985,120.42" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="208.085" y="122.57" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end" font-weight="bold">A</text>
+<line x1="213.985" y1="214.355" x2="213.985" y2="210.355" stroke="#004c99" stroke-width="0.5" stroke-linecap="round"/>
+<line x1="213.985" y1="214.355" x2="211.985" y2="214.355" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="208.985,214.355 211.985,215.255 211.985,213.455" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="208.085" y="215.605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end" font-weight="bold">A</text>
 <text x="243" y="18.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">BORE SCHEDULE, DERIVED</text>
 <line x1="243" y1="19.9" x2="405" y2="19.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <rect x="243" y="22.1" width="127.0079" height="5.5556" fill="#e6e6e6" stroke="#000000" stroke-width="0.25"/>
@@ -330,65 +330,63 @@
 <text x="266" y="111.05" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The RJ45 J9 and its EMI springs, adjacent parts</text>
 <line x1="243" y1="114.4" x2="263" y2="114.4" stroke="#7a4a00" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <text x="266" y="115.65" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The two Bivar light pipes, bought</text>
-<text x="24" y="224.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES</text>
-<line x1="24" y1="225.9" x2="125.5" y2="225.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="24" y="230.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
-<text x="28.542" y="230.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">First angle; SECTION A-A is on the right-hand bore&#x27;s axis.</text>
-<text x="28.542" y="235.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Origin on the jack&#x27;s centre plane, in its front face, at the</text>
-<text x="28.542" y="239.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">board&#x27;s top surface: X back, Y across, Z up. Symmetric about</text>
-<text x="28.542" y="244.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Y = 0.</text>
-<text x="24" y="249.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
-<text x="28.542" y="249.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Two Bivar PLP2-4MM pipes, pressed in from the facet until the</text>
-<text x="28.542" y="254.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">flange seats. Each lens looks up and forward at 45 degrees, so</text>
-<text x="28.542" y="258.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">a camera looking straight down sees it obliquely.</text>
-<text x="24" y="264.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
-<text x="28.542" y="264.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Fit (from the geometry, untried): pipes in first, on the bench;</text>
-<text x="28.542" y="268.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">then down onto J9 from above, cheeks on its face, LED</text>
-<text x="28.542" y="273.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">windows up into the pockets, top springs into the slots.</text>
-<text x="28.542" y="277.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pushed home it sits 0.15 low, 0.30 clear of the plug.</text>
-<text x="133.5" y="224.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
-<line x1="133.5" y1="225.9" x2="235" y2="225.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="133.5" y="230.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="138.042" y="230.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">J9&#x27;s LED windows stand 0.64 mm proud of the face the cheeks</text>
-<text x="138.042" y="235.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">land on, so the pipe tips are set from the window, at</text>
-<text x="138.042" y="239.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">maximum material.</text>
-<text x="133.5" y="245.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
-<text x="138.042" y="245.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Only J9&#x27;s own side EMI springs hold it on, bearing on the</text>
-<text x="138.042" y="249.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">skirts: 1.4 +/-0.51 proud of a 16.31 +/-0.254 shield, they</text>
-<text x="138.042" y="254.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">deflect 0.33 mm at minimum material and 1.6 at maximum.</text>
-<text x="133.5" y="259.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
-<text x="138.042" y="259.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Print upside down, on the top face: the facets and bores are</text>
-<text x="138.042" y="264.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">then 45 degree overhangs, needing no support.</text>
-<text x="133.5" y="269.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="138.042" y="269.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The press fit is Bivar&#x27;s Ø2.92 +0.08/-0.05, not the general</text>
-<text x="138.042" y="274.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">tolerance; ream a hole printed undersize.</text>
-<text x="243" y="138.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
-<line x1="243" y1="139.9" x2="405" y2="139.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="243" y="144.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
-<text x="247.542" y="144.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">A plug and a plain boot pass under the cheeks; a snagless boot proud of the plug&#x27;s top face within 7</text>
-<text x="247.542" y="149.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mm of the jack fouls them.</text>
-<text x="243" y="154.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">9.</text>
-<text x="247.542" y="154.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">STATED is Bel&#x27;s own dimension, +/-0.254; MEASURED is read off its geometry, +/-0.20 (read to 0.15);</text>
-<text x="247.542" y="159.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">DERIVED is worked out from those and Bivar&#x27;s pipe.</text>
-<text x="243" y="165.707" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
-<line x1="243" y1="167.107" x2="405" y2="167.107" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="243" y="171.807" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
-<text x="247.542" y="171.807" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board schematic:</text>
-<text x="247.542" y="176.3337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7_sch.pdf -</text>
-<text x="247.542" y="180.8605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Digilent, Arty A7 rev E.0, sheet 8 of 12 (ETHERNET): J9 is 08B0-1X1T-36-F.</text>
-<text x="243" y="186.3872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
-<text x="247.542" y="186.3872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Jack drawing:</text>
-<text x="247.542" y="190.914" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.belfuse.com/media/drawings/products/magjack%20ICMs/dr-mag-08b0-1x1t-36-f.pdf - Bel</text>
-<text x="247.542" y="195.4407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">08B01X1T36-F rev E: STATED figures typed, its text being outlines; MEASURED ones scaled off its</text>
-<text x="247.542" y="199.9675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">views.</text>
-<text x="243" y="205.4942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
-<text x="247.542" y="205.4942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board drawing:</text>
-<text x="247.542" y="210.021" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7.zip - Digilent,</text>
-<text x="247.542" y="214.5477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arty_A7_DXF.DXF: board locks 16.104 apart against Bel&#x27;s 16.13; centre plane y = 44.0; through Bel&#x27;s</text>
-<text x="247.542" y="219.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.75 the front face x = -0.101 +/-0.628, the plot&#x27;s disagreement.</text>
-<text x="243" y="224.6012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="247.542" y="224.6012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Light pipe drawing: https://www.bivar.com/parts_content/Datasheets/PLP2-XXX.pdf - Bivar PLP2-XXX</text>
-<text x="247.542" y="229.128" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">rev Y, read as text: Ø2.8 on Ø3.1 ribs, Ø3.3 x 0.8 flange, Ø0.115 in hole, 0.047-0.093 in panel.</text>
+<text x="24" y="228.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES</text>
+<line x1="24" y1="229.9" x2="125.5" y2="229.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="24" y="234.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="28.542" y="234.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">First angle; SECTION A-A is on the right-hand bore&#x27;s axis.</text>
+<text x="28.542" y="239.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Origin on the jack&#x27;s centre plane, in its front face, at the</text>
+<text x="28.542" y="243.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">board&#x27;s top surface: X back, Y across, Z up. Symmetric about</text>
+<text x="28.542" y="248.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Y = 0.</text>
+<text x="24" y="253.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="28.542" y="253.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Two Bivar PLP2-4MM pipes, pressed in from the facet until the</text>
+<text x="28.542" y="258.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">flange seats. Each lens looks up and forward at 45 degrees, so</text>
+<text x="28.542" y="262.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">a camera looking straight down sees it obliquely.</text>
+<text x="133.5" y="228.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
+<line x1="133.5" y1="229.9" x2="235" y2="229.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="133.5" y="234.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="138.042" y="234.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Fit (from the geometry, untried): pipes in first, on the bench;</text>
+<text x="138.042" y="239.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">then down onto J9 from above, cheeks on its face, LED</text>
+<text x="138.042" y="243.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">windows up into the pockets, top springs into the slots.</text>
+<text x="138.042" y="248.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pushed home it sits 0.15 low, 0.30 clear of the plug.</text>
+<text x="133.5" y="253.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="138.042" y="253.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">J9&#x27;s LED windows stand 0.64 mm proud of the face the cheeks</text>
+<text x="138.042" y="258.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">land on, so the pipe tips are set from the window, at</text>
+<text x="138.042" y="262.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">maximum material.</text>
+<text x="133.5" y="268.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
+<text x="138.042" y="268.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Only J9&#x27;s own side EMI springs hold it on, bearing on the</text>
+<text x="138.042" y="272.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">skirts: 1.4 +/-0.51 proud of a 16.31 +/-0.254 shield, they</text>
+<text x="138.042" y="277.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">deflect 0.33 mm at minimum material and 1.6 at maximum.</text>
+<text x="243" y="126.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
+<line x1="243" y1="127.9" x2="405" y2="127.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="243" y="132.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="247.542" y="132.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Print upside down, on the top face: its 45 degree facets and bores then need no support.</text>
+<text x="243" y="138.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="247.542" y="138.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The press fit is Bivar&#x27;s Ø2.92 +0.08/-0.05, not the general tolerance; ream a hole printed undersize.</text>
+<text x="243" y="143.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
+<text x="247.542" y="143.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">A plug and a plain boot pass under the cheeks; a snagless boot proud of the plug&#x27;s top face within 7</text>
+<text x="247.542" y="148.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mm of the jack fouls them.</text>
+<text x="243" y="153.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">9.</text>
+<text x="247.542" y="153.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">STATED is Bel&#x27;s own dimension, +/-0.254; MEASURED is read off its geometry, +/-0.20 (read to 0.12);</text>
+<text x="247.542" y="158.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">DERIVED is worked out from those and Bivar&#x27;s pipe.</text>
+<text x="243" y="164.7605" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
+<line x1="243" y1="166.1605" x2="405" y2="166.1605" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="243" y="170.8605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="247.542" y="170.8605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board schematic:</text>
+<text x="247.542" y="175.3872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7_sch.pdf -</text>
+<text x="247.542" y="179.914" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Digilent, Arty A7 rev E.0, sheet 8 of 12 (ETHERNET): J9 is 08B0-1X1T-36-F.</text>
+<text x="243" y="185.4407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="247.542" y="185.4407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Jack drawing:</text>
+<text x="247.542" y="189.9675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.belfuse.com/media/drawings/products/magjack%20ICMs/dr-mag-08b0-1x1t-36-f.pdf - Bel</text>
+<text x="247.542" y="194.4942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">08B01X1T36-F rev E: STATED figures typed, its text being outlines; MEASURED ones scaled off its</text>
+<text x="247.542" y="199.021" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">views.</text>
+<text x="243" y="204.5477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="247.542" y="204.5477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board drawing:</text>
+<text x="247.542" y="209.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7.zip - Digilent,</text>
+<text x="247.542" y="213.6012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arty_A7_DXF.DXF: board locks 16.104 apart against Bel&#x27;s 16.13; centre plane y = 44.0; through Bel&#x27;s</text>
+<text x="247.542" y="218.128" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.75 the front face x = -0.101 +/-0.628, the plot&#x27;s disagreement.</text>
+<text x="243" y="223.6547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="247.542" y="223.6547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Light pipe drawing: https://www.bivar.com/parts_content/Datasheets/PLP2-XXX.pdf - Bivar PLP2-XXX</text>
+<text x="247.542" y="228.1815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">rev Y, read as text: Ø2.8 on Ø3.1 ribs, Ø3.3 x 0.8 flange, Ø0.115 in hole, 0.047-0.093 in panel.</text>
 <rect x="243" y="237" width="165" height="48" fill="none" stroke="#000000" stroke-width="0.7"/>
 <line x1="243" y1="252" x2="408" y2="252" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <text x="245.5" y="245.8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="6.8587" fill="#000000" text-anchor="start" font-weight="bold">ARTY A7 ETHERNET LIGHT PIPE</text>
@@ -397,7 +395,7 @@
 <text x="244.6" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="284.25" y1="263" x2="284.25" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="285.85" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-719-gbcdca7a</text>
+<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-740-g2c20afd</text>
 <line x1="325.5" y1="263" x2="325.5" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="327.1" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="327.1" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>
