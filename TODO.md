@@ -571,9 +571,10 @@ checker that measures the finished PDFs rather than trusting them.
       in verify.py, and `make clean`
 - [x] Act on the review of PR 29: the plan turned to first angle and the
       A-A cutting plane marked across, on the plan; the section's heights
-      off the skirt and the jack's phantom edge, and `check_sheets.py`
-      reading shapes as well as lines, so it would have caught them;
-      Bivar's figures read out of the PDF and Bel's typed ones named; the
+      off the skirt and the jack's phantom edge (the check that would have
+      caught them, `check_sheets.py` reading shapes as well as lines, is
+      its own branch, `sheets-text-over-outlines`, with the other sheets
+      it finds); Bivar's figures read out of the PDF and Bel's typed ones named; the
       fitting order on the sheet and in the README
 - [ ] Print one and try it. Two things are calculated and neither has been
       put on a real jack: the retention, which is 0.33 mm of deflection in
