@@ -67,6 +67,16 @@ class LinearDim:
         return (x0, self.ty - desc, x0 + w, self.ty + asc)
 
 
+def value_reach(size: float = style.T_DIM) -> float:
+    """How far a dimension's value reaches off its own line, ink to ink.
+
+    The gap, then the descender, then the capital: a horizontal value sits
+    above its line with its descender towards it, and a vertical one is the
+    same text turned, so the same sum holds for both.
+    """
+    return style.DIM_TEXT_GAP + style.descender(size) + style.text_height(size)
+
+
 def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
                     offset: float, *, horizontal: bool | None = None,
                     text: str | None = None, places: int = 2,
@@ -111,10 +121,14 @@ def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
         below = style.DIM_TEXT_GAP + style.descender(size)
         return LinearDim(True, line, lo, hi, inside, label, size,
                          along, line + below + text_offset, anchor, 0.0)
-    # Turned on its side and centred, so half the character height sticks out
-    # towards the dimension line and has to be cleared as well.
-    aside = (style.DIM_TEXT_GAP + style.text_height(size) / 2
-             + style.descender(size) / 2)
+    # Turned on its side, reading from the right, with its baseline at the
+    # point given: the descender is towards the line and the capitals away
+    # from it, exactly as for a horizontal value.  This used to be worked out
+    # as if the text were centred on that point, which put the ink half a
+    # capital further out than anything that reserved paper for it allowed:
+    # on FPGA-ULX3S the overall height's value then lay 0.15 mm, not 1.0,
+    # off the connector it was moved out to clear.
+    aside = style.DIM_TEXT_GAP + style.descender(size)
     return LinearDim(False, line, lo, hi, inside, label, size,
                      line - aside - text_offset, along, anchor, 90.0)
 
