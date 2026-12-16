@@ -633,51 +633,54 @@
 <text x="299" y="79.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
 <text x="303.542" y="79.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FITS a Raspberry Pi 3 Model B or a Raspberry Pi 5. NOT a Raspberry</text>
 <text x="303.542" y="84.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pi 4 Model B or a Raspberry Pi 3 Model B+: their PoE header is</text>
-<text x="303.542" y="88.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">under the adapter.</text>
-<text x="299" y="94.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
-<text x="303.542" y="94.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">ASSUMED: the Arty&#x27;s Pmod sockets stand on 3.3 mm legs like the</text>
-<text x="303.542" y="99.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">demoboard&#x27;s. Digilent name no part, and their STEP models a</text>
-<text x="303.542" y="103.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">socket as a plain box. If the body sits on the board instead, the</text>
-<text x="303.542" y="108.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">rows are 3.26 lower: make the cups 3.26 taller, 8.15 under the foot.</text>
-<text x="299" y="113.6082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="303.542" y="113.6082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">DO NOT BUILD ACC-HAT-DRMOD AS DRAWN: its pin mapping is</text>
-<text x="303.542" y="118.135" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mirrored, plug pin 1 on host pin 6. Its copper is to be re-routed first;</text>
-<text x="303.542" y="122.6617" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">this plate does not change.</text>
-<text x="299" y="129.1885" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
-<line x1="299" y1="130.5885" x2="409" y2="130.5885" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="299" y="135.2885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
-<text x="303.542" y="135.2885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Adapter: accessories/raspmod_direct.py, ACC-HAT-DRMOD - outline,</text>
-<text x="303.542" y="139.8152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">plugs and socket pin 1</text>
-<text x="299" y="145.342" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
-<text x="303.542" y="145.342" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi: raspberry_pi/boards.py - outline, holes and header;</text>
-<text x="303.542" y="149.8687" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the PCB 1.41 thick is not published and is two horizontal lines 1.41</text>
-<text x="303.542" y="154.3955" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mm apart in the side elevation of the Pi 5 drawing, at plot scale</text>
-<text x="303.542" y="158.9222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.0000</text>
-<text x="299" y="164.449" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
-<text x="303.542" y="164.449" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Wurth 613012243121:</text>
-<text x="303.542" y="168.9757" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.we-online.com/components/products/datasheet/</text>
-<text x="303.542" y="173.5025" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">613012243121.pdf - angled 2x6 socket, the demoboard&#x27;s: legs 3.3,</text>
-<text x="303.542" y="178.0292" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">body 5.0, 8.5 deep</text>
-<text x="299" y="183.556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="303.542" y="183.556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Wurth 61301221021:</text>
-<text x="303.542" y="188.0827" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.we-online.com/components/products/datasheet/</text>
-<text x="303.542" y="192.6095" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">61301221021.pdf - angled 2x6 pin header: near leg 1.5 from the</text>
-<text x="303.542" y="197.1362" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">body, pins 6 long</text>
-<text x="299" y="202.663" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
-<text x="303.542" y="202.663" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Kaweei CS25582-40G-M36-0A, Adafruit 2187:</text>
-<text x="303.542" y="207.1897" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.adafruit.com/product/2187 - 2x20 SMT socket, 3.8 tall</text>
-<text x="299" y="212.7165" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
-<text x="303.542" y="212.7165" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi 4 and 3B+ mechanical drawings:</text>
-<text x="303.542" y="217.2432" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://datasheets.raspberrypi.com/rpi4/</text>
-<text x="303.542" y="221.77" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">raspberry-pi-4-mechanical-drawing.pdf - the 40-pin header: 2.54</text>
-<text x="303.542" y="226.2967" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">body, 8.5 to the pin tips</text>
-<text x="299" y="231.8235" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="303.542" y="231.8235" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arty A7: fpga/boards.py - outline and the four hosts; no mounting</text>
-<text x="303.542" y="236.3502" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">holes</text>
-<text x="299" y="241.877" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
-<text x="303.542" y="241.877" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arty rev C STEP: https://digilent.com/reference/_media/reference/</text>
-<text x="303.542" y="246.4037" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">programmable-logic/arty/arty_revc_cad.zip - board 1.5 thick; feet</text>
-<text x="303.542" y="250.9305" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.7 tall, 8.7 across, 5.0 from each corner</text>
+<text x="303.542" y="88.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">under the adapter. NO MARGIN on a Pi 5 with a fan plugged in: the</text>
+<text x="303.542" y="93.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">plug in its fan connector stands 6.3, 0.04 below the adapter&#x27;s</text>
+<text x="303.542" y="98.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">underside and under its edge, which no height here is good to. Try</text>
+<text x="303.542" y="102.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">one before building on it.</text>
+<text x="299" y="108.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="303.542" y="108.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">ASSUMED: the Arty&#x27;s Pmod sockets stand on 3.3 mm legs like the</text>
+<text x="303.542" y="112.6082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">demoboard&#x27;s. Digilent name no part, and their STEP models a</text>
+<text x="303.542" y="117.135" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">socket as a plain box. If the body sits on the board instead, the</text>
+<text x="303.542" y="121.6617" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">rows are 3.26 lower: make the cups 3.26 taller, 8.15 under the foot.</text>
+<text x="299" y="127.1885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="303.542" y="127.1885" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">DO NOT BUILD ACC-HAT-DRMOD AS DRAWN: its pin mapping is</text>
+<text x="303.542" y="131.7152" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mirrored, plug pin 1 on host pin 6. Its copper is to be re-routed first;</text>
+<text x="303.542" y="136.242" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">this plate does not change.</text>
+<text x="299" y="142.7687" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
+<line x1="299" y1="144.1687" x2="409" y2="144.1687" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="299" y="148.8687" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="303.542" y="148.8687" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Adapter: accessories/raspmod_direct.py, ACC-HAT-DRMOD - outline,</text>
+<text x="303.542" y="153.3955" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">plugs and socket pin 1</text>
+<text x="299" y="158.9222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="303.542" y="158.9222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi: raspberry_pi/boards.py - outline, holes and header;</text>
+<text x="303.542" y="163.449" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the PCB 1.41 thick is not published and is two horizontal lines 1.41</text>
+<text x="303.542" y="167.9757" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mm apart in the side elevation of the Pi 5 drawing, at plot scale</text>
+<text x="303.542" y="172.5025" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.0000</text>
+<text x="299" y="178.0292" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="303.542" y="178.0292" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Wurth 613012243121:</text>
+<text x="303.542" y="182.556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.we-online.com/components/products/datasheet/</text>
+<text x="303.542" y="187.0827" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">613012243121.pdf - angled 2x6 socket, the demoboard&#x27;s: legs 3.3,</text>
+<text x="303.542" y="191.6095" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">body 5.0, 8.5 deep</text>
+<text x="299" y="197.1362" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="303.542" y="197.1362" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Wurth 61301221021:</text>
+<text x="303.542" y="201.663" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.we-online.com/components/products/datasheet/</text>
+<text x="303.542" y="206.1897" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">61301221021.pdf - angled 2x6 pin header: near leg 1.5 from the</text>
+<text x="303.542" y="210.7165" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">body, pins 6 long</text>
+<text x="299" y="216.2432" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
+<text x="303.542" y="216.2432" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Kaweei CS25582-40G-M36-0A, Adafruit 2187:</text>
+<text x="303.542" y="220.77" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.adafruit.com/product/2187 - 2x20 SMT socket, 3.8 tall</text>
+<text x="299" y="226.2967" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="303.542" y="226.2967" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi 4 and 3B+ mechanical drawings:</text>
+<text x="303.542" y="230.8235" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://datasheets.raspberrypi.com/rpi4/</text>
+<text x="303.542" y="235.3502" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">raspberry-pi-4-mechanical-drawing.pdf - the 40-pin header: 2.54</text>
+<text x="303.542" y="239.877" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">body, 8.5 to the pin tips</text>
+<text x="299" y="245.4037" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="303.542" y="245.4037" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arty A7: fpga/boards.py - outline and the four hosts; no mounting</text>
+<text x="303.542" y="249.9305" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">holes</text>
+<text x="299" y="255.4572" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
+<text x="303.542" y="255.4572" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Arty rev C STEP: https://digilent.com/reference/_media/reference/</text>
+<text x="303.542" y="259.984" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">programmable-logic/arty/arty_revc_cad.zip - board 1.5 thick; feet</text>
+<text x="303.542" y="264.5107" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.7 tall, 8.7 across, 5.0 from each corner</text>
 <rect x="417" y="360" width="165" height="48" fill="none" stroke="#000000" stroke-width="0.7"/>
 <line x1="417" y1="375" x2="582" y2="375" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <text x="419.5" y="368.8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">BASE PLATE, ARTY A7 AND RASPBERRY PI</text>
@@ -686,7 +689,7 @@
 <text x="418.6" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="458.25" y1="386" x2="458.25" y2="375" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="459.85" y="378.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="459.85" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-860-gb60d989</text>
+<text x="459.85" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-888-gc292f82</text>
 <line x1="499.5" y1="386" x2="499.5" y2="375" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="501.1" y="378.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="501.1" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>
