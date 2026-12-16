@@ -750,12 +750,12 @@ def main() -> None:
     # The notes say what the tables and the dimensions cannot: why each
     # height is what it is, which way round the Pi goes, and what is assumed.
     # The arithmetic behind the heights is in base_plates/README.md.
-    fit_note = (f"FITS a {' or a '.join(fits)}. NOT a "
-                + " or a ".join(m for m, _ in excluded)
-                + f": their {excluded[0][1].split(',')[0]} is under the adapter.")
     # A part that clears by less than the heights are good to is neither a
     # clash nor clear, and the plate says so as the fit sheet does.
-    from accessories.pi_under import margin_notes
+    from accessories.pi_under import fits_line, margin_notes
+    fit_note = (f"FITS a {fits_line(fits)}. NOT a "
+                + " or a ".join(m for m, _ in excluded)
+                + f": their {excluded[0][1].split(',')[0]} is under the adapter.")
     fit_note = " ".join([fit_note, *margin_notes()])
     plan_note = ("The adapter's pin 1 sits on the Pi's pin 1, which turns it a half turn to the "
                  "Pi: its pin-1 end is over the Pi's SD-card end. Push the plugs home until their "

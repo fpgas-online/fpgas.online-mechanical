@@ -359,6 +359,10 @@ def extract(v: Variant) -> dict:
         )
     else:
         from tools.layout import drawing_name
+        # Which Pis fit is said once, in pi_under.py, for every sheet that
+        # says it.  It reads raspmod_direct.py, which this run rewrites; it
+        # wants only the board's outline and pin 1, not the notes.
+        from accessories.pi_under import fits_line
         plates = " and ".join(drawing_name("base-plates", s) for s in ("tt-pi", "arty-pi"))
         rec.update(
             subtitle=f"TT Demoboard To Raspi Direct rev {board.rev}: on the "
@@ -388,8 +392,9 @@ def extract(v: Variant) -> dict:
                 "a host's in mirror image, pin 1 on pin 6, and the ports reverse. "
                 "The copper is to be redone before the board is made; nothing on "
                 "this sheet moves when it is.",
-                "Fits a Raspberry Pi 5 or 3B. Not a 3B+ or 4B: their PoE header "
-                "stands 8.5 mm tall under J1, where the board sits 6.34 mm up.",
+                f"Fits a {fits_line(['Raspberry Pi 3B', 'Pi 5'])}. Not a 3B+ or 4B: "
+                "their PoE header stands 8.5 mm tall under J1, where the board sits "
+                "6.34 mm up.",
                 "No mounting holes: the Pi's header carries the board. "
                 f"{plates} hold the pair with a demoboard or an Arty.",
                 "The pin map, read from the same board file, is PI_HEADER and "

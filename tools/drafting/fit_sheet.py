@@ -18,7 +18,7 @@ has the width of the sheet and keeps 2:1.
 from __future__ import annotations
 
 from accessories.pi_under import (CLASH_PARTS, JST_SH, RPI_DOCS_FAN, adapter_on_pi,
-                                  grown_edge, host_pitch, margin_notes, pi_pin1,
+                                  fits_line, grown_edge, host_pitch, pi_pin1,
                                   pi_under_direct)
 from accessories.raspmod_direct import PI_PIN1, RASPMOD_DIRECT
 from base_plates.plates import ADAPTER_UNDER
@@ -70,9 +70,8 @@ def _text() -> tuple[list[str], list[str]]:
                    else f"{p.verdict}, clears by only {p.margin:.2f}")
         notes.append(f"{p.label}: Z {p.z:g}, {verdict}. {p.source}.")
     notes += [
-        "FITS a Pi 3 Model B or a Pi 5; NOT a 3 Model B+ or a 4 Model B, whose PoE "
-        "header is under it.",
-        *margin_notes(short=True),
+        f"FITS a {fits_line(['Pi 3 Model B', 'Pi 5'])}. NOT a 3 Model B+ or a 4 Model B, "
+        "whose PoE header is under it.",
         f"P4? is a fourth plug one host pitch, {host_pitch():.2f}, beyond P3, and the "
         f"phantom edge is a board four plugs wide, {grown_edge().x1:.2f}. The Pi has "
         "nothing under the board there; grown the other way it meets the Pi's USB and "

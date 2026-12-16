@@ -39,10 +39,10 @@ class ClashPart:
     #: Height above the Pi's top face.
     z: float
     source: str
-    #: What Z is of, when it is more than the part: "with a fan plugged in".
+    #: When Z is reached, if not always: "when a fan is plugged in".
     judged: str = ""
-    #: What stands Z tall, when it is not the part: "the plug in its fan
-    #: connector".
+    #: What stands Z tall, when it is not the part: "the plug in a Pi 5's
+    #: fan connector".
     top: str = ""
 
     @property
@@ -97,31 +97,51 @@ CLASH_PARTS = (
               "by its size, the fan connector by where Raspberry Pi puts it. Z is a "
               "fan plug in it, JST's reference figure; where its wires leave it is "
               "UNVERIFIED",
-              judged="with a fan plugged in", top="the plug in its fan connector"),
+              judged="when a fan is plugged in", top="the plug in a Pi 5's fan connector"),
 )
 
 
-def margin_notes(short: bool = False) -> list[str]:
+def fits_line(fits: list[str]) -> str:
+    """The models that fit, as a note's headline says them.
+
+    *fits* are the models no part clashes on, in the caller's own words
+    ("Pi 5", "Raspberry Pi 5").  A model with a part that has no margin is
+    not simply said to fit: "a Pi 3 Model B; a Pi 5 only with NO MARGIN when
+    a fan is plugged in".  Every sheet that says which Pis fit says it with
+    this, so they cannot disagree.
+    """
+    caveat = {}
+    for p in CLASH_PARTS:
+        if p.verdict == "NO MARGIN":
+            caveat[p.label.split(", ", 1)[1]] = p.judged
+    plain = [m for m in fits if not any(m.endswith(c) for c in caveat)]
+    out = " or a ".join(plain)
+    for m in fits:
+        for c, judged in caveat.items():
+            if m.endswith(c):
+                out += f"; a {m} only with NO MARGIN" + (f" {judged}" if judged else "")
+    return out
+
+
+def margin_notes() -> list[str]:
     """A plain sentence for each part that clears by less than MIN_MARGIN.
 
-    The fit sheet and the base plates both say which Pis fit; a part with
-    no margin is neither a clash nor clear, and both have to say so.  The
-    fit sheet has each part's height and source in a note of its own, so
-    *short* leaves out what that says.
+    The headline that says which Pis fit carries the NO MARGIN (see
+    :func:`fits_line`); this is the figure behind it, for a sheet that has
+    no note of the part's own.
     """
     out = []
     for p in CLASH_PARTS:
         if p.verdict != "NO MARGIN":
             continue
         part, models = p.label.split(", ", 1)
-        judged = f" {p.judged}" if p.judged else ""
-        if short:
-            out.append(f"NO MARGIN on a {models}{judged}: try one before building on it.")
-            continue
-        top = p.top or f"its {part.lower()}"
-        out.append(f"NO MARGIN on a {models}{judged}: {top} stands "
-                   f"{p.z:g}, {p.margin:.2f} below the adapter's underside and under its "
-                   "edge, which no height here is good to. Try one before building on it.")
+        lead = f"{p.judged[0].upper()}{p.judged[1:]}, " if p.judged else ""
+        top = p.top or f"the {part.lower()} of a {models}"
+        if not lead:
+            top = top[0].upper() + top[1:]
+        out.append(f"{lead}{top} stands {p.z:g}, {p.margin:.2f} below the adapter's "
+                   "underside and under its edge, which no height here is good to: "
+                   "try one before building on it.")
     return out
 
 
