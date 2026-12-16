@@ -165,8 +165,10 @@ connector, whose plug, with a fan plugged in, clears it with no margin --
 each named with its height, and a fourth plug in
 phantom one host pitch beyond P3 with the edge a board four plugs wide would
 have. `pi_under.py` is the list of those parts, read off the Pi drawings,
-and the composite; `base_plates/design.py` uses the same list to say which
-Pis fit. It is the sheet a board reshaped to fit every model, with a plug for
+and from it which Pis fit, which every sheet that says so takes, and
+`base_plates/design.py` checks against each Pi's own sheet; it reads
+nothing generated, so the extractor can use it from an empty tree.
+`pi_composite.py` is the composite Pi the sheet draws. It is the sheet a board reshaped to fit every model, with a plug for
 each of the Arty's four hosts, is drawn against.
 
 **The pin mapping is not yet right.** Swapping the footprints mirrors each

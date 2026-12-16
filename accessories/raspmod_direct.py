@@ -190,7 +190,7 @@ RASPMOD_DIRECT = BoardSpec(
         "Sits on a Raspberry Pi's 40-pin header by the SMT socket J1 on its underside, component side up, and lies flat beside the FPGA board: the three right-angle plugs go sideways into its Pmod hosts, and the three sockets J5 to J7 face up.",
         'PLUG rows are right-angle 2x6 headers on the component side, pins out past the lower edge. Their fields sit 10.16 mm below the HOST fields and 0.05 mm to the right, on the 22.86 mm host pitch.',
         "PIN MAPPING NOT YET RIGHT: laid flat this way the plug rows meet a host's in mirror image, pin 1 on pin 6, and the ports reverse. The copper is to be redone before the board is made; nothing on this sheet moves when it is.",
-        'Fits a Raspberry Pi 3B; a Pi 5 only with NO MARGIN when a fan is plugged in. Not a 3B+ or 4B: their PoE header stands 8.5 mm tall under J1, where the board sits 6.34 mm up.',
+        "Fits a Pi 3B; a Pi 5 only with NO MARGIN when a fan is plugged in. Not a Pi 3B+ or a Pi 4B, whose PoE header, 8.5 tall, is under it. The board's underside is 6.34 mm up.",
         "No mounting holes: the Pi's header carries the board. BP-TT and BP-ARTY hold the pair with a demoboard or an Arty.",
         'The pin map, read from the same board file, is PI_HEADER and PORT_PINS in accessories/raspmod_direct.py.',
     ),

@@ -17,11 +17,11 @@ has the width of the sheet and keeps 2:1.
 
 from __future__ import annotations
 
-from accessories.pi_under import (CLASH_PARTS, JST_SH, RPI_DOCS_FAN, adapter_on_pi,
-                                  fits_line, grown_edge, host_pitch, pi_pin1,
-                                  pi_under_direct)
+from accessories.pi_composite import (adapter_on_pi, grown_edge, host_pitch, pi_pin1,
+                                      pi_under_direct)
+from accessories.pi_under import CLASH_PARTS, JST_SH, RPI_DOCS_FAN, fit_sentence
 from accessories.raspmod_direct import PI_PIN1, RASPMOD_DIRECT
-from base_plates.plates import ADAPTER_UNDER
+from base_plates.stack import ADAPTER_UNDER, PI_HEADER_BODY, SOCKET_H
 from tools.layout import acc_stem, drawing_name
 
 from . import dims, style
@@ -58,7 +58,7 @@ def _text() -> tuple[list[str], list[str]]:
         f"({PI_PIN1[0]}, {PI_PIN1[1]}), sits on the Pi's pin 1, at ({p1[0]}, {p1[1]}) "
         "on the Pi.",
         f"The adapter's underside is {ADAPTER_UNDER} above the Pi's top face (its header "
-        "body 2.54, the socket 3.8), and it covers the Pi from X "
+        f"body {PI_HEADER_BODY}, the socket {SOCKET_H}), and it covers the Pi from X "
         f"{x0:.2f} to {x1:.2f} and Y {y0:.2f} out past the header edge. A part of the "
         "Pi in that strip and taller than that stops it seating; the boxes are those "
         "parts, with their heights. Every model's USB and Ethernet stack stands beyond "
@@ -70,8 +70,7 @@ def _text() -> tuple[list[str], list[str]]:
                    else f"{p.verdict}, clears by only {p.margin:.2f}")
         notes.append(f"{p.label}: Z {p.z:g}, {verdict}. {p.source}.")
     notes += [
-        f"FITS a {fits_line(['Pi 3 Model B', 'Pi 5'])}. NOT a 3 Model B+ or a 4 Model B, "
-        "whose PoE header is under it.",
+        fit_sentence("short"),
         f"P4? is a fourth plug one host pitch, {host_pitch():.2f}, beyond P3, and the "
         f"phantom edge is a board four plugs wide, {grown_edge().x1:.2f}. The Pi has "
         "nothing under the board there; grown the other way it meets the Pi's USB and "
@@ -83,7 +82,7 @@ def _text() -> tuple[list[str], list[str]]:
         f"Adapter: accessories/raspmod_direct.py, {adapter} - outline, plugs, socket pin 1",
         "Raspberry Pi: raspberry_pi/boards.py - outline, holes and header, from Raspberry "
         "Pi Ltd's drawings; the parts under the adapter from the Pi 4 and Pi 5 drawings, "
-        "accessories/pi_under.py",
+        "accessories/pi_under.py and pi_composite.py",
         f"Pi 5 fan connector: {RPI_DOCS_FAN}; JST SH: {JST_SH}",
     ]
     return notes, src

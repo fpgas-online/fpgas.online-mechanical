@@ -1,27 +1,52 @@
-"""What a Raspberry Pi has under the direct Raspmod: every model at once.
+"""What a Raspberry Pi has under the direct Raspmod, and so which Pis it fits.
 
 The adapter sits on a Pi's 40-pin header with its underside ADAPTER_UNDER
 above the Pi's top face, so anything on the Pi inside the adapter's
 footprint and taller than that stops it seating.  This module is the list
 of such parts across the models, each read off the model's own drawing,
-and a composite board -- the outline, holes and header every model shares,
-with those parts on it -- for the adapter's sheet to draw itself over.
+the verdict on each, and from those which models fit: the one place every
+sheet that says so takes it from.
+
+It reads nothing generated.  The stack is hand-written in
+``base_plates/stack.py``, and the parts are typed here from the drawings,
+so the adapter's extractor can say which Pis fit while it writes the very
+module the composite drawing (``pi_composite.py``) reads the adapter from,
+and ``base_plates/design.py`` can judge against the same figure it builds
+the plates on.
 
 Only the parts inside the adapter's footprint are here.  The USB and
 Ethernet stacks of every model stand beyond its far end (X 65.65 in the
 Pi's frame; the nearest, the 4B's Ethernet, starts at 66.65) and are left
-off, so that what the sheet shows is what a reshaped board has to clear.
+off; ``base_plates/design.py`` judges them too, against the boards' data,
+and stops if its list of the Pis that fit differs from this one's.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
-from accessories.raspmod_direct import PI_PIN1, RASPMOD_DIRECT
-from base_plates.plates import ADAPTER_UNDER
-from raspberry_pi.boards import BOARDS as RPI
-from tinytapeout.mounting_plate.plate import PMOD_SLOT_X
-from tools.schema import BoardSpec, Feature, turned
+from base_plates.stack import ADAPTER_UNDER
+
+
+@dataclass(frozen=True)
+class Model:
+    """A Raspberry Pi model the adapter may go on."""
+
+    key: str
+    #: How a note names it: "Pi 3B", and in full "Raspberry Pi 3 Model B".
+    short: str
+    long: str
+    #: The key of the sheet in raspberry_pi/boards.py that draws it.  The
+    #: 3B+ shares the 3B's.
+    board: str
+
+
+MODELS = (
+    Model("rpi3b", "Pi 3B", "Raspberry Pi 3 Model B", "rpi3b"),
+    Model("rpi3bplus", "Pi 3B+", "Raspberry Pi 3 Model B+", "rpi3b"),
+    Model("rpi4b", "Pi 4B", "Raspberry Pi 4 Model B", "rpi4b"),
+    Model("rpi5", "Pi 5", "Raspberry Pi 5", "rpi5"),
+)
 
 
 @dataclass(frozen=True)
@@ -29,8 +54,7 @@ class ClashPart:
     """A part on some Raspberry Pi model that lies under the adapter."""
 
     label: str
-    #: The data keys of the models that carry it.  The 3B+ shares the 3B's
-    #: sheet and has no key; a part it carries says so in its label.
+    #: The keys, in MODELS, of the models that carry it.
     models: tuple[str, ...]
     x0: float
     y0: float
@@ -75,7 +99,7 @@ RPI_DOCS_FAN = f"{RPI_DOCS}, Raspberry Pi 5 fan connector"
 JST_SH = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
 
 CLASH_PARTS = (
-    ClashPart("PoE header, 3B+ and 4B", ("rpi4b",),
+    ClashPart("PoE header, 3B+ and 4B", ("rpi3bplus", "rpi4b"),
               58.25 - 2.54, 49.86 - 2.54, 58.25 + 2.54, 49.86 + 2.54, 8.5,
               "Pi 4 drawing: centre 25.75 from the header's centre and 6.14 from "
               "the edge, a 2x2 on the 2.54 pitch, as tall as the 40-pin header "
@@ -99,28 +123,100 @@ CLASH_PARTS = (
               "UNVERIFIED",
               judged="when a fan is plugged in", top="the plug in a Pi 5's fan connector"),
 )
+for _p in CLASH_PARTS:
+    if _unknown := set(_p.models) - {m.key for m in MODELS}:
+        raise SystemExit(f"pi_under: {_p.label} names models {sorted(_unknown)} not in MODELS")
 
 
-def fits_line(fits: list[str]) -> str:
-    """The models that fit, as a note's headline says them.
+def parts_on(model_key: str) -> tuple[ClashPart, ...]:
+    if model_key not in {m.key for m in MODELS}:
+        raise SystemExit(f"no Raspberry Pi model {model_key!r} in pi_under.MODELS")
+    return tuple(p for p in CLASH_PARTS if model_key in p.models)
 
-    *fits* are the models no part clashes on, in the caller's own words
-    ("Pi 5", "Raspberry Pi 5").  A model with a part that has no margin is
-    not simply said to fit: "a Pi 3 Model B; a Pi 5 only with NO MARGIN when
-    a fan is plugged in".  Every sheet that says which Pis fit says it with
-    this, so they cannot disagree.
+
+def verdict_on(model_key: str) -> str:
+    """CLASH if any part of the model's clashes, else NO MARGIN if any has
+    none, else clears."""
+    verdicts = {p.verdict for p in parts_on(model_key)}
+    for v in ("CLASH", "NO MARGIN"):
+        if v in verdicts:
+            return v
+    return "clears"
+
+
+def fitting() -> tuple[Model, ...]:
+    """The models the adapter seats on, NO MARGIN included."""
+    return tuple(m for m in MODELS if verdict_on(m.key) != "CLASH")
+
+
+def excluded() -> tuple[Model, ...]:
+    return tuple(m for m in MODELS if verdict_on(m.key) == "CLASH")
+
+
+def part_name(p: ClashPart) -> str:
+    """The part's name for running text: "fan connector", but "PoE header"."""
+    name = p.label.split(", ")[0]
+    first = name.split()[0]
+    return name if any(c.isupper() for c in first[1:]) else name[0].lower() + name[1:]
+
+
+def _name(m: Model, style: str) -> str:
+    return {"short": m.short, "long": m.long}[style]
+
+
+def fits_line(style: str = "short") -> str:
+    """The models that fit, as a headline says them.
+
+    "a Pi 3B; a Pi 5 only with NO MARGIN when a fan is plugged in": a model
+    with a part that has no margin is not simply said to fit.  A model with
+    a part that clashes is not in it at all.
     """
-    caveat = {}
-    for p in CLASH_PARTS:
-        if p.verdict == "NO MARGIN":
-            caveat[p.label.split(", ", 1)[1]] = p.judged
-    plain = [m for m in fits if not any(m.endswith(c) for c in caveat)]
-    out = " or a ".join(plain)
+    fits = fitting()
+    if not fits:
+        raise SystemExit("no Raspberry Pi model fits under the adapter: every one "
+                         "has a part that clashes, see accessories/pi_under.py")
+    plain = [_name(m, style) for m in fits if verdict_on(m.key) == "clears"]
+    out = ["a " + " or a ".join(plain)] if plain else []
     for m in fits:
-        for c, judged in caveat.items():
-            if m.endswith(c):
-                out += f"; a {m} only with NO MARGIN" + (f" {judged}" if judged else "")
+        if verdict_on(m.key) != "NO MARGIN":
+            continue
+        when = sorted({p.judged for p in parts_on(m.key)
+                       if p.verdict == "NO MARGIN" and p.judged})
+        out.append(f"a {_name(m, style)} only with NO MARGIN"
+                   + (f" {' or '.join(when)}" if when else ""))
+    return "; ".join(out)
+
+
+def not_line(style: str = "short") -> str:
+    """The models that do not fit and why, or "" if every one fits.
+
+    "a Pi 3B+ or a Pi 4B, whose PoE header, 8.5 tall, is under it".
+    """
+    out = []
+    for p in CLASH_PARTS:
+        if not p.clashes:
+            continue
+        names = [_name(m, style) for m in MODELS if m.key in p.models]
+        out.append(f"a {' or a '.join(names)}, whose {part_name(p)}, "
+                   f"{p.z:g} tall, is under it")
+    return "; ".join(out)
+
+
+def fit_sentence(style: str = "short", fits: str = "FITS", nots: str = "NOT") -> str:
+    """Which models fit and which do not, for a note: every sheet that says
+    it says it with this, so none can disagree with another."""
+    out = f"{fits} {fits_line(style)}."
+    if nl := not_line(style):
+        out += f" {nots} {nl}."
     return out
+
+
+def excluded_reasons(style: str = "long") -> tuple[tuple[str, str], ...]:
+    """(model, the parts that clash on it) for each model that does not fit."""
+    return tuple(
+        (_name(m, style), ", ".join(f"{p.label} ({p.z:g} mm)" for p in parts_on(m.key)
+                                    if p.clashes))
+        for m in excluded())
 
 
 def margin_notes() -> list[str]:
@@ -134,108 +230,11 @@ def margin_notes() -> list[str]:
     for p in CLASH_PARTS:
         if p.verdict != "NO MARGIN":
             continue
-        part, models = p.label.split(", ", 1)
+        models = " or a ".join(m.short for m in MODELS if m.key in p.models)
         lead = f"{p.judged[0].upper()}{p.judged[1:]}, " if p.judged else ""
-        top = p.top or f"the {part.lower()} of a {models}"
+        top = p.top or f"the {part_name(p)} of a {models}"
         if not lead:
             top = top[0].upper() + top[1:]
         out.append(f"{lead}{top} stands {p.z:g}, {p.margin:.2f} under the adapter's "
                    "edge: try one first.")
     return out
-
-
-def parts_on(model_key: str) -> tuple[ClashPart, ...]:
-    return tuple(p for p in CLASH_PARTS if model_key in p.models)
-
-
-def pi_under_adapter() -> BoardSpec:
-    """The composite Pi, in the Pi's own frame.
-
-    The outline, the four mounting holes and the 40-pin header are the same
-    on every Model B sized Pi (``raspberry_pi/extract.py`` checks the
-    header); the Pi 5's two extra holes are drawn too, since a wider board
-    may want to know.  Each part under the adapter is a feature named with
-    its model and height, and the notes say which clash.
-    """
-    pi5 = RPI["rpi5"]
-    header = next(f for f in pi5.features if f.key == "gpio40")
-    features = [replace(header, note="", number=None)]
-    for p in CLASH_PARTS:
-        features.append(Feature(key=p.label.split(",")[0].lower().replace(" ", "_"),
-                                label=f"{p.label}: Z {p.z:g}, {p.verdict}", kind="connector",
-                                x0=p.x0, y0=p.y0, x1=p.x1, y1=p.y1, note=p.source))
-    # One note: what the boxes are judged against.  Which models fit is the
-    # adapter's own note, and each part's height is on its label.
-    notes = [f"The adapter's underside is {ADAPTER_UNDER} above the Pi's top face (its "
-             "header body 2.54, the socket 3.8): a part of the Pi under it taller than "
-             "that stops it seating. Every model's USB and Ethernet stack stands beyond "
-             "the adapter's end and is not drawn."]
-    return replace(
-        pi5,
-        key="pi-under-adapter",
-        title="Raspberry Pi, every Model B sized model",
-        subtitle="What is under the direct Raspmod",
-        features=tuple(features),
-        pmods=(),
-        notes=tuple(notes),
-        sources=(),
-    )
-
-
-def pi_pin1() -> tuple[float, float]:
-    """The Pi's pin 1, from the header every model shares."""
-    return next(f for f in RPI["rpi5"].features if f.key == "gpio40").pin1
-
-
-def turn_centre() -> tuple[float, float]:
-    """The point the Pi is turned about to lie under the adapter.
-
-    The adapter sits pin 1 on pin 1, which is a half turn, so the Pi in
-    the adapter's frame is the Pi turned about the midpoint of the two
-    pins 1; the same turn takes the adapter's frame back to the Pi's.
-    """
-    p1 = pi_pin1()
-    return ((p1[0] + PI_PIN1[0]) / 2, (p1[1] + PI_PIN1[1]) / 2)
-
-
-def host_pitch() -> float:
-    return PMOD_SLOT_X[1] - PMOD_SLOT_X[0]
-
-
-def fourth_plug() -> Feature:
-    """Where a fourth plug would go: one host pitch beyond P3.
-
-    A feature with a pin field rather than a Pmod, since it is a question
-    and not a part: a Pmod would be dimensioned and tabled as a host.
-    """
-    p3 = max((p for p in RASPMOD_DIRECT.pmods if p.role == "plug"), key=lambda p: p.cx)
-    pitch = host_pitch()
-    half = p3.pin_span / 2 + 1.3
-    return Feature(key="p4", label="P4?", kind="connector",
-                   x0=round(p3.cx + pitch - half, 2), y0=round(p3.cy - p3.row_span / 2 - 1.3, 2),
-                   x1=round(p3.cx + pitch + half, 2), y1=round(p3.cy + p3.row_span / 2 + 1.3, 2),
-                   pins=(p3.columns, p3.rows), pin1=(round(p3.pin1_x + pitch, 2), p3.pin1_y))
-
-
-def grown_edge() -> Feature:
-    """The edge a board four plugs wide would have."""
-    o = RASPMOD_DIRECT.outline
-    return Feature(key="four_plugs", label="board edge, four plugs",
-                   kind="outline", x0=0.0, y0=0.0, x1=round(o.width + host_pitch(), 2),
-                   y1=o.height)
-
-
-def pi_under_direct() -> BoardSpec:
-    """The composite Pi in the adapter's frame, with P4 and the grown edge."""
-    cx, cy = turn_centre()
-    under = turned(pi_under_adapter(), cx, cy)
-    return replace(under, features=under.features + (fourth_plug(), grown_edge()))
-
-
-def adapter_on_pi() -> tuple[float, float, float, float]:
-    """The adapter's footprint in the Pi's frame: x0, y0, x1, y1."""
-    cx, cy = turn_centre()
-    o = RASPMOD_DIRECT.outline
-    xs = [2 * cx - x for x in (0.0, o.width)]
-    ys = [2 * cy - y for y in (0.0, o.height)]
-    return (round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2))

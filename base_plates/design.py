@@ -51,7 +51,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from accessories import pi_under  # noqa: E402
 from accessories.raspmod_direct import PI_PIN1, PI_PIN2, RASPMOD_DIRECT  # noqa: E402
+from base_plates.stack import (ADAPTER_UNDER, PI_HEADER_BODY, PI_HEADER_H,  # noqa: E402
+                               PI_HEADER_SRC, SOCKET_SRC)
 from fpga.boards import BOARDS as FPGA  # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI  # noqa: E402
 from raspberry_pi_camera.optics import plate_board_plane  # noqa: E402
@@ -90,22 +93,11 @@ PLUG_PINS = 6.0
 PLUG_SRC = ("Wurth 61301221021",
             "https://www.we-online.com/components/products/datasheet/61301221021.pdf",
             "angled 2x6 pin header: near leg 1.5 from the body, pins 6 long")
-#: The socket that puts the adapter on the Pi.
-SOCKET_H = 3.8
-SOCKET_SRC = ("Kaweei CS25582-40G-M36-0A, Adafruit 2187",
-              "https://www.adafruit.com/product/2187",
-              "2x20 SMT socket, 3.8 tall")
-#: The Pi's own header: 2.54 body, 8.5 to the pin tips, on every model.
-PI_HEADER_BODY = 2.54
-PI_HEADER_H = 8.5
-PI_HEADER_SRC = ("Raspberry Pi 4 and 3B+ mechanical drawings",
-                 "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf",
-                 "the 40-pin header: 2.54 body, 8.5 to the pin tips")
-
-#: The socket's body sits on the Pi's header body, so this is where the
-#: adapter's underside is above the Pi's top face; and where its top is.
+#: The socket that puts the adapter on the Pi, the Pi's own header, and so
+#: the adapter's underside: base_plates/stack.py, which what is judged to
+#: fit under the adapter reads too.  Its top is the underside plus its own
+#: PCB, from its board file.
 ADAPTER_T = RASPMOD_DIRECT.outline.thickness
-ADAPTER_UNDER = round(PI_HEADER_BODY + SOCKET_H, 2)
 ADAPTER_TOP = round(ADAPTER_UNDER + ADAPTER_T, 2)
 #: A host board's top face above the Pi's, for the rows to meet.
 HOST_ABOVE_PI = round(ADAPTER_TOP + PLUG_ROWS[0] - HOST_ROWS[0], 2)
@@ -309,8 +301,7 @@ def pi_tall_parts(pi) -> list[tuple[str, float, float, float, float, float]]:
             out.append((f.label, f.x0, f.y0, f.x1, f.y1, 13.5))
     # The parts inside the adapter's footprint, read off the drawings once,
     # in accessories/pi_under.py, which the adapter's own sheet draws.
-    from accessories.pi_under import parts_on
-    for p in parts_on(pi.key):
+    for p in pi_under.parts_on(pi.key):
         out.append((p.label, p.x0, p.y0, p.x1, p.y1, p.z))
     return out
 
@@ -326,22 +317,29 @@ def adapter_over_pi() -> tuple[float, float, float, float]:
 
 
 def which_pis_fit() -> tuple[list[str], list[tuple[str, str]]]:
+    """Which Pis fit, as accessories/pi_under.py says, checked here.
+
+    pi_under says it from its list of parts, and every sheet says it from
+    there.  Here each model that has a sheet of its own is judged again,
+    against the adapter's footprint over the Pi and everything tall on that
+    sheet, USB and Ethernet included; a model the two judge differently
+    stops the run rather than being drawn as fitting on one sheet and not
+    on another.
+    """
     x0, y0, x1, y1 = adapter_over_pi()
-    fits, excluded = [], []
-    for key in ("rpi3b", "rpi4b", "rpi5"):
-        pi = RPI[key]
-        clash = []
-        for label, fx0, fy0, fx1, fy1, z in pi_tall_parts(pi):
-            if z > ADAPTER_UNDER and fx0 < x1 and fx1 > x0 and fy0 < y1 and fy1 > y0:
-                clash.append(f"{label} ({z:g} mm)")
-        # The 3B+ shares the 3B's sheet, and the 4B's PoE header.
-        title = pi.title.replace(" and B+", "")
-        if clash:
-            excluded.append((title, ", ".join(clash)))
-        else:
-            fits.append(title)
-    excluded.append(("Raspberry Pi 3 Model B+", "PoE header (8.5 mm), where the 4B's is"))
-    return fits, excluded
+    for m in pi_under.MODELS:
+        if m.board != m.key:
+            continue            # the 3B+, on the 3B's sheet: pi_under's alone
+        clash = [label for label, fx0, fy0, fx1, fy1, z in pi_tall_parts(RPI[m.board])
+                 if z > ADAPTER_UNDER and fx0 < x1 and fx1 > x0 and fy0 < y1 and fy1 > y0]
+        says = pi_under.verdict_on(m.key) == "CLASH"
+        if bool(clash) != says:
+            raise SystemExit(
+                f"{m.long}: accessories/pi_under.py says it "
+                f"{'does not fit' if says else 'fits'}, but against the adapter's "
+                f"footprint and its own sheet it {'does not' if clash else 'does'}"
+                f"{': ' + ', '.join(clash) if clash else ''}; fix one or the other")
+    return ([m.long for m in pi_under.fitting()], list(pi_under.excluded_reasons("long")))
 
 
 # ---------------------------------------------------------------------------
@@ -738,7 +736,6 @@ def main() -> None:
     tt = tt_plate(pi_t, pi_t_src)
     ar = arty_plate(pi_t, pi_t_src, arty)
     adapter_name = drawing_name("accessories", "raspmod-direct")
-    from accessories.pi_under import JST_SH, RPI_DOCS
 
     common_sources = [
         ("Adapter", f"accessories/raspmod_direct.py, {adapter_name}",
@@ -747,7 +744,7 @@ def main() -> None:
          f"outline, holes and header; the PCB {pi_t} thick is not published and is "
          f"{pi_t_src}"),
         HOST_SOCKET_SRC, PLUG_SRC, SOCKET_SRC, PI_HEADER_SRC,
-        ("Pi 5 fan connector", f"{RPI_DOCS}; {JST_SH}",
+        ("Pi 5 fan connector", f"{pi_under.RPI_DOCS}; {pi_under.JST_SH}",
          "where it is; JST SH, a plug in it 6.3"),
     ]
     # The notes say what the tables and the dimensions cannot: why each
@@ -755,11 +752,7 @@ def main() -> None:
     # The arithmetic behind the heights is in base_plates/README.md.
     # A part that clears by less than the heights are good to is neither a
     # clash nor clear, and the plate says so as the fit sheet does.
-    from accessories.pi_under import fits_line, margin_notes
-    fit_note = (f"FITS a {fits_line(fits)}. NOT a "
-                + " or a ".join(m for m, _ in excluded)
-                + f": their {excluded[0][1].split(',')[0]} is under the adapter.")
-    fit_note = " ".join([fit_note, *margin_notes()])
+    fit_note = " ".join([pi_under.fit_sentence("long"), *pi_under.margin_notes()])
     plan_note = ("The adapter's pin 1 sits on the Pi's pin 1, which turns it a half turn to the "
                  "Pi: its pin-1 end is over the Pi's SD-card end. Push the plugs home until their "
                  f"faces meet the hosts', {EDGE_TO_PLUG_FACE} behind the adapter's edge.")

@@ -31,9 +31,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from accessories import pi_under  # noqa: E402
 from accessories.raspmod_direct import RASPMOD_DIRECT  # noqa: E402
 from base_plates import plates as P  # noqa: E402
 from base_plates.model import Plate  # noqa: E402
+from base_plates.stack import ADAPTER_UNDER  # noqa: E402
 from fpga.boards import BOARDS as FPGA  # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI  # noqa: E402
 from tinytapeout.mounting_plate.plate import PLATE, PMOD_SLOT_X  # noqa: E402
@@ -113,19 +115,23 @@ def check_plugs(p: Plate) -> None:
 
 
 def check_fits(p: Plate) -> None:
+    check(P.ADAPTER_UNDER == ADAPTER_UNDER, f"{p.key}: plates.py's ADAPTER_UNDER is the stack's",
+          f"{P.ADAPTER_UNDER} against {ADAPTER_UNDER}")
     x0, y0, x1, y1 = P.ADAPTER_OVER_PI
-    for key, pi in RPI.items():
+    for m in pi_under.MODELS:
         tall = []
-        for f in pi.features:
-            z = {"usb_a": 16.0, "ethernet": 13.5}.get(f.kind)
-            if z and f.x0 < x1 and f.x1 > x0 and f.y0 < y1 and f.y1 > y0:
-                tall.append(f.label)
-        if key == "rpi4b":
-            tall.append("PoE header")
-        title = pi.title.replace(" and B+", "")
-        claimed_fit = title in p.fits
-        check(claimed_fit == (not tall), f"{p.key}: {title} {'fits' if claimed_fit else 'is excluded'}",
-              f"under the adapter: {', '.join(tall) or 'nothing over 6.34'}")
+        if m.board == m.key:
+            for f in RPI[m.board].features:
+                z = {"usb_a": 16.0, "ethernet": 13.5}.get(f.kind)
+                if z and f.x0 < x1 and f.x1 > x0 and f.y0 < y1 and f.y1 > y0:
+                    tall.append(f.label)
+        for part in pi_under.parts_on(m.key):
+            if part.z > ADAPTER_UNDER and part.x0 < x1 and part.x1 > x0 \
+                    and part.y0 < y1 and part.y1 > y0:
+                tall.append(part.label)
+        claimed_fit = m.long in p.fits
+        check(claimed_fit == (not tall), f"{p.key}: {m.long} {'fits' if claimed_fit else 'is excluded'}",
+              f"under the adapter: {', '.join(tall) or f'nothing over {ADAPTER_UNDER}'}")
 
 
 def overlap(a, b) -> float:

@@ -19,6 +19,7 @@ every level dimensioned from the plate's top face.
 | | |
 |---|---|
 | `model.py` | What a plate is made of: the plate as a `BoardSpec`, and everything standing on it as boxes |
+| `stack.py` | The socket and the Pi's header, from their datasheets, and so the adapter's underside above the Pi: hand-written, and what both the plates and which Pis fit are worked out on |
 | `design.py` | Works out both plates from the adapter, the Pi, the TT plate, the Arty and the connectors, and writes `plates.py` |
 | `plates.py` | **Generated.** The two plates |
 | `verify.py` | Proves the rows meet, the plugs land on the hosts, nothing on the Pi is in the adapter's way, nothing overlaps, and every hole is where it should be |
