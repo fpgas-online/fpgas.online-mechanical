@@ -475,6 +475,8 @@ def rpi_name(rest: str) -> str:
             f"{rest!r}; a model sheet is named for its model, and any other "
             "sheet wants a row in RPI_NAMES in tools/layout.py of four or "
             "five characters saying what it is")
+
+
 #: The base plates, by file stem.  A stem says which two boards a plate
 #: carries -- ``tt-pi``, ``arty-pi`` -- where every plate carries a Pi, so
 #: the name is the other board alone: ``BP-TT``, ``BP-ARTY``.
