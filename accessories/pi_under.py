@@ -93,22 +93,21 @@ CLASH_PARTS = (
     # value; the plug's wires leave its top.
     ClashPart("Fan connector, Pi 5", ("rpi5",),
               65.24, 48.99, 68.24, 54.98, 6.3,
-              "Pi 5 drawing, read from its vectors: a 3.0 x 6.0 outline beside "
-              "MT4, 6 from the edge; a 4-way JST SH top-entry header by its size "
-              "(6.0 x 2.9, 4.3 tall), the fan connector by where Raspberry Pi's "
-              "documentation puts it. Z is a fan plug mated, JST's reference "
-              "figure; its wires leave its top about 1.4 in from the "
-              "header's side, UNVERIFIED (no Pi 5 footprint is published), so past "
-              "the strip of it the adapter covers",
+              "Pi 5 drawing: a 3.0 x 6.0 outline beside MT4, a 4-way JST SH header "
+              "by its size, the fan connector by where Raspberry Pi puts it. Z is a "
+              "fan plug in it, JST's reference figure; where its wires leave it is "
+              "UNVERIFIED",
               judged="with a fan plugged in", top="the plug in its fan connector"),
 )
 
 
-def margin_notes() -> list[str]:
+def margin_notes(short: bool = False) -> list[str]:
     """A plain sentence for each part that clears by less than MIN_MARGIN.
 
     The fit sheet and the base plates both say which Pis fit; a part with
-    no margin is neither a clash nor clear, and both have to say so.
+    no margin is neither a clash nor clear, and both have to say so.  The
+    fit sheet has each part's height and source in a note of its own, so
+    *short* leaves out what that says.
     """
     out = []
     for p in CLASH_PARTS:
@@ -116,6 +115,9 @@ def margin_notes() -> list[str]:
             continue
         part, models = p.label.split(", ", 1)
         judged = f" {p.judged}" if p.judged else ""
+        if short:
+            out.append(f"NO MARGIN on a {models}{judged}: try one before building on it.")
+            continue
         top = p.top or f"its {part.lower()}"
         out.append(f"NO MARGIN on a {models}{judged}: {top} stands "
                    f"{p.z:g}, {p.margin:.2f} below the adapter's underside and under its "

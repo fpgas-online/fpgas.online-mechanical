@@ -72,7 +72,7 @@ def _text() -> tuple[list[str], list[str]]:
     notes += [
         "FITS a Pi 3 Model B or a Pi 5; NOT a 3 Model B+ or a 4 Model B, whose PoE "
         "header is under it.",
-        *margin_notes(),
+        *margin_notes(short=True),
         f"P4? is a fourth plug one host pitch, {host_pitch():.2f}, beyond P3, and the "
         f"phantom edge is a board four plugs wide, {grown_edge().x1:.2f}. The Pi has "
         "nothing under the board there; grown the other way it meets the Pi's USB and "
@@ -85,8 +85,7 @@ def _text() -> tuple[list[str], list[str]]:
         "Raspberry Pi: raspberry_pi/boards.py - outline, holes and header, from Raspberry "
         "Pi Ltd's drawings; the parts under the adapter from the Pi 4 and Pi 5 drawings, "
         "accessories/pi_under.py",
-        f"Pi 5 fan connector: {RPI_DOCS_FAN} - where it is",
-        f"JST SH: {JST_SH} - header 6.0 x 2.9, 4.3 tall; a plug mated 6.3",
+        f"Pi 5 fan connector: {RPI_DOCS_FAN}; JST SH: {JST_SH}",
     ]
     return notes, src
 
