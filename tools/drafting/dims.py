@@ -82,7 +82,8 @@ def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
                     text: str | None = None, places: int = 2,
                     value: float | None = None, size: float = style.T_DIM,
                     text_offset: float = 0.0,
-                    text_side: str | None = None) -> LinearDim:
+                    text_side: str | None = None,
+                    text_at: float | None = None) -> LinearDim:
     """Where :func:`linear` would put everything, without drawing any of it.
 
     :func:`linear` places its own line, arrows and value from this and nothing
@@ -111,7 +112,14 @@ def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
     # outside the extension lines, and only the caller knows which side is
     # free: in a stack of dimensions one side is the next dimension's.
     along, anchor = (lo + hi) / 2, "middle"
-    if not inside and text_side:
+    if text_at is not None:
+        # The caller's own place along the line, for a value whose middle
+        # lands on something drawn there, such as a datum marker.
+        if not (inside and lo < text_at < hi):
+            raise ValueError(f"text_at {text_at} is not between the arrows "
+                             f"of a dimension from {lo} to {hi}")
+        along = text_at
+    elif not inside and text_side:
         along, anchor = ((lo - stub, "end") if text_side == "low"
                          else (hi + stub, "start"))
 
@@ -139,7 +147,8 @@ def linear(c: Canvas, p1: tuple[float, float], p2: tuple[float, float],
            colour: str = style.C_DIM, size: float = style.T_DIM,
            extension: bool = True,
            text_offset: float = 0.0, ext_start: float | None = None,
-           text_side: str | None = None) -> LinearDim:
+           text_side: str | None = None,
+           text_at: float | None = None) -> LinearDim:
     """Dimension between two sheet points, offset perpendicular to their span.
 
     *offset* is signed: positive puts the dimension line above a horizontal
@@ -155,10 +164,14 @@ def linear(c: Canvas, p1: tuple[float, float], p2: tuple[float, float],
     span is written beyond: "low" past the left or bottom end, "high" past the
     right or top.  See :func:`linear_geometry`, which decides all of that and
     is returned, so a caller can reserve the paper the value lands on.
+
+    *text_at* puts the value's middle at that point along the line instead of
+    at the span's middle; the value has to fit between the arrows.
     """
     g = linear_geometry(p1, p2, offset, horizontal=horizontal, text=text,
                         places=places, value=value, size=size,
-                        text_offset=text_offset, text_side=text_side)
+                        text_offset=text_offset, text_side=text_side,
+                        text_at=text_at)
     (x1, y1), (x2, y2) = p1, p2
     over = style.EXT_OVER if g.inside else 0.0
     tail = style.ARROW_LEN * 2.2
