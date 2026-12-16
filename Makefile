@@ -13,6 +13,11 @@ UV := uv run --no-project
 DRAW := $(UV) --with pillow --with pypdf
 EXTRACT := $(UV) --with ezdxf --with pdfplumber
 
+# The direct Raspmod's fork is cloned at a branch that moves; its board is
+# read at this commit, COMMIT_DIRECT in accessories/extract.py, and the
+# checkout is left there so what is on disk is what the sheet cites.
+RASPMOD_DIRECT_COMMIT := $(shell sed -n 's/^COMMIT_DIRECT = "\(.*\)"$$/\1/p' accessories/extract.py)
+
 .PHONY: all data diagrams check fetch clean
 
 all: check
@@ -32,10 +37,13 @@ fetch:
 	@test -d tmp/src/tinytapeout-demoboard-to-raspi || git clone --quiet \
 		https://github.com/psychogenic/tinytapeout-demoboard-to-raspi \
 		tmp/src/tinytapeout-demoboard-to-raspi
-	@test -d tmp/src/tinytapeout-demoboard-to-raspi-direct || git clone --quiet \
+	@test -n "$(RASPMOD_DIRECT_COMMIT)" || { echo "no COMMIT_DIRECT in accessories/extract.py" >&2; exit 1; }
+	@test -d tmp/src/tinytapeout-demoboard-to-raspi-direct || { git clone --quiet \
 		--branch direct-gpio \
 		https://github.com/mithro/tinytapeout-demoboard-to-raspi \
-		tmp/src/tinytapeout-demoboard-to-raspi-direct
+		tmp/src/tinytapeout-demoboard-to-raspi-direct && \
+		git -C tmp/src/tinytapeout-demoboard-to-raspi-direct checkout --quiet \
+		$(RASPMOD_DIRECT_COMMIT); }
 
 ## data: re-extract the mechanical database from those sources
 data:
