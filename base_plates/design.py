@@ -738,6 +738,7 @@ def main() -> None:
     tt = tt_plate(pi_t, pi_t_src)
     ar = arty_plate(pi_t, pi_t_src, arty)
     adapter_name = drawing_name("accessories", "raspmod-direct")
+    from accessories.pi_under import JST_SH, RPI_DOCS_FAN
 
     common_sources = [
         ("Adapter", f"accessories/raspmod_direct.py, {adapter_name}",
@@ -746,6 +747,8 @@ def main() -> None:
          f"outline, holes and header; the PCB {pi_t} thick is not published and is "
          f"{pi_t_src}"),
         HOST_SOCKET_SRC, PLUG_SRC, SOCKET_SRC, PI_HEADER_SRC,
+        ("Pi 5 fan connector", RPI_DOCS_FAN, "where it is"),
+        ("JST SH", JST_SH, "header 6.0 x 2.9, 4.3 tall; a plug mated in it 6.3"),
     ]
     # The notes say what the tables and the dimensions cannot: why each
     # height is what it is, which way round the Pi goes, and what is assumed.
