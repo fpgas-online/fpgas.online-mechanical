@@ -13,6 +13,11 @@ UV := uv run --no-project
 DRAW := $(UV) --with pillow --with pypdf
 EXTRACT := $(UV) --with ezdxf --with pdfplumber
 
+# The direct Raspmod's fork is cloned at a branch that moves; its board is
+# read at this commit, COMMIT_DIRECT in accessories/extract.py, and the
+# checkout is left there so what is on disk is what the sheet cites.
+RASPMOD_DIRECT_COMMIT := $(shell sed -n 's/^COMMIT_DIRECT = "\(.*\)"$$/\1/p' accessories/extract.py)
+
 .PHONY: all data diagrams check fetch clean
 
 all: check
@@ -32,6 +37,13 @@ fetch:
 	@test -d tmp/src/tinytapeout-demoboard-to-raspi || git clone --quiet \
 		https://github.com/psychogenic/tinytapeout-demoboard-to-raspi \
 		tmp/src/tinytapeout-demoboard-to-raspi
+	@test -n "$(RASPMOD_DIRECT_COMMIT)" || { echo "no COMMIT_DIRECT in accessories/extract.py" >&2; exit 1; }
+	@test -d tmp/src/tinytapeout-demoboard-to-raspi-direct || { git clone --quiet \
+		--branch direct-gpio \
+		https://github.com/mithro/tinytapeout-demoboard-to-raspi \
+		tmp/src/tinytapeout-demoboard-to-raspi-direct && \
+		git -C tmp/src/tinytapeout-demoboard-to-raspi-direct checkout --quiet \
+		$(RASPMOD_DIRECT_COMMIT); }
 
 ## data: re-extract the mechanical database from those sources
 data:
@@ -45,6 +57,7 @@ data:
 	$(UV) python tinytapeout/mounting_plate/design.py
 	$(EXTRACT) python fpga/light_pipe/design.py
 	$(UV) python tinytapeout/pmod_pin1/extract.py
+	$(UV) --with pdfplumber --with cadquery python base_plates/design.py
 
 ## diagrams: render every sheet as SVG, PDF and PNG, plus the cut files
 ## and the docs site's pictures, of the sheets and of no sheet
@@ -66,6 +79,7 @@ check: diagrams
 	$(UV) python tinytapeout/camera_holder/verify.py
 	$(UV) python raspberry_pi/verify_orangepi_pc.py
 	$(UV) python fpga/light_pipe/verify.py
+	$(UV) python base_plates/verify.py
 	$(DRAW) python tools/check_balloons.py
 	$(UV) --with pillow python tools/check_leader_arrows.py
 	$(UV) --with pdfplumber --with pillow python tools/check_drill_template.py
@@ -83,4 +97,4 @@ clean:
 	       fpga/light_pipe/output raspberry_pi_camera/output \
 	       tinytapeout/output tinytapeout/mounting_plate/output \
 	       tinytapeout/camera_holder/output \
-	       tinytapeout/pmod_pin1/output
+	       tinytapeout/pmod_pin1/output base_plates/output

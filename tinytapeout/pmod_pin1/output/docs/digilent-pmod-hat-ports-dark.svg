@@ -6,8 +6,8 @@
 <circle cx="163.9" cy="146.8" r="3.575" fill="none" stroke="#ebebeb" stroke-width="0.25"/>
 <circle cx="13.1" cy="19.4" r="3.575" fill="none" stroke="#ebebeb" stroke-width="0.25"/>
 <circle cx="163.9" cy="19.4" r="3.575" fill="none" stroke="#ebebeb" stroke-width="0.25"/>
-<rect x="22.46" y="11.6" width="132.08" height="13" fill="#282828" stroke="#d6d6d6" stroke-width="0.35"/>
-<text x="88.5" y="19.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.5665" fill="#ebebeb" text-anchor="middle">40-pin header, onto the Raspberry Pi</text>
+<rect x="22.46" y="12.9" width="132.08" height="13" fill="#282828" stroke="#d6d6d6" stroke-width="0.35"/>
+<text x="88.5" y="20.7" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.5665" fill="#ebebeb" text-anchor="middle">40-pin header, onto the Raspberry Pi</text>
 <rect x="121" y="120.8" width="32.5" height="32.5" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <text x="137.25" y="136.25" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.5665" fill="#ebebeb" text-anchor="middle">5 V jack</text>
 <text x="137.25" y="140.45" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.5665" fill="#ebebeb" text-anchor="middle">J2</text>

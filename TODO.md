@@ -592,3 +592,37 @@ checker that measures the finished PDFs rather than trusting them.
       yellow on pins 7/8 and LED2 as a bi-colour green/orange on 9/10;
       Digilent's sheet 8 drives two of those four pins through 274 ohm
       resistors, and which is which was not read off the schematic
+
+## The direct Raspmod, and a base plate for each board it joins to a Pi
+- [x] `ACC-HAT-DRMOD`: Pat Deegan's board forked, the 2x20 box header
+      swapped for an SMT socket on the underside (Adafruit 2187) and the
+      three plugs for right-angle headers, 10 mm cut off the pin-40 end so
+      it clears a Pi's Ethernet and USB stack; read from the fork at a
+      pinned commit, the socket's pin 1 with it
+- [x] `base_plates/`: `BP-TT` and `BP-ARTY`, every height summed from the
+      connector datasheets and a measured Pi PCB thickness, the Pi at the
+      front of both, the Arty a half turn round in four printed corner cups;
+      `verify.py` proves the rows meet, the plugs land, nothing clashes
+- [ ] The pin mapping. Swapping the footprints mirrors each plug's mating
+      with a host: pin 1 on pin 6, the ports reversed. The 36 links between
+      the plugs and the sockets have to be re-routed, once the mechanical
+      layout is confirmed; nothing on the base plates moves when they are
+- [ ] The Arty's Pmod sockets are ASSUMED to stand on 3.3 mm legs like the
+      demoboard's Wurth part; Digilent name no part and the STEP has a box.
+      Measure one, and re-derive the cups if the body sits on the board
+- [ ] The Pi's PCB thickness is measured off the Pi 5 drawing's side
+      elevation (1.41); measure a board
+- [ ] Build one of each and put an adapter in it
+- [ ] The Pi 5's fan connector beside MT4 (first taken for the UART
+      connector) is 0.41 mm inside the adapter's footprint. It is a 4-way
+      JST SH top-entry header by its 3.0 x 6.0 outline, and the fan
+      connector by where Raspberry Pi's documentation puts it. With a fan
+      plugged in, the plug stands 6.3 (JST's reference figure), 0.04 under
+      the adapter: NO MARGIN, and the sheets say so. UNVERIFIED: the plug's
+      height on a real Pi 5, where its wires leave it (taken as the contact
+      row, about 1.4 in, past the adapter's edge), and which way the Active
+      Cooler's cable is routed. Try an adapter on a Pi 5 with the Active
+      Cooler, and give the next revision more room there
+- [ ] Reshape the adapter to fit every Pi and carry four plugs, against
+      ACC-FIT-DRMOD: the PoE header of the 3B+ and 4B is 2.16 too tall
+      under it, and a fourth plug goes beyond P3, away from the USB end

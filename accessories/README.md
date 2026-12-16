@@ -10,7 +10,8 @@ up in the same assemblies.
 | `measure_poe_m2_hat.py` | Photogrammetry for the PoE M.2 HAT+ (B)'s M.2 system |
 | `measure_acorn_leds.py` | Photogrammetry for the Acorn CLE-215+'s LEDs |
 | `raspmod.py` | **Generated.** The Raspmod's geometry and pin map |
-| `extract.py` | Reads the Raspmod's KiCad board file and writes `raspmod.py` |
+| `raspmod_direct.py` | **Generated.** The direct Raspmod's geometry, its plugs and where the Pi's pin 1 is under it |
+| `extract.py` | Reads both Raspmods' KiCad board files and writes `raspmod.py` and `raspmod_direct.py` |
 | `compare.py` | Rewrites the tables in `raspmod-vs-pmod-hat.md` from the two data modules |
 | [`raspmod-vs-pmod-hat.md`](raspmod-vs-pmod-hat.md) | The two ways of putting Pmods on a Raspberry Pi, compared: pin maps and mechanics |
 | `output/` | The `ACC-…` sheets, as SVG and PDF |
@@ -43,17 +44,17 @@ block's part number says, so `waveshare-poe-m2-hat-b-acorn` becomes
 The drawing name is not that stem in capitals. A drawing number is quoted in
 notes, on orders and out loud, so `ACC_NAMES`, beside `ACC_STEMS`, gives each
 stem a name of two short words: the kind of part, then which one of that kind.
-`pmod-hat` is `ACC-HAT-PMOD` and `raspmod` is `ACC-HAT-RMOD`, the two ways of
-putting Pmod ports on a Raspberry Pi; `poe-m2-hat-acorn` is `ACC-HAT-M2POE`,
-the HAT that gives a Pi an M.2 slot and Power over Ethernet; `poe-usbc` is
-`ACC-POE-USBC` and `poe-microusb` is `ACC-POE-MUSB`, the two splitters. A
-table rather than a rule, because these stems are words and not codes and
-nothing mechanical shortens `raspmod` to four characters that still say which
-board it is. HAT is Digilent's own word for its adapter; the Raspmod is filed
-under it as the other way of doing the same job, though it is
-[not a HAT](raspmod-vs-pmod-hat.md) in the specification's sense and reaches
-the Pi over a ribbon cable. The PoE M.2 HAT+ (B) earns the same word on the
-test the Raspmod fails -- it sits on the Pi's 40-pin header and bolts through
+`pmod-hat` is `ACC-HAT-PMOD`, `raspmod` is `ACC-HAT-RMOD` and `raspmod-direct`
+is `ACC-HAT-DRMOD`, the three ways of putting Pmod ports on a Raspberry Pi;
+`poe-m2-hat-acorn` is `ACC-HAT-M2POE`, the HAT that gives a Pi an M.2 slot and
+Power over Ethernet; `poe-usbc` is `ACC-POE-USBC` and `poe-microusb` is
+`ACC-POE-MUSB`, the two splitters. A table rather than a rule, because these
+stems are words and not codes and nothing mechanical shortens `raspmod` to four
+characters that still say which board it is. HAT is Digilent's own word for its
+adapter; the Raspmod is filed under it as the other way of doing the same job,
+though it is [not a HAT](raspmod-vs-pmod-hat.md) in the specification's sense
+and reaches the Pi over a ribbon cable. The PoE M.2 HAT+ (B) earns the same
+word on the test the Raspmod fails -- it sits on the Pi's 40-pin header and bolts through
 the Pi's four mounting holes -- rather than on the specification's shape,
 which is a 65 x 56.0/56.5 mm board where this one is 85 x 56. `M2POE` is
 what it
@@ -86,9 +87,20 @@ Each thumbnail links to the PDF. The same sheet is also there as SVG.
 <b>ACC-HAT-RMOD</b> Raspmod<br>TT Demoboard To Raspi rev 1.0, silkscreen v1.1: a frontplate for the demoboard's three Pmod hosts
 </td>
 <td width="33%" valign="top" align="center">
+<a href="output/raspmod-direct.pdf"><img src="output/previews/raspmod-direct.png" width="270" alt="ACC-HAT-DRMOD Raspmod, direct"></a><br>
+<b>ACC-HAT-DRMOD</b> Raspmod, direct<br>TT Demoboard To Raspi Direct rev 2.0: on the Pi's GPIO header, flat beside the demoboard or an Arty
+</td>
+<td width="33%" valign="top" align="center">
+<a href="output/raspmod-direct-on-pi.pdf"><img src="output/previews/raspmod-direct-on-pi.png" width="270" alt="ACC-FIT-DRMOD Raspmod, direct, on a Raspberry Pi"></a><br>
+<b>ACC-FIT-DRMOD</b> Raspmod, direct, on a Raspberry Pi<br>Every Model B sized Pi under the adapter, pin 1 on pin 1, and where a fourth plug would go
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top" align="center">
 <a href="output/poe-m2-hat-acorn.pdf"><img src="output/previews/poe-m2-hat-acorn.png" width="270" alt="ACC-HAT-M2POE Acorn CLE-215+ in a PoE M.2 HAT+ on a Pi 5"></a><br>
 <b>ACC-HAT-M2POE</b> Acorn CLE-215+ in a PoE M.2 HAT+ on a Pi 5<br>Plan envelope of the assembly; the Raspberry Pi 5 is the board drawn
 </td>
+<td width="33%"></td>
 <td width="33%"></td>
 </tr>
 </table>
@@ -128,6 +140,42 @@ which the extractor checks. The pin map comes from the same file, because
 KiCad writes each pad's net into it. Which demoboard it fits, and how it
 differs from the Digilent adapter, is in
 [`raspmod-vs-pmod-hat.md`](raspmod-vs-pmod-hat.md).
+
+## Raspmod, direct (`ACC-HAT-DRMOD`)
+
+The Raspmod with its ribbon cable taken out: the same board, its 2x20 box
+header swapped for an SMT socket on the underside (Adafruit 2187, 3.8 mm
+tall) so that it sits straight on a Raspberry Pi's GPIO header, and its
+three plugs turned to right-angle headers that go sideways into a board's
+Pmod hosts, the Pi lying flat beside that board. The 10 mm at the pin-40
+end -- the clock and reset header and the push button -- is cut off so the
+board clears the Pi's Ethernet and USB stack. It is a fork of Pat Deegan's
+board at a pinned commit, `direct-gpio` on
+[mithro/tinytapeout-demoboard-to-raspi](https://github.com/mithro/tinytapeout-demoboard-to-raspi),
+and the extractor reads it as it reads the original, plus one more thing:
+where the socket's pin 1 is, which is what places the Pi under it.
+
+Two base plates carry a Pi, this adapter and an FPGA board at the heights
+that make the plugs meet the hosts: see [`base_plates/`](../base_plates/README.md).
+
+`ACC-FIT-DRMOD` draws it where it lives: on the Pi, every Model B sized
+model at once, pin 1 on pin 1, with the parts some model puts under it --
+the 3B+ and 4B's PoE header, which stops it seating, and the Pi 5's fan
+connector, whose plug, with a fan plugged in, clears it with no margin --
+each named with its height, and a fourth plug in
+phantom one host pitch beyond P3 with the edge a board four plugs wide would
+have. `pi_under.py` is the list of those parts, read off the Pi drawings,
+and from it which Pis fit, which every sheet that says so takes, and
+`base_plates/design.py` checks against each Pi's own sheet; it reads
+nothing generated, so the extractor can use it from an empty tree.
+`pi_composite.py` is the composite Pi the sheet draws. It is the sheet a board reshaped to fit every model, with a plug for
+each of the Arty's four hosts, is drawn against.
+
+**The pin mapping is not yet right.** Swapping the footprints mirrors each
+plug's mating with a host -- pin 1 lands on pin 6, and the ports come out
+reversed -- so the copper between the plugs and the sockets has to be
+re-routed before the board is made. Nothing mechanical moves when it is; the
+sheet says so.
 
 ## Acorn CLE-215+ in a PoE M.2 HAT+ (B) (`ACC-HAT-M2POE`)
 
