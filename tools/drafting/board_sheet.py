@@ -1971,47 +1971,92 @@ def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
             bodies.append((p, (min(b[0], b[2]), min(b[1], b[3]),
                                max(b[0], b[2]), max(b[1], b[3]))))
 
+    def crosses_own(box, b) -> bool:
+        # Inside its own host's body is where a value outside its arrows
+        # normally lands, and is fine; across that body's edge it is not.
+        # At no clearance, so a value already clear of the edge stays put.
+        inside = (b[0] < box[0] and box[2] < b[2]
+                  and b[1] < box[1] and box[3] < b[3])
+        return _boxes_meet(box, b, 0.0) and not inside
+
+    def clear_of_bodies(box, outer) -> bool:
+        return not any(crosses_own(box, b) if p is outer
+                       else _boxes_meet(box, b, 0.3) for p, b in bodies)
+
     lanes: list[tuple] = []
     for (edge, _), group in by_edge.items():
         along = "cx" if edge in ("bottom", "top") else "cy"
         outer = max(group, key=lambda p: getattr(p, along))
-        lane = _clear_lane(view, outer, edge, board, blockers)
+        lo, hi = _lane_extent(view, outer, edge, board)
+        # A lane whose value lands on a body at both ends is no lane: on
+        # ACC-HAT-DRMOD the plug row's right-angle bodies stand past the
+        # board edge, so the "4.13" that the flip above sends beyond the
+        # edge landed on its own body's side.  Such a lane is set aside and
+        # the search goes on outwards; if none is clear, the first lane and
+        # its flip stand, and check_sheets says where.
+        tried: list[tuple[float, float, float, float]] = []
+        first = None
+        for _attempt in range(8):
+            lane = _clear_lane(view, outer, edge, board, blockers + tried)
+            # The dimension's own arguments, built here and nowhere else: the
+            # reservation below asks dims where the value will land and the
+            # drawing then calls dims with the same arguments, so the two
+            # cannot describe different dimensions.
+            o = spec.outline
+            if edge == "bottom":
+                call = ((lane, board.y), (lane, view.y(outer.cy)), 0.0,
+                        dict(horizontal=False, value=outer.cy, text_side="high"))
+            elif edge == "top":
+                call = ((lane, view.y(outer.cy)), (lane, board.y1), 0.0,
+                        dict(horizontal=False, value=o.height - outer.cy,
+                             text_side="low"))
+            elif edge == "left":
+                call = ((board.x, lane), (view.x(outer.cx), lane), 0.0,
+                        dict(horizontal=True, value=outer.cx, text_side="high"))
+            else:
+                call = ((view.x(outer.cx), lane), (board.x1, lane), 0.0,
+                        dict(horizontal=True, value=o.width - outer.cx,
+                             text_side="low"))
+            geom = dims.linear_geometry(*call[:3], **call[3])
+            if geom.inside or clear_of_bodies(geom.text_box, outer):
+                break
+            flip = {"high": "low", "low": "high"}[call[3]["text_side"]]
+            flipped = (*call[:3], {**call[3], "text_side": flip})
+            fgeom = dims.linear_geometry(*flipped[:3], **flipped[3])
+            if first is None:
+                # What the lane search alone would give: the value kept off
+                # every body but its own host's.
+                others = [b for p, b in bodies if p is not outer]
+                first = ((lane, call, geom)
+                         if not any(_boxes_meet(geom.text_box, b, 0.3)
+                                    for b in others)
+                         else (lane, flipped, fgeom))
+            if clear_of_bodies(fgeom.text_box, outer):
+                call, geom = flipped, fgeom
+                break
+            # Last, the flipped end with the value across its own line: the
+            # other side of a line is clear of a body edge the usual side
+            # sits on, and a value beside its own line still reads as its.
+            across = -(2 * style.DIM_TEXT_GAP + style.descender(style.T_DIM)
+                       + style.text_height(style.T_DIM))
+            turned = (*call[:3], {**flipped[3], "text_offset": across})
+            tgeom = dims.linear_geometry(*turned[:3], **turned[3])
+            if clear_of_bodies(tgeom.text_box, outer):
+                call, geom = turned, tgeom
+                break
+            tried.append((lane, lo, lane, hi) if edge in ("bottom", "top")
+                         else (lo, lane, hi, lane))
+        else:
+            lane, call, geom = first
         # The lane is taken: on the Raspmod the host row and the plug row
         # each want one beside the same outermost header, and left to the
         # same search the second lane landed 1.45 mm from the first, with
         # its value written across the other's line.
         half = style.T_DIM / 2 + 0.5
-        lo, hi = _lane_extent(view, outer, edge, board)
         if edge in ("bottom", "top"):
             blockers.append((lane - half, lo, lane + half, hi))
         else:
             blockers.append((lo, lane - half, hi, lane + half))
-        # The dimension's own arguments, built here and nowhere else: the
-        # reservation below asks dims where the value will land and the
-        # drawing then calls dims with the same arguments, so the two cannot
-        # describe different dimensions.
-        o = spec.outline
-        if edge == "bottom":
-            call = ((lane, board.y), (lane, view.y(outer.cy)), 0.0,
-                    dict(horizontal=False, value=outer.cy, text_side="high"))
-        elif edge == "top":
-            call = ((lane, view.y(outer.cy)), (lane, board.y1), 0.0,
-                    dict(horizontal=False, value=o.height - outer.cy,
-                         text_side="low"))
-        elif edge == "left":
-            call = ((board.x, lane), (view.x(outer.cx), lane), 0.0,
-                    dict(horizontal=True, value=outer.cx, text_side="high"))
-        else:
-            call = ((view.x(outer.cx), lane), (board.x1, lane), 0.0,
-                    dict(horizontal=True, value=o.width - outer.cx,
-                         text_side="low"))
-        geom = dims.linear_geometry(*call[:3], **call[3])
-        others = [b for p, b in bodies if p is not outer]
-        if not geom.inside and any(_boxes_meet(geom.text_box, b, 0.3)
-                                   for b in others):
-            flip = {"high": "low", "low": "high"}[call[3]["text_side"]]
-            call = (*call[:3], {**call[3], "text_side": flip})
-            geom = dims.linear_geometry(*call[:3], **call[3])
         lanes.append((edge, group, lane, lo, hi, call, geom))
     return blockers, lanes
 
