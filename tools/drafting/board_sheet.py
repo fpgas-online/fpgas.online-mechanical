@@ -1682,9 +1682,11 @@ def draw_overlay(c: Canvas, view: View, spec: BoardSpec,
         if f.kind == "header" and f.pins is not None:
             continue            # its pins say what it is
         if f.kind == "outline":
-            # An outline's name inside its box, at the lower right, where
-            # a box that is only an edge has nothing.
-            c.text(x1 - 1.5, y0 + 1.5, f.label, size=style.T_TINY,
+            # An outline's name under its box, at the lower right, outside
+            # it: a box that is only an edge is drawn round something, and
+            # on ACC-FIT-DRMOD the fourth plug fills the inside corner, so a
+            # name there ran along that plug's lower edge.
+            c.text(x1 - 1.5, y0 - 1.0 - style.T_TINY, f.label, size=style.T_TINY,
                    colour=style.C_PHANTOM, anchor="end")
             continue
         named.append((f, x0, y0, x1, y1))
