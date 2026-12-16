@@ -467,12 +467,12 @@
 <text x="312.542" y="59.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the plugs home until their faces meet the hosts&#x27;, 1.18 behind</text>
 <text x="312.542" y="64.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the adapter&#x27;s edge.</text>
 <text x="308" y="69.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="312.542" y="69.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FITS a Raspberry Pi 3 Model B or a Raspberry Pi 5. NOT a</text>
-<text x="312.542" y="74.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi 4 Model B or a Raspberry Pi 3 Model B+: their</text>
-<text x="312.542" y="78.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE header is under the adapter. NO MARGIN on a Pi 5 with a</text>
-<text x="312.542" y="83.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">fan plugged in: the plug in its fan connector stands 6.3, 0.04</text>
-<text x="312.542" y="87.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">below the adapter&#x27;s underside and under its edge, which no</text>
-<text x="312.542" y="92.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">height here is good to. Try one before building on it.</text>
+<text x="312.542" y="69.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FITS a Raspberry Pi 3 Model B; a Raspberry Pi 5 only with NO</text>
+<text x="312.542" y="74.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MARGIN when a fan is plugged in. NOT a Raspberry Pi 4 Model</text>
+<text x="312.542" y="78.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">B or a Raspberry Pi 3 Model B+: their PoE header is under the</text>
+<text x="312.542" y="83.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">adapter. When a fan is plugged in, the plug in a Pi 5&#x27;s fan</text>
+<text x="312.542" y="87.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">connector stands 6.3, 0.04 under the adapter&#x27;s edge: try one</text>
+<text x="312.542" y="92.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">first.</text>
 <text x="308" y="98.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
 <text x="312.542" y="98.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">DO NOT BUILD ACC-HAT-DRMOD AS DRAWN: its pin mapping</text>
 <text x="312.542" y="102.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">is mirrored, plug pin 1 on host pin 6. Its copper is to be</text>
@@ -507,8 +507,14 @@
 <text x="312.542" y="210.7165" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">raspberry-pi-4-mechanical-drawing.pdf - the 40-pin header:</text>
 <text x="312.542" y="215.2432" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.54 body, 8.5 to the pin tips</text>
 <text x="308" y="220.77" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="312.542" y="220.77" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">TT mounting plate: tinytapeout/mounting_plate/plate.py -</text>
-<text x="312.542" y="225.2967" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">outline, the six M4 fixings, the hosts, the 8 mm standoff</text>
+<text x="312.542" y="220.77" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pi 5 fan connector:</text>
+<text x="312.542" y="225.2967" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.raspberrypi.com/documentation/computers/</text>
+<text x="312.542" y="229.8235" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">raspberry-pi.html;</text>
+<text x="312.542" y="234.3502" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://www.jst-mfg.com/product/pdf/eng/eSH.pdf - where it</text>
+<text x="312.542" y="238.877" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">is; JST SH, a plug in it 6.3</text>
+<text x="308" y="244.4037" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
+<text x="312.542" y="244.4037" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">TT mounting plate: tinytapeout/mounting_plate/plate.py -</text>
+<text x="312.542" y="248.9305" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">outline, the six M4 fixings, the hosts, the 8 mm standoff</text>
 <rect x="417" y="360" width="165" height="48" fill="none" stroke="#000000" stroke-width="0.7"/>
 <line x1="417" y1="375" x2="582" y2="375" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <text x="419.5" y="368.8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">BASE PLATE, TT PLATE AND RASPBERRY PI</text>
@@ -517,7 +523,7 @@
 <text x="418.6" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="458.25" y1="386" x2="458.25" y2="375" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="459.85" y="378.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="459.85" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-888-gc292f82</text>
+<text x="459.85" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-913-gab517a2</text>
 <line x1="499.5" y1="386" x2="499.5" y2="375" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="501.1" y="378.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="501.1" y="384.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>
