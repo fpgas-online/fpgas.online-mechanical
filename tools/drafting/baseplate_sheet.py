@@ -454,8 +454,21 @@ def _plan_names(c, p: Plate, v: Plan) -> list[tuple[float, float, float, float]]
             rotate = -90.0
             other = next((b for b in p.boxes if b.label == box.label and b.position == "B"), None)
             if other is not None:
-                # Where the A outline is not also the B outline.
-                cx = (other.x1 + box.x1) / 2 if other.x1 < box.x1 else (box.x0 + other.x0) / 2
+                # Where the A outline is not also the B outline, if the name
+                # fits there; else in the stretch the two share, which is
+                # still inside A.  On BP-ARTY the A-only stretch is one host
+                # pitch, 22.86, and the name is longer: run across both
+                # outlines' ends, it read as crossed out.
+                own = ((other.x1, box.x1) if other.x1 < box.x1
+                       else (box.x0, other.x0))
+                shared = (max(box.x0, other.x0), min(box.x1, other.x1))
+                need = (style.text_width(text, style.T_LABEL) + 2.0) / v.s
+                lo, hi = own if own[1] - own[0] >= need else shared
+                if hi - lo < need:
+                    raise SystemExit(
+                        f"{p.key}: no stretch of the adapter's A outline is "
+                        f"{need:.1f} mm long for its name, {text!r}")
+                cx = (lo + hi) / 2
         px, py = v.pt(cx, cy)
         w = style.text_width(text, style.T_LABEL)
         h = style.T_LABEL + style.descender(style.T_LABEL)
