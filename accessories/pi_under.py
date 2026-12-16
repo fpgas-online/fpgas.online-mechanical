@@ -70,8 +70,8 @@ MIN_MARGIN = 0.25
 
 #: Where the Pi 5's fan connector is, in Raspberry Pi's words, and the
 #: connector family the 3.0 x 6.0 outline on its drawing is.
-RPI_DOCS_FAN = ("https://www.raspberrypi.com/documentation/computers/raspberry-pi.html, "
-                "Raspberry Pi 5 fan connector")
+RPI_DOCS = "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+RPI_DOCS_FAN = f"{RPI_DOCS}, Raspberry Pi 5 fan connector"
 JST_SH = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
 
 CLASH_PARTS = (
@@ -139,9 +139,8 @@ def margin_notes() -> list[str]:
         top = p.top or f"the {part.lower()} of a {models}"
         if not lead:
             top = top[0].upper() + top[1:]
-        out.append(f"{lead}{top} stands {p.z:g}, {p.margin:.2f} below the adapter's "
-                   "underside and under its edge, which no height here is good to: "
-                   "try one before building on it.")
+        out.append(f"{lead}{top} stands {p.z:g}, {p.margin:.2f} under the adapter's "
+                   "edge: try one first.")
     return out
 
 
