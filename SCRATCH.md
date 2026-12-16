@@ -3358,8 +3358,10 @@ conflicts are not.
 - Which Pis fit is a list now, `accessories/pi_under.py`: the parts some
   model puts inside the adapter's footprint, read off the drawings, that
   the fit sheet draws and `base_plates/design.py` judges by. The Pi 5's
-  UART connector was found on its drawing this way -- 0.4 mm inside the
-  footprint, 4.3 tall at most, so it clears -- and the Pi 5's PoE header
+  fan connector was found on its drawing this way -- 0.4 mm inside the
+  footprint -- first taken for the UART connector and judged clear at 4.3;
+  by its size a 4-way JST SH, and with a fan plug in it stands 6.3, 0.04
+  under the adapter, which the sheets now call NO MARGIN -- and the Pi 5's PoE header
   is at the bottom edge by the Ethernet jack, nowhere near.
 - The Pi drawings label no PoE header: the Pi 4's is placed by its
   dimensions (25.75 from the header centre, 6.14 from the edge), and the

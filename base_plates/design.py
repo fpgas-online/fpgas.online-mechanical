@@ -753,6 +753,10 @@ def main() -> None:
     fit_note = (f"FITS a {' or a '.join(fits)}. NOT a "
                 + " or a ".join(m for m, _ in excluded)
                 + f": their {excluded[0][1].split(',')[0]} is under the adapter.")
+    # A part that clears by less than the heights are good to is neither a
+    # clash nor clear, and the plate says so as the fit sheet does.
+    from accessories.pi_under import margin_notes
+    fit_note = " ".join([fit_note, *margin_notes()])
     plan_note = ("The adapter's pin 1 sits on the Pi's pin 1, which turns it a half turn to the "
                  "Pi: its pin-1 end is over the Pi's SD-card end. Push the plugs home until their "
                  f"faces meet the hosts', {EDGE_TO_PLUG_FACE} behind the adapter's edge.")

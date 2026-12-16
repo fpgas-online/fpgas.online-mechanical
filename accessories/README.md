@@ -160,8 +160,9 @@ that make the plugs meet the hosts: see [`base_plates/`](../base_plates/README.m
 
 `ACC-FIT-DRMOD` draws it where it lives: on the Pi, every Model B sized
 model at once, pin 1 on pin 1, with the parts some model puts under it --
-the 3B+ and 4B's PoE header, which stops it seating, and the Pi 5's UART
-connector, which clears -- each named with its height, and a fourth plug in
+the 3B+ and 4B's PoE header, which stops it seating, and the Pi 5's fan
+connector, whose plug, with a fan plugged in, clears it with no margin --
+each named with its height, and a fourth plug in
 phantom one host pitch beyond P3 with the edge a board four plugs wide would
 have. `pi_under.py` is the list of those parts, read off the Pi drawings,
 and the composite; `base_plates/design.py` uses the same list to say which

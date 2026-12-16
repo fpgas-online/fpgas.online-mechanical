@@ -39,11 +39,40 @@ class ClashPart:
     #: Height above the Pi's top face.
     z: float
     source: str
+    #: What Z is of, when it is more than the part: "with a fan plugged in".
+    judged: str = ""
+    #: What stands Z tall, when it is not the part: "the plug in its fan
+    #: connector".
+    top: str = ""
 
     @property
     def clashes(self) -> bool:
         return self.z > ADAPTER_UNDER
 
+    @property
+    def margin(self) -> float:
+        """How far the part's top is below the adapter's underside."""
+        return round(ADAPTER_UNDER - self.z, 2)
+
+    @property
+    def verdict(self) -> str:
+        """CLASH, NO MARGIN or clears; see :data:`MIN_MARGIN`."""
+        if self.clashes:
+            return "CLASH"
+        return "NO MARGIN" if self.margin < MIN_MARGIN else "clears"
+
+
+#: Below this a part under the adapter is not called clear.  The heights
+#: it is judged by are catalogue reference values, and the adapter's
+#: underside is the sum of two nominal parts (header body 2.54, socket
+#: 3.8); none of them holds to better than a few tenths.
+MIN_MARGIN = 0.25
+
+#: Where the Pi 5's fan connector is, in Raspberry Pi's words, and the
+#: connector family the 3.0 x 6.0 outline on its drawing is.
+RPI_DOCS_FAN = ("https://www.raspberrypi.com/documentation/computers/raspberry-pi.html, "
+                "Raspberry Pi 5 fan connector")
+JST_SH = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
 
 CLASH_PARTS = (
     ClashPart("PoE header, 3B+ and 4B", ("rpi4b",),
@@ -51,14 +80,47 @@ CLASH_PARTS = (
               "Pi 4 drawing: centre 25.75 from the header's centre and 6.14 from "
               "the edge, a 2x2 on the 2.54 pitch, as tall as the 40-pin header "
               "(Z 8.5); the 3B+ drawing's PoE silk is at the same place"),
-    # ASSUMED height: the drawing gives the outline and not the part.  A
-    # 3 x 6 mm outline beside MT4 is a 3-pin JST SH, 4.25 tall top-entry
-    # and lower side-entry; either is under the adapter.
-    ClashPart("UART connector, Pi 5", ("rpi5",),
-              65.24, 48.99, 68.24, 54.98, 4.3,
+    # The drawing names no part.  The outline is 6.0 along the edge and 3.0
+    # across: JST's SH catalogue gives a top-entry header B = 6.0 by 2.9
+    # for 4 ways only (3 ways is 5.0), and Raspberry Pi's documentation puts
+    # the Pi 5's one 4-pin JST-SH, the fan connector, "in the upper right of
+    # the board, between the 40-pin GPIO header and the USB 2.0 ports",
+    # which is where this is.  (The same page puts the 2-pin RTC battery
+    # connector at the bottom edge, right of the USB-C connector; this was
+    # first taken for the 3-pin debug UART.)  It is judged with a fan plugged
+    # in, since that is how it is used: the header is 4.3 tall (4.25 + 0.05),
+    # a mated SHR plug 6.3, JST's top-entry assembly drawing, a reference
+    # value; the plug's wires leave its top.
+    ClashPart("Fan connector, Pi 5", ("rpi5",),
+              65.24, 48.99, 68.24, 54.98, 6.3,
               "Pi 5 drawing, read from its vectors: a 3.0 x 6.0 outline beside "
-              "MT4, 6 from the edge; height ASSUMED 4.3 at most, a JST SH"),
+              "MT4, 6 from the edge; a 4-way JST SH top-entry header by its size "
+              "(6.0 x 2.9, 4.3 tall), the fan connector by where Raspberry Pi's "
+              "documentation puts it. Z is a fan plug mated, JST's reference "
+              "figure; its wires leave its top about 1.4 in from the "
+              "header's side, UNVERIFIED (no Pi 5 footprint is published), so past "
+              "the strip of it the adapter covers",
+              judged="with a fan plugged in", top="the plug in its fan connector"),
 )
+
+
+def margin_notes() -> list[str]:
+    """A plain sentence for each part that clears by less than MIN_MARGIN.
+
+    The fit sheet and the base plates both say which Pis fit; a part with
+    no margin is neither a clash nor clear, and both have to say so.
+    """
+    out = []
+    for p in CLASH_PARTS:
+        if p.verdict != "NO MARGIN":
+            continue
+        part, models = p.label.split(", ", 1)
+        judged = f" {p.judged}" if p.judged else ""
+        top = p.top or f"its {part.lower()}"
+        out.append(f"NO MARGIN on a {models}{judged}: {top} stands "
+                   f"{p.z:g}, {p.margin:.2f} below the adapter's underside and under its "
+                   "edge, which no height here is good to. Try one before building on it.")
+    return out
 
 
 def parts_on(model_key: str) -> tuple[ClashPart, ...]:
@@ -78,9 +140,8 @@ def pi_under_adapter() -> BoardSpec:
     header = next(f for f in pi5.features if f.key == "gpio40")
     features = [replace(header, note="", number=None)]
     for p in CLASH_PARTS:
-        verdict = "CLASH" if p.clashes else "clears"
         features.append(Feature(key=p.label.split(",")[0].lower().replace(" ", "_"),
-                                label=f"{p.label}: Z {p.z:g}, {verdict}", kind="connector",
+                                label=f"{p.label}: Z {p.z:g}, {p.verdict}", kind="connector",
                                 x0=p.x0, y0=p.y0, x1=p.x1, y1=p.y1, note=p.source))
     # One note: what the boxes are judged against.  Which models fit is the
     # adapter's own note, and each part's height is on its label.

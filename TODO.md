@@ -613,9 +613,16 @@ checker that measures the finished PDFs rather than trusting them.
 - [ ] The Pi's PCB thickness is measured off the Pi 5 drawing's side
       elevation (1.41); measure a board
 - [ ] Build one of each and put an adapter in it
-- [ ] The Pi 5's UART connector beside MT4 is 0.4 mm inside the adapter's
-      footprint; its height (ASSUMED 4.3, a JST SH) is not on the drawing.
-      Measure one, or find the part; the sheet says which
+- [ ] The Pi 5's fan connector beside MT4 (first taken for the UART
+      connector) is 0.41 mm inside the adapter's footprint. It is a 4-way
+      JST SH top-entry header by its 3.0 x 6.0 outline, and the fan
+      connector by where Raspberry Pi's documentation puts it. With a fan
+      plugged in, the plug stands 6.3 (JST's reference figure), 0.04 under
+      the adapter: NO MARGIN, and the sheets say so. UNVERIFIED: the plug's
+      height on a real Pi 5, where its wires leave it (taken as the contact
+      row, about 1.4 in, past the adapter's edge), and which way the Active
+      Cooler's cable is routed. Try an adapter on a Pi 5 with the Active
+      Cooler, and give the next revision more room there
 - [ ] Reshape the adapter to fit every Pi and carry four plugs, against
       ACC-FIT-DRMOD: the PoE header of the 3B+ and 4B is 2.16 too tall
       under it, and a fourth plug goes beyond P3, away from the USB end

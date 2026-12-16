@@ -17,8 +17,9 @@ has the width of the sheet and keeps 2:1.
 
 from __future__ import annotations
 
-from accessories.pi_under import (CLASH_PARTS, adapter_on_pi, grown_edge,
-                                  host_pitch, pi_pin1, pi_under_direct)
+from accessories.pi_under import (CLASH_PARTS, JST_SH, RPI_DOCS_FAN, adapter_on_pi,
+                                  grown_edge, host_pitch, margin_notes, pi_pin1,
+                                  pi_under_direct)
 from accessories.raspmod_direct import PI_PIN1, RASPMOD_DIRECT
 from base_plates.plates import ADAPTER_UNDER
 from tools.layout import acc_stem, drawing_name
@@ -64,12 +65,14 @@ def _text() -> tuple[list[str], list[str]]:
         "the adapter's far end and is not drawn.",
     ]
     for p in CLASH_PARTS:
-        verdict = (f"CLASH, {p.z - ADAPTER_UNDER:.2f} too tall" if p.clashes
-                   else f"clears by {ADAPTER_UNDER - p.z:.2f}")
+        verdict = (f"CLASH, {-p.margin:.2f} too tall" if p.clashes
+                   else f"clears by {p.margin:.2f}" if p.verdict == "clears"
+                   else f"{p.verdict}, clears by only {p.margin:.2f}")
         notes.append(f"{p.label}: Z {p.z:g}, {verdict}. {p.source}.")
     notes += [
         "FITS a Pi 3 Model B or a Pi 5; NOT a 3 Model B+ or a 4 Model B, whose PoE "
         "header is under it.",
+        *margin_notes(),
         f"P4? is a fourth plug one host pitch, {host_pitch():.2f}, beyond P3, and the "
         f"phantom edge is a board four plugs wide, {grown_edge().x1:.2f}. The Pi has "
         "nothing under the board there; grown the other way it meets the Pi's USB and "
@@ -82,13 +85,15 @@ def _text() -> tuple[list[str], list[str]]:
         "Raspberry Pi: raspberry_pi/boards.py - outline, holes and header, from Raspberry "
         "Pi Ltd's drawings; the parts under the adapter from the Pi 4 and Pi 5 drawings, "
         "accessories/pi_under.py",
+        f"Pi 5 fan connector: {RPI_DOCS_FAN} - where it is",
+        f"JST SH: {JST_SH} - header 6.0 x 2.9, 4.3 tall; a plug mated 6.3",
     ]
     return notes, src
 
 
 def _tables(sheet: Sheet) -> None:
     rows = [[p.label.split(",")[0], _models(p), f"{(p.x0 + p.x1) / 2:.2f}",
-             f"{(p.y0 + p.y1) / 2:.2f}", f"{p.z:g}", "CLASH" if p.clashes else "clears"]
+             f"{(p.y0 + p.y1) / 2:.2f}", f"{p.z:g}", p.verdict]
             for p in CLASH_PARTS]
     title = "UNDER THE ADAPTER, on the Pi"
     block = sheet.column_block(sheet.table_height(title, len(rows)))
