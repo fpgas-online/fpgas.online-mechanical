@@ -818,7 +818,7 @@ def dim_text_band() -> float:
     Named because two separate reservations want it -- the overall dimensions
     and the Pmod host spacing -- and they were two copies of the same sum.
     """
-    return style.T_DIM + style.descender(style.T_DIM) + style.DIM_TEXT_GAP
+    return dims.value_reach(style.T_DIM)
 
 
 def overall_width_line(board: Rect, chain_edge: str) -> tuple[float, float]:
@@ -929,7 +929,8 @@ def reserve_overall_dimensions(sheet: Sheet, view: View, spec: BoardSpec,
                               tip + nose, overall_y + flank))
         else:
             mid = (board.y + board.y1) / 2
-            line_x = _height_line(board, height_edge)
+            line_x = _height_line(board, height_edge,
+                                  _edge_reach(view, spec, height_edge))
             lo, hi = line_x - band, line_x + 1.0
             edge_only.add_rect(lo, board.y, hi, board.y1, pad=1.2, weight=HARD)
             obstacles.add_rect(lo, mid - half, hi, mid + half,
@@ -954,7 +955,8 @@ def reserve_overall_dimensions(sheet: Sheet, view: View, spec: BoardSpec,
         edge_only.add_segment(board.x1, y, board.x1 + OVERALL_GAP, y,
                               weight=HARD)
     if crossing is not None:
-        line_x = _height_line(board, height_edge)
+        line_x = _height_line(board, height_edge,
+                              _edge_reach(view, spec, height_edge))
         edge_x = board.x1 if height_edge == "right" else board.x
         crossing.add_segment(board.x, overall_y, board.x1, overall_y, 2.0)
         crossing.add_segment(line_x, board.y, line_x, board.y1, 2.0)
@@ -964,17 +966,54 @@ def reserve_overall_dimensions(sheet: Sheet, view: View, spec: BoardSpec,
             crossing.add_segment(edge_x, y, line_x, y, 2.0)
 
 
-def _height_line(board: Rect, height_edge: str) -> float:
+#: How far the overall height's value stays off a part that overhangs the
+#: edge it is dimensioned up.
+OVERHANG_CLEAR = 1.0
+
+
+def _edge_reach(view: View, spec: BoardSpec, height_edge: str) -> float:
+    """How far out the parts on the board reach past the height's edge.
+
+    The board's own edge if nothing overhangs it.  On FPGA-ULX3S a
+    connector on the right reaches far enough past the board that the
+    height's value, written on the inner side of a line OVERALL_GAP out,
+    lay on its outline.  To the outside of each line's ink, not its
+    middle: the board's edge is drawn at W_OUTLINE and a part at
+    W_COMPONENT, and half of each stands outside the coordinate.
+    """
+    o = spec.outline
+    board_ink, part_ink = style.W_OUTLINE / 2, style.W_COMPONENT / 2
+    if height_edge == "right":
+        return max([view.x(o.width) + board_ink]
+                   + [view.x(f.x1) + part_ink for f in spec.features])
+    return min([view.x(0.0) - board_ink]
+               + [view.x(f.x0) - part_ink for f in spec.features])
+
+
+def _height_line(board: Rect, height_edge: str,
+                 reach: float | None = None) -> float:
     """Where the overall height's dimension line runs.
 
     Its value is written on the left of the line either way, which is what
     ``dims.linear`` does with a vertical dimension, so the band reserved for
     it runs from the value to just past the line whichever edge it is on.
+
+    *reach* is :func:`_edge_reach`.  On the right the value is between the
+    line and the board, so the line moves out until the value clears what
+    overhangs; on the left the value is outboard of the line, and the line
+    moves out until it clears the overhang itself.  Where nothing overhangs
+    far enough to matter, the line is OVERALL_GAP out as before.
     """
     if height_edge == "right":
-        return board.x1 + OVERALL_GAP
+        x = board.x1 + OVERALL_GAP
+        if reach is not None:
+            x = max(x, reach + dim_text_band() + OVERHANG_CLEAR)
+        return x
     if height_edge == "left":
-        return board.x - OVERALL_GAP
+        x = board.x - OVERALL_GAP
+        if reach is not None:
+            x = min(x, reach - OVERHANG_CLEAR)
+        return x
     raise ValueError(f"height_edge is 'left' or 'right', not {height_edge!r}")
 
 
@@ -1012,7 +1051,8 @@ def draw_outline_frame(sheet: Sheet, view: View, spec: BoardSpec,
     ext_start = (None if height_edge == "right"
                  else board.x - DATUM_SIZE / 2 - style.EXT_GAP)
     dims.linear(c, (edge_x, board.y), (edge_x, board.y1),
-                _height_line(board, height_edge) - edge_x,
+                _height_line(board, height_edge,
+                             _edge_reach(view, spec, height_edge)) - edge_x,
                 horizontal=False, value=o.height, ext_start=ext_start)
     dims.datum_marker(c, board.x, board.y, size=DATUM_SIZE, label="")
     if o.corner_radius:
@@ -1794,6 +1834,12 @@ def _clear_lane(view: View, host, edge: str, board: Rect,
         view.y(centre + half + 4.0))
 
 
+def _boxes_meet(a, b, clear: float) -> bool:
+    """Whether two boxes, (x0, y0, x1, y1), come within *clear* of each other."""
+    return (a[0] < b[2] + clear and b[0] < a[2] + clear
+            and a[1] < b[3] + clear and b[1] < a[3] + clear)
+
+
 def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
                  ) -> tuple[list[tuple[float, float, float, float]], list[tuple]]:
     """The witness-line blockers, and the lane each depth dimension runs on.
@@ -1820,6 +1866,20 @@ def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
                          *view.pt(p.cx + hx, p.cy + hy)))
     blockers = [(min(b[0], b[2]), min(b[1], b[3]),
                  max(b[0], b[2]), max(b[1], b[3])) for b in blockers]
+
+    # A Pmod's body, where the drawing has one, is drawn round its pins in
+    # phantom.  The value is kept off every body but its own host's: on
+    # ACC-HAT-RMOD the plug row's "4.13", written up its lane past the pin
+    # row, landed on the corner of the host row's body above it.  The lane
+    # stays where the search put it, and the value goes to the lane's other
+    # end, beyond the board's edge.  Only a value written outside its arrows
+    # can move, and only when the first end meets a body.
+    bodies = []
+    for p in spec.pmods:
+        if p.body_x1 > p.body_x0:
+            b = (*view.pt(p.body_x0, p.body_y0), *view.pt(p.body_x1, p.body_y1))
+            bodies.append((p, (min(b[0], b[2]), min(b[1], b[3]),
+                               max(b[0], b[2]), max(b[1], b[3]))))
 
     lanes: list[tuple] = []
     for (edge, _), group in by_edge.items():
@@ -1855,8 +1915,14 @@ def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
             call = ((view.x(outer.cx), lane), (board.x1, lane), 0.0,
                     dict(horizontal=True, value=o.width - outer.cx,
                          text_side="low"))
-        lanes.append((edge, group, lane, lo, hi, call,
-                      dims.linear_geometry(*call[:3], **call[3])))
+        geom = dims.linear_geometry(*call[:3], **call[3])
+        others = [b for p, b in bodies if p is not outer]
+        if not geom.inside and any(_boxes_meet(geom.text_box, b, 0.3)
+                                   for b in others):
+            flip = {"high": "low", "low": "high"}[call[3]["text_side"]]
+            call = (*call[:3], {**call[3], "text_side": flip})
+            geom = dims.linear_geometry(*call[:3], **call[3])
+        lanes.append((edge, group, lane, lo, hi, call, geom))
     return blockers, lanes
 
 

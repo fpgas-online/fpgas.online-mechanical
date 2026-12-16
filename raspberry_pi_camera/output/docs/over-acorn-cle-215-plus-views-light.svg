@@ -32,28 +32,28 @@
 <line x1="161.8412" y1="102" x2="161.8412" y2="91" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="161.8412,102 162.7412,99 160.9412,99" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="161.8412,91 160.9412,94 162.7412,94" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="159.2865" y="96.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 159.2865 96.5)">S</text>
+<text x="160.1318" y="96.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 160.1318 96.5)">S</text>
 <line x1="155.0412" y1="91" x2="163.8412" y2="91" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="132.3631" y1="31" x2="163.8412" y2="31" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="161.8412" y1="91" x2="161.8412" y2="31" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="161.8412,91 162.7412,88 160.9412,88" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="161.8412,31 160.9412,34 162.7412,34" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="159.2865" y="61" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 159.2865 61)">F 60.0</text>
+<text x="160.1318" y="61" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 160.1318 61)">F 60.0</text>
 <line x1="169.8412" y1="91" x2="169.8412" y2="80" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="169.8412,91 170.7412,88 168.9412,88" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="169.8412,80 168.9412,83 170.7412,83" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="167.2865" y="85.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 167.2865 85.5)">T</text>
+<text x="168.1318" y="85.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 168.1318 85.5)">T</text>
 <line x1="169.8412" y1="80" x2="169.8412" y2="31" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="169.8412,80 170.7412,77 168.9412,77" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="169.8412,31 168.9412,34 170.7412,34" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="167.2865" y="55.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 167.2865 55.5)">H2 = 60.0 - T</text>
+<text x="168.1318" y="55.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 168.1318 55.5)">H2 = 60.0 - T</text>
 <line x1="155.0412" y1="80" x2="171.8412" y2="80" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="155.0412" y1="102" x2="179.8412" y2="102" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="132.3631" y1="31" x2="179.8412" y2="31" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="177.8412" y1="102" x2="177.8412" y2="31" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="177.8412,102 178.7412,99 176.9412,99" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="177.8412,31 176.9412,34 178.7412,34" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="175.2865" y="66.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 175.2865 66.5)">H1 = S + 60.0</text>
+<text x="176.1318" y="66.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 176.1318 66.5)">H1 = S + 60.0</text>
 <line x1="131.1631" y1="103.2" x2="131.1631" y2="112" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <text x="131.1631" y="115.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">X 83.59</text>
 <line x1="48.5975" y1="103.2" x2="48.5975" y2="112" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>

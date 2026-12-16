@@ -633,10 +633,9 @@ def render_plate(*, drawing_no: str, version: str,
     # the sheet's frame, which is furniture.  The plan's panel runs from its
     # dimensions on the left to the radius callout's text on the right, and
     # down to the lowest dimension line, each as far as this drew them.
-    # The height's value is set turned, centred half a font size and a gap
-    # left of its dimension line, and as tall as a capital is wide.
-    plan_left = (y_extent - 7.0 - style.DIM_TEXT_GAP
-                 - style.text_height(style.T_DIM) / 2 - style.T_DIM)
+    # The height's value is set turned, left of its dimension line, and
+    # reaches as far off it as any dimension's value does.
+    plan_left = y_extent - 7.0 - dims.value_reach(style.T_DIM)
     # The radius callout's text runs left from its elbow, back over the paper
     # above the plate, when the elbow is left of the corner it points at (it
     # is held inside the drawing area), and right of it otherwise.

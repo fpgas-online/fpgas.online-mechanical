@@ -10,6 +10,10 @@ never saw it.  All three are cheap to test for, because the SVG carries every
 text element's position and size, every balloon's centre and radius, and the
 font metrics are the same ones the layout code used.
 
+A line through text is looked for in the shapes as well as the ruled lines:
+a part's outline drawn as a rectangle or a polyline, and a phantom adjacent
+part, are as easy to letter across as a dimension line is.
+
 Reports rather than asserts: some overlaps are deliberate (a dimension value
 sitting on its own dimension line, say), so the output is for a human to read.
 
@@ -109,11 +113,219 @@ CENTRE_DASH = f'stroke-dasharray="{style.D_CENTRE}"'
 
 
 def lines(svg: str):
+    for _, segs, _ in _placed_lines(svg):
+        yield from segs
+
+
+def _half_width(attrs: dict[str, str]) -> float:
+    """Half an element's stroke: how far its ink reaches past its geometry."""
+    return float(attrs.get("stroke-width", "0")) / 2
+
+
+def _placed_lines(svg: str):
+    """:func:`lines`, each as (where in the document it is drawn, its
+    segments, half its stroke width)."""
     for m in LINE_RE.finditer(svg):
         x1, y1, x2, y2 = (float(v) for v in m.groups()[:4])
         if (m.group(5) in CHECKED_STROKES
                 or (m.group(5) == style.C_LINE and CENTRE_DASH in m.group(6))):
-            yield x1, y1, x2, y2
+            # LINE_RE now ends at the element's ">" (main's centre-line rule), so its match is the whole element
+            attrs = dict(ATTR_RE.findall(m.group(0)))
+            yield m.start(), [(x1, y1, x2, y2)], _half_width(attrs)
+
+
+#: The shapes a drawing is made of: rectangles, polylines and polygons.  The
+#: line test above read ``<line>`` elements only, and every part outline on
+#: the Arty light pipe's sheet (fpgas.online-mechanical PR 29) is one of
+#: these, so a dimension's value written across a skirt's outline and
+#: another written on the jack's phantom outline both passed it.
+#: Circles and ellipses as well, and paths: the datum marker's ring is a
+#: circle, and PR 29's "17.18" passed with it cutting into the digits.
+SHAPE_RE = re.compile(r'<(rect|polyline|polygon|circle|ellipse|path) ([^>]*)>')
+
+#: How finely a circle, an ellipse or an arc is cut into chords: at 64 a
+#: chord stands at most r(1 - cos(pi/64)), 0.12 % of the radius, inside
+#: the true curve.
+ARC_STEPS = 64
+ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+
+#: A solid part outline: black, at the visible-edge weight.  Table borders
+#: and the frame are black too, at their own weights, and are drawn close to
+#: their text on purpose, so the weight is what tells an outline from them.
+#: Arrowheads are filled polygons stroked at a hair's width and fail both
+#: tests, which is right: a dimension's arrowhead beside its own value is not
+#: a line through it.
+OUTLINE_WEIGHT = style.W_OUTLINE
+
+#: An adjacent part, in whatever colour it is drawn: a sheet may draw two
+#: adjacent parts in two colours, both phantom.
+PHANTOM_DASH = style.D_PHANTOM
+
+
+def _ring(cx: float, cy: float, rx: float, ry: float):
+    pts = [(cx + rx * math.cos(2 * math.pi * i / ARC_STEPS),
+            cy + ry * math.sin(2 * math.pi * i / ARC_STEPS))
+           for i in range(ARC_STEPS + 1)]
+    return [(a[0], a[1], b[0], b[1]) for a, b in zip(pts, pts[1:])]
+
+
+def _arc_points(x1, y1, rx, ry, phi, large, sweep, x2, y2):
+    """An SVG elliptical arc as points, by the SVG spec's conversion from
+    end points to centre (SVG 1.1, F.6.5 and F.6.6)."""
+    if rx == 0 or ry == 0:
+        return [(x2, y2)]
+    rx, ry = abs(rx), abs(ry)
+    c, s = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    dx, dy = (x1 - x2) / 2, (y1 - y2) / 2
+    xp, yp = c * dx + s * dy, -s * dx + c * dy
+    lam = xp * xp / (rx * rx) + yp * yp / (ry * ry)
+    if lam > 1:
+        rx, ry = rx * math.sqrt(lam), ry * math.sqrt(lam)
+    num = rx * rx * ry * ry - rx * rx * yp * yp - ry * ry * xp * xp
+    den = rx * rx * yp * yp + ry * ry * xp * xp
+    k = math.sqrt(max(0.0, num / den)) * (-1 if large == sweep else 1)
+    cxp, cyp = k * rx * yp / ry, -k * ry * xp / rx
+    cx = c * cxp - s * cyp + (x1 + x2) / 2
+    cy = s * cxp + c * cyp + (y1 + y2) / 2
+
+    def angle(ux, uy, vx, vy):
+        return math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)
+    t1 = angle(1, 0, (xp - cxp) / rx, (yp - cyp) / ry)
+    dt = angle((xp - cxp) / rx, (yp - cyp) / ry,
+               (-xp - cxp) / rx, (-yp - cyp) / ry)
+    if not sweep and dt > 0:
+        dt -= 2 * math.pi
+    elif sweep and dt < 0:
+        dt += 2 * math.pi
+    n = max(2, math.ceil(abs(dt) / (2 * math.pi) * ARC_STEPS))
+    out = []
+    for i in range(1, n + 1):
+        t = t1 + dt * i / n
+        ex, ey = rx * math.cos(t), ry * math.sin(t)
+        out.append((c * ex - s * ey + cx, s * ex + c * ey + cy))
+    return out
+
+
+PATH_TOKEN_RE = re.compile(r'-?[\d.]+(?:e-?\d+)?|[A-Za-z]')
+
+
+def _path_segments(d: str):
+    """A path's outline as segments.  Absolute M, L, H, V, A and Z, which is
+    every command the drafting code writes; anything else stops the check
+    rather than be read wrongly."""
+    tokens = PATH_TOKEN_RE.findall(d)
+    pts: list[list[tuple[float, float]]] = []
+    x = y = sx = sy = 0.0
+    i, cmd = 0, None
+    while i < len(tokens):
+        if tokens[i].isalpha():
+            cmd = tokens[i]
+            i += 1
+            if cmd == "Z":
+                pts[-1].append((sx, sy))
+                x, y = sx, sy
+                continue
+        if cmd not in ("M", "L", "H", "V", "A"):
+            raise ValueError(f"path command {cmd!r} is not one the line test "
+                             f"reads: {d[:60]}")
+        n = {"M": 2, "L": 2, "H": 1, "V": 1, "A": 7}[cmd]
+        v = [float(t) for t in tokens[i:i + n]]
+        i += n
+        if cmd == "M":
+            x, y = sx, sy = v
+            pts.append([(x, y)])
+            cmd = "L"           # further pairs after M are line-tos
+        elif cmd == "L":
+            x, y = v
+            pts[-1].append((x, y))
+        elif cmd == "H":
+            x = v[0]
+            pts[-1].append((x, y))
+        elif cmd == "V":
+            y = v[0]
+            pts[-1].append((x, y))
+        else:
+            arc = _arc_points(x, y, *v[:3], int(v[3]), int(v[4]), v[5], v[6])
+            pts[-1].extend(arc)
+            x, y = v[5], v[6]
+    return [(a[0], a[1], b[0], b[1])
+            for run in pts for a, b in zip(run, run[1:])]
+
+
+def _shape_segments(kind: str, attrs: dict[str, str]):
+    if "transform" in attrs:
+        raise ValueError(f"a {kind} with a transform, which the line test "
+                         "does not apply")
+    if kind == "circle":
+        r = float(attrs["r"])
+        return _ring(float(attrs["cx"]), float(attrs["cy"]), r, r)
+    if kind == "ellipse":
+        return _ring(float(attrs["cx"]), float(attrs["cy"]),
+                     float(attrs["rx"]), float(attrs["ry"]))
+    if kind == "path":
+        return _path_segments(attrs["d"])
+    # A rectangle's corner radius, rx, is left out: its corners are drawn as
+    # sharp, which puts them a little outside the ink, never inside it.
+    if kind == "rect":
+        if "x" not in attrs:          # the sheet's white page, width="100%"
+            return []
+        x, y = float(attrs["x"]), float(attrs["y"])
+        w, h = float(attrs["width"]), float(attrs["height"])
+        pts = [(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)]
+    else:
+        pts = [tuple(float(v) for v in p.split(","))
+               for p in attrs["points"].split()]
+        if kind == "polygon":
+            pts.append(pts[0])
+    return [(a[0], a[1], b[0], b[1]) for a, b in zip(pts, pts[1:])]
+
+
+def outlines(svg: str):
+    for _, segs, _ in _placed_outlines(svg):
+        yield from segs
+
+
+def _placed_outlines(svg: str):
+    """Every edge of a solid part outline or a phantom shape, as segments,
+    one element at a time: (where it is drawn, its segments, half its stroke
+    width).
+
+    The same stroke rules as :func:`lines`, so an annotation drawn as a
+    shape is held to what an annotation drawn as a line is, plus the two
+    kinds of shape the line test could not see: the part's own outline and
+    a phantom adjacent part.
+    """
+    for m in SHAPE_RE.finditer(svg):
+        attrs = dict(ATTR_RE.findall(m.group(2)))
+        stroke = attrs.get("stroke", "none")
+        width = float(attrs.get("stroke-width", "0"))
+        dash = attrs.get("stroke-dasharray")
+        if width < style.W_THIN - 1e-6:
+            continue                  # an arrowhead or a filled marker
+        if not (stroke in CHECKED_STROKES
+                or dash == PHANTOM_DASH
+                or (stroke == style.C_LINE
+                    and (abs(width - OUTLINE_WEIGHT) < 1e-6
+                         or dash == style.D_CENTRE))):
+            continue
+        yield m.start(), _shape_segments(m.group(1), attrs), width / 2
+
+
+#: A white disc: a balloon, or a lettered ring such as a camera frame's.
+#: Whatever was drawn before it is painted over where it lies, so a line
+#: running under a ring to the letter in it does not run through the letter
+#: on paper.  The first run of the shape test reported five such letters --
+#: the frame labels A and B on three RPICAM-OVER sheets, each ring sitting
+#: on its frame's corner -- and on the rendered sheets every one of those
+#: lines stops at the ring.
+DISC_RE = re.compile(
+    r'<circle cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)" fill="#ffffff"')
+
+
+def discs(svg: str) -> list[tuple[int, float, float, float]]:
+    """Every white disc, as (where it is drawn, cx, cy, r)."""
+    return [(m.start(), *(float(v) for v in m.groups()))
+            for m in DISC_RE.finditer(svg)]
 
 
 def all_lines(svg: str):
@@ -128,8 +340,12 @@ def all_lines(svg: str):
         yield tuple(float(v) for v in m.groups()[:4])
 
 
-def box_hits_line(box, seg, tol: float) -> float:
-    """How far a segment reaches inside a text box, 0 if it stays clear."""
+def box_hits_line(box, seg, tol: float, covers=()) -> float:
+    """How far a segment reaches inside a text box, 0 if it stays clear.
+
+    *covers* are white discs, (cx, cy, r), drawn over the segment: a point of
+    it under one of them is not on paper.
+    """
     x0, y0, x1, y1 = box[0] + tol, box[1] + tol, box[2] - tol, box[3] - tol
     if x1 <= x0 or y1 <= y0:
         return 0.0
@@ -141,7 +357,8 @@ def box_hits_line(box, seg, tol: float) -> float:
     for i in range(steps + 1):
         t = i / steps
         px, py = ax + (bx - ax) * t, ay + (by - ay) * t
-        if x0 <= px <= x1 and y0 <= py <= y1:
+        if x0 <= px <= x1 and y0 <= py <= y1 and not any(
+                math.hypot(px - cx, py - cy) < r for cx, cy, r in covers):
             inside += 1
     if not inside:
         return 0.0
@@ -459,7 +676,17 @@ def main() -> int:
         # drawing frame, by design, so the bound is the trim line.
         trim = style.TRIM_MARGIN
         items = boxes(svg)
-        svg_lines = list(lines(svg))
+        # Each with the margin it is allowed into the text's box.  A ruled
+        # line gets half a millimetre, for a dimension's value sitting on its
+        # own line; a shape's edge gets none, because nothing is meant to
+        # touch the lettering, and at half a millimetre a "6.95" lying on
+        # the light pipe's phantom jack in PR 29 passed.  Either way less
+        # half the stroke: the ink reaches that far past the geometry.
+        svg_lines = ([(at, segs, 0.5 - hw)
+                      for at, segs, hw in _placed_lines(svg)]
+                     + [(at, segs, -hw)
+                        for at, segs, hw in _placed_outlines(svg)])
+        white = discs(svg)
         rules = vertical_rules(all_lines(svg))
 
         problems: list[str] = []
@@ -485,8 +712,16 @@ def main() -> int:
                         f"and read as one word, near "
                         f"({max(a[0], b[0]):.1f},{max(a[1], b[1]):.1f})")
         for a in items:
-            for seg in svg_lines:
-                run = box_hits_line(a[:4], seg, tol=0.5)
+            near = [d for d in white
+                    if a[0] - d[3] <= d[1] <= a[2] + d[3]
+                    and a[1] - d[3] <= d[2] <= a[3] + d[3]]
+            for at, segs, tol in svg_lines:
+                covers = [(cx, cy, r) for drawn, cx, cy, r in near
+                          if drawn > at]
+                # Summed over the element: a circle is many short chords,
+                # none of them a millimetre long.
+                run = sum(box_hits_line(a[:4], seg, tol=tol, covers=covers)
+                          for seg in segs)
                 if run > 1.0:
                     problems.append(
                         f"a line runs {run:.2f} mm through the text {a[4]!r} "

@@ -391,12 +391,17 @@ def _dimension(sheet: Sheet, front: View, end: View, plan: View,
                 end.pt(h.FRAME_Y1, -h.PLATE_T),
                 -(8.0 + style.DIM_STEP), horizontal=True,
                 value=h.FRAME_Y1 - h.FRAME_Y0)
-    # The carrier's square of fixings, on the plan.
+    # The carrier's square of fixings, on the plan, across its lower pair.
+    # Not the upper: the boards' phantom outlines all have their top edges
+    # in the strip above the carrier, and the value written there lay along
+    # them.  Below the carrier the strip is clear down to their bottom edges,
+    # and the value, written above its line, sits between the line and the
+    # carrier.
     f = h.CARRIER_FIX
-    dims.linear(c, plan.pt(h.AXIS_X - f, h.AXIS_Y + f),
-                plan.pt(h.AXIS_X + f, h.AXIS_Y + f),
-                plan.y(h.AXIS_Y + h.CARRIER_HALF) - plan.y(h.AXIS_Y + f)
-                + 5.0, horizontal=True, value=2 * f)
+    dims.linear(c, plan.pt(h.AXIS_X - f, h.AXIS_Y - f),
+                plan.pt(h.AXIS_X + f, h.AXIS_Y - f),
+                -(plan.y(h.AXIS_Y - f) - plan.y(h.AXIS_Y - h.CARRIER_HALF)
+                  + 5.0), horizontal=True, value=2 * f)
 
 
 def _plan_holes(c, v: View, h: Holder) -> None:

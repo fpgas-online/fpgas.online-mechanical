@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="175.517mm" height="530.7222mm" viewBox="0 0 175.517 530.7222">
-<g transform="translate(-26.483 -13)">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="175.0763mm" height="530.7222mm" viewBox="0 0 175.0763 530.7222">
+<g transform="translate(-26.9237 -13)">
 <path d="M 65.0000 127.0000 L 192.0000 127.0000 A 4.0000 4.0000 0 0 0 196.0000 123.0000 L 196.0000 30.0000 A 4.0000 4.0000 0 0 0 192.0000 26.0000 L 65.0000 26.0000 A 4.0000 4.0000 0 0 0 61.0000 30.0000 L 61.0000 123.0000 A 4.0000 4.0000 0 0 0 65.0000 127.0000 L 192.0000 127.0000 Z" fill="none" stroke="#ebebeb" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 75.9380 116.7227 L 76.4980 116.9727 A 1.7000 1.7000 0 0 1 75.1120 120.0773 L 74.5520 119.8273 A 1.7000 1.7000 0 0 1 75.9380 116.7227 Z" fill="#131416" stroke="#ff8080" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="72.825" y1="118.4" x2="78.225" y2="118.4" stroke="#ff8080" stroke-width="0.25" stroke-linecap="round"/>
@@ -185,7 +185,7 @@
 <line x1="33.133" y1="127" x2="33.133" y2="26" stroke="#5aa9ff" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="33.133,127 34.033,124 32.233,124" fill="#5aa9ff" stroke="#5aa9ff" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="33.133,26 32.233,29 34.033,29" fill="#5aa9ff" stroke="#5aa9ff" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="30.5783" y="76.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#5aa9ff" text-anchor="middle" transform="rotate(-90 30.5783 76.5)">101.00</text>
+<text x="31.4237" y="76.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#5aa9ff" text-anchor="middle" transform="rotate(-90 31.4237 76.5)">101.00</text>
 <circle cx="61" cy="127" r="2" fill="none" stroke="#5aa9ff" stroke-width="0.25"/>
 <path d="M 61.0 127.0 L 63.0 127.0 A 2.0 2.0 0 0 1 61.0 125.0 Z" fill="#5aa9ff" stroke="#5aa9ff" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 61.0 127.0 L 59.0 127.0 A 2.0 2.0 0 0 1 61.0 129.0 Z" fill="#5aa9ff" stroke="#5aa9ff" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
