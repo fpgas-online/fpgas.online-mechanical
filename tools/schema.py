@@ -209,6 +209,11 @@ class PmodHeader:
     #: dimensioned a 0.05 mm spacing between the two rows and called the
     #: plugs hosts in the table.
     role: str = "host"
+    #: "top" for a header on the component side, "bottom" for one on the far
+    #: side, which the drawing shows as hidden detail, as :class:`Feature`
+    #: does.  A role does not fix the side: the Raspmod's plugs are on its
+    #: underside, the direct Raspmod's are right-angle headers on top.
+    side: str = "top"
     body_x0: float = 0.0
     body_y0: float = 0.0
     body_x1: float = 0.0

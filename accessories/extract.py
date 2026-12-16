@@ -165,17 +165,45 @@ class Variant:
     header: str
     title: str
     name: str        # the Python name the BoardSpec is bound to
+    #: Which side of the board J1 and the three plugs are on, "top" or
+    #: "bottom".  Declared here, not read from the footprint's layer: both
+    #: boards place every one of these footprints on F.Cu, and an underside
+    #: part is one whose footprint is drawn to hang below the board, which
+    #: the library name says ("UNDERVERT", "_Under") and :func:`side_of`
+    #: checks against this.
+    j1_side: str
+    plug_side: str
 
 
 ORIGINAL = Variant(
     key="raspmod", clone="tinytapeout-demoboard-to-raspi", repo=REPO,
     commit=COMMIT, work="raspmod.kicad_pcb", out="raspmod.py",
-    features=FEATURES, header=HEADER, title="Raspmod", name="RASPMOD")
+    features=FEATURES, header=HEADER, title="Raspmod", name="RASPMOD",
+    j1_side="top", plug_side="bottom")
 DIRECT = Variant(
     key="raspmod-direct", clone="tinytapeout-demoboard-to-raspi-direct",
     repo=REPO_DIRECT, commit=COMMIT_DIRECT, work="raspmod-direct.kicad_pcb",
     out="raspmod_direct.py", features=FEATURES_DIRECT, header=HEADER_DIRECT,
-    title="Raspmod, direct", name="RASPMOD_DIRECT")
+    title="Raspmod, direct", name="RASPMOD_DIRECT",
+    j1_side="bottom", plug_side="top")
+
+
+def side_of(v: Variant, fp, declared: str) -> str:
+    """The side a footprint is on: the one declared, checked against the board.
+
+    A footprint on B.Cu is underneath whatever was declared.  One on F.Cu is
+    underneath when its library name says it hangs below the board; a
+    declaration that disagrees with the name stops the run, so a variant
+    whose footprints change side cannot be drawn on the wrong one.
+    """
+    if fp.layer == "B.Cu":
+        found = "bottom"
+    else:
+        found = "bottom" if "under" in fp.library_id.lower() else "top"
+    if found != declared:
+        raise SystemExit(f"{v.key}: {fp.reference} is declared {declared} but its "
+                         f"footprint {fp.library_id} on {fp.layer} says {found}")
+    return declared
 
 
 def nets(fp_node) -> dict[str, tuple[str, str]]:
@@ -233,6 +261,7 @@ def extract(v: Variant) -> dict:
             rec = kicad_extract.pmod(fp, to_xy, to_box, key=f"{label.lower()}_{role}",
                                      label=label, edge="bottom")
             rec["role"] = role
+            rec["side"] = side_of(v, fp, v.plug_side if role == "plug" else "top")
             pmods.append(rec)
         hn, pn = by_ref[host_ref], by_ref[plug_ref]
         if {k: v[0] for k, v in hn.items()} != {k: v[0] for k, v in pn.items()}:
@@ -276,7 +305,8 @@ def extract(v: Variant) -> dict:
                 if ref == "J1" else "")
         features.append(dict(key=fkey, kind=kind, designator=ref, label=label,
                              x0=b[0], y0=b[1], x1=b[2], y1=b[3], note=note,
-                             side="bottom" if fp.layer == "B.Cu" else "top",
+                             side=side_of(v, fp, v.j1_side if ref == "J1" else
+                                          "bottom" if fp.layer == "B.Cu" else "top"),
                              number=n, pins=pins))
 
     j1 = by_ref["J1"]
@@ -374,6 +404,7 @@ def render(rec: dict, name: str) -> str:
         return ",\n".join(
             f"        PmodHeader(key={p['key']!r}, label={p['label']!r}, "
             f"designator={p['designator']!r}, edge={p['edge']!r}, role={p['role']!r},\n"
+            f"                   side={p['side']!r},\n"
             f"                   cx={p['cx']}, cy={p['cy']}, "
             f"pin1_x={p['pin1_x']}, pin1_y={p['pin1_y']},\n"
             f"                   body_x0={p['body_x0']}, body_y0={p['body_y0']}, "

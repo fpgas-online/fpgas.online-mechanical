@@ -307,9 +307,10 @@ def draw_pmod(c: Canvas, view: View, p, spec: BoardSpec) -> None:
     cx, cy = view.pt(p.cx, p.cy)
     span = view.d(p.pin_span)
     rows = view.d(p.row_span)
-    # A plug is on the far side of the board: its holes show through, its
-    # envelope is hidden detail.
-    dash = style.D_HIDDEN if p.role == "plug" else None
+    # A header on the far side of the board: its holes show through, its
+    # envelope is hidden detail.  The side is the header's own, not its
+    # role's: the Raspmod's plugs are underneath, the direct Raspmod's on top.
+    dash = style.D_HIDDEN if p.side == "bottom" else None
     if horizontal:
         c.rect(cx - span / 2 - view.d(1.3), cy - rows / 2 - view.d(1.3),
                span + view.d(2.6), rows + view.d(2.6),
@@ -1447,7 +1448,7 @@ def _legend_entries(spec: BoardSpec, overlay: BoardSpec | None
         entries.append(("component", "Component body, scheduled"))
     if any(not is_fitted(f) for f in spec.features):
         entries.append(("dnp", "Position not fitted on this revision"))
-    if any(p.role == "plug" for p in spec.pmods) or \
+    if any(p.side == "bottom" for p in spec.pmods) or \
             any(f.side == "bottom" for f in spec.features):
         entries.append(("hidden", "On the underside, seen through the board"))
     phantom = ["Pmod connector body" if spec.pmods else ""]
