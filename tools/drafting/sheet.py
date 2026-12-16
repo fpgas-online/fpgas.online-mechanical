@@ -91,11 +91,10 @@ class Sheet:
     #: overran that, the longest of them by 23.70 mm at the ISO 3098 floor.
     #: The demo boards, the accessories and the mounting plate are named by a
     #: rule now, and no sheet overruns the quarter: the widest is
-    #: ``RPICAM-OVER-PLATE`` at 36.03 mm, 2.02 mm clear of 38.05 mm.  The
-    #: quarter is not restored all the same.  The sheets waiting on other
-    #: branches are longer than anything here --
-    #: ``FPGA-ARTY-ETHERNET-LIGHT-PIPE`` is 58.03 mm, which a quarter would
-    #: refuse outright and the half holds with 21.27 mm to spare.  And the
+    #: ``RPICAM-OVER-ACORN`` at 37.70 mm, 0.35 mm clear of 38.05 mm.  The
+    #: quarter is not restored all the same.  The light pipe's sheet was
+    #: going to carry ``FPGA-ARTY-ETHERNET-LIGHT-PIPE``, 58.03 mm, which a
+    #: quarter would refuse outright; it is ``FPGA-LP-ARTY`` now, and the
     #: clearance a quarter leaves has been of the half-millimetre class within
     #: this branch: ``TT-MP-FITTING-GUIDE``, the name ``TT-MP-FIT`` replaced,
     #: cleared 38.05 mm by 0.49 mm, so one sheet renamed or one board added
@@ -147,17 +146,37 @@ class Sheet:
         self.area = Rect(self.frame.x, self.frame.y + band_h + 4.0,
                          self.frame.w - cw - 6.0, self.frame.h - band_h - 4.0)
         self._column_cursor = self.column.y1
+        #: What the documentation shows of this sheet, as (rectangle, what it
+        #: holds) in sheet millimetres: the views a reader of the docs wants,
+        #: and any table or legend they need beside them, stacked in this
+        #: order by ``tools/docs_images.py``.  Set by the renderer, from the
+        #: layout it has just drawn, so the picture follows the drawing when
+        #: the drawing moves.  Empty on a sheet nobody has cut up for the
+        #: docs, and ``docs_images.py`` refuses to picture one of those.
+        self.docs_panels: list[tuple[Rect, str]] = []
+        #: Where the notes last flowed into columns reached, by column
+        #: index: the lowest y of the text in each column that has any, so a
+        #: caller can take the paper the notes used and not the whole column.
+        self.notes_floor: dict[int, float] = {}
+        #: The SVG elements ``draw_frame`` wrote: the trim line, the frame,
+        #: the zones and the centring marks.  The sheet's, not any view's,
+        #: so the docs' picture of the views leaves them out wherever they
+        #: fall -- a centring mark runs five millimetres into the drawing
+        #: area.
+        self.furniture: list[str] = []
 
     # -- furniture ----------------------------------------------------------
 
     def draw_frame(self) -> None:
         c = self.canvas
+        start = len(c.parts)
         c.rect(self.trim.x, self.trim.y, self.trim.w, self.trim.h,
                weight=style.W_THIN, colour="#888888")
         f = self.frame
         c.rect(f.x, f.y, f.w, f.h, weight=style.W_FRAME)
         self._draw_zones()
         self._draw_centring_marks()
+        self.furniture = c.parts[start:]
 
     def _draw_centring_marks(self) -> None:
         """ISO 5457 centring marks: a short bar at the middle of each edge.
@@ -554,6 +573,8 @@ class Sheet:
                                size=size, start_index=n, widest_index=widest)
             y -= h
             i += 1
+            if not dry:
+                self.notes_floor[col] = y
         return True
 
 

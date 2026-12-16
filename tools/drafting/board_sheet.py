@@ -18,7 +18,7 @@ Layout rules that keep these sheets readable:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from tools.schema import BoardSpec, Feature, Hole
 
@@ -48,15 +48,26 @@ KIND_LABEL = {
 #: Room reserved above and below a view.  Dimensions stack on one horizontal
 #: edge and to the left; only balloons need space on the other.
 # Room the view wants around the part.  The dimensioned edge carries the Pmod
-# spacing dimension, the ordinate chain and the overall dimension; the other
-# carries balloons only.  Both were set generously and then measured: on the
-# fullest sheet the deepest dimension still cleared the notes band by ten
-# millimetres, which is space the notes need more than the view does.
+# spacing dimension and the ordinate chain, the other the overall width
+# dimension and whatever balloons go there.
 #
 # Named for the edge they usually land on, which is the chain below.  A sheet
 # whose X chain goes on the top edge swaps the two, so the deep margin always
 # follows the chain.  Their SUM does not change, which is why the notes band
 # and therefore the scale are the same either way.
+#
+# Both are floors, not answers.  Thirty millimetres on the chain's edge is
+# roughly what a chain whose labels all fit in one lane needs -- the Arty
+# A7's wants 30.33 -- and most of the board sheets `render_board` draws
+# stagger a label into a second lane and want up to 42.76.  They get it from
+# the height the sheet has spare, half of which falls on each side of a
+# centred view; every sheet was measured and two came up short, the Zybo Z7
+# by 9.17 mm and the Cynthion by 3.33, the two sheets whose chains ask for
+# more than the centring gives them (the Pmod HAT Adapter is left less room
+# than the Cynthion, 35.00 mm against its 37.47, and is not short only
+# because its chain wants 19.83).  `_view_margins` is where a short sheet is
+# given what the centring did not, out of the spare height and, if need be,
+# out of the free edge's margin as far as `_view_room_free_edge`.
 VIEW_MARGIN_SIDE = 46.0
 VIEW_MARGIN_TOP = 20.0
 VIEW_MARGIN_BOTTOM = 30.0
@@ -467,7 +478,8 @@ _RADII = [9.0, 11.0, 13.0, 15.0, 17.5, 21.0, 27.0, 34.0, 42.0, 52.0, 64.0]
 TIP_PENALTY = 20.0
 
 
-def _ordinate_values(spec: BoardSpec, overlay: BoardSpec | None
+def _ordinate_values(spec: BoardSpec, overlay: BoardSpec | None,
+                     overlay_detail: bool = False
                      ) -> tuple[dict[float, float], dict[float, float]]:
     """The X and Y ordinate values, each with the feature it comes from.
 
@@ -498,6 +510,13 @@ def _ordinate_values(spec: BoardSpec, overlay: BoardSpec | None
     for h in spec.holes:
         note_x(h.x, h.y)
         note_y(h.y, h.x)
+    # A phantom part drawn in detail brings its own holes, and they are what
+    # the sheet is for: on the M.2 HAT assembly the four retention standoffs
+    # are the only thing that says where a card of each length ends.
+    if overlay is not None and overlay_detail:
+        for h in overlay.holes:
+            note_x(h.x, h.y)
+            note_y(h.y, h.x)
     for p in list(spec.pmods) + list(overlay.pmods if overlay else ()):
         # Hosts only.  The Raspmod's underside plugs sit 0.05 mm from its
         # hosts along the chain's axis, which is two witness lines printing
@@ -512,7 +531,8 @@ def _ordinate_values(spec: BoardSpec, overlay: BoardSpec | None
     return xvals, yvals
 
 
-def _x_chain_edge(spec: BoardSpec, overlay: BoardSpec | None) -> str:
+def _x_chain_edge(spec: BoardSpec, overlay: BoardSpec | None,
+                  overlay_detail: bool = False) -> str:
     """Which horizontal edge of the view the X ordinate chain belongs on.
 
     A witness line runs from the feature it locates out to the chain, so a
@@ -535,6 +555,16 @@ def _x_chain_edge(spec: BoardSpec, overlay: BoardSpec | None) -> str:
     is 4-3.  Of every sheet drawn here only the Arty moves, and it moves four
     votes to none.
 
+    A phantom part drawn in detail votes with its own holes, because those
+    are in the chain: ``_ordinate_values`` puts them there under the same
+    flag, and a chain deciding its edge from a subset of the features it
+    carries is the drift this rule exists to avoid.  The M.2 HAT assembly is
+    the only sheet that passes the flag and it does not move: the Pi 5's six
+    holes tie three above the midline and three below, which keeps the chain
+    underneath, and every hole the HAT adds is either on the card's axis, well
+    below the midline, or on the Pi's own mounting pattern, which is symmetric
+    about it -- so none of them can turn that tie.
+
     Only the horizontal chain is decided this way.  The vertical one has the
     same question to answer and nobody has asked it; deciding both at once
     would move the PYNQ-Z2's chain across the sheet for a complaint nobody has
@@ -551,6 +581,8 @@ def _x_chain_edge(spec: BoardSpec, overlay: BoardSpec | None) -> str:
     """
     height = spec.outline.height
     ys = [h.y for h in spec.holes]
+    if overlay is not None and overlay_detail:
+        ys += [h.y for h in overlay.holes]
     for p in list(spec.pmods) + list(overlay.pmods if overlay else ()):
         if p.role == "host" and p.edge in ("bottom", "top"):
             ys.append(p.cy)
@@ -801,7 +833,7 @@ def dim_text_band() -> float:
     Named because two separate reservations want it -- the overall dimensions
     and the Pmod host spacing -- and they were two copies of the same sum.
     """
-    return style.T_DIM + style.descender(style.T_DIM) + style.DIM_TEXT_GAP
+    return dims.value_reach(style.T_DIM)
 
 
 def overall_width_line(board: Rect, chain_edge: str) -> tuple[float, float]:
@@ -912,7 +944,8 @@ def reserve_overall_dimensions(sheet: Sheet, view: View, spec: BoardSpec,
                               tip + nose, overall_y + flank))
         else:
             mid = (board.y + board.y1) / 2
-            line_x = _height_line(board, height_edge)
+            line_x = _height_line(board, height_edge,
+                                  _edge_reach(view, spec, height_edge))
             lo, hi = line_x - band, line_x + 1.0
             edge_only.add_rect(lo, board.y, hi, board.y1, pad=1.2, weight=HARD)
             obstacles.add_rect(lo, mid - half, hi, mid + half,
@@ -937,7 +970,8 @@ def reserve_overall_dimensions(sheet: Sheet, view: View, spec: BoardSpec,
         edge_only.add_segment(board.x1, y, board.x1 + OVERALL_GAP, y,
                               weight=HARD)
     if crossing is not None:
-        line_x = _height_line(board, height_edge)
+        line_x = _height_line(board, height_edge,
+                              _edge_reach(view, spec, height_edge))
         edge_x = board.x1 if height_edge == "right" else board.x
         crossing.add_segment(board.x, overall_y, board.x1, overall_y, 2.0)
         crossing.add_segment(line_x, board.y, line_x, board.y1, 2.0)
@@ -947,17 +981,54 @@ def reserve_overall_dimensions(sheet: Sheet, view: View, spec: BoardSpec,
             crossing.add_segment(edge_x, y, line_x, y, 2.0)
 
 
-def _height_line(board: Rect, height_edge: str) -> float:
+#: How far the overall height's value stays off a part that overhangs the
+#: edge it is dimensioned up.
+OVERHANG_CLEAR = 1.0
+
+
+def _edge_reach(view: View, spec: BoardSpec, height_edge: str) -> float:
+    """How far out the parts on the board reach past the height's edge.
+
+    The board's own edge if nothing overhangs it.  On FPGA-ULX3S a
+    connector on the right reaches far enough past the board that the
+    height's value, written on the inner side of a line OVERALL_GAP out,
+    lay on its outline.  To the outside of each line's ink, not its
+    middle: the board's edge is drawn at W_OUTLINE and a part at
+    W_COMPONENT, and half of each stands outside the coordinate.
+    """
+    o = spec.outline
+    board_ink, part_ink = style.W_OUTLINE / 2, style.W_COMPONENT / 2
+    if height_edge == "right":
+        return max([view.x(o.width) + board_ink]
+                   + [view.x(f.x1) + part_ink for f in spec.features])
+    return min([view.x(0.0) - board_ink]
+               + [view.x(f.x0) - part_ink for f in spec.features])
+
+
+def _height_line(board: Rect, height_edge: str,
+                 reach: float | None = None) -> float:
     """Where the overall height's dimension line runs.
 
     Its value is written on the left of the line either way, which is what
     ``dims.linear`` does with a vertical dimension, so the band reserved for
     it runs from the value to just past the line whichever edge it is on.
+
+    *reach* is :func:`_edge_reach`.  On the right the value is between the
+    line and the board, so the line moves out until the value clears what
+    overhangs; on the left the value is outboard of the line, and the line
+    moves out until it clears the overhang itself.  Where nothing overhangs
+    far enough to matter, the line is OVERALL_GAP out as before.
     """
     if height_edge == "right":
-        return board.x1 + OVERALL_GAP
+        x = board.x1 + OVERALL_GAP
+        if reach is not None:
+            x = max(x, reach + dim_text_band() + OVERHANG_CLEAR)
+        return x
     if height_edge == "left":
-        return board.x - OVERALL_GAP
+        x = board.x - OVERALL_GAP
+        if reach is not None:
+            x = min(x, reach - OVERHANG_CLEAR)
+        return x
     raise ValueError(f"height_edge is 'left' or 'right', not {height_edge!r}")
 
 
@@ -995,7 +1066,8 @@ def draw_outline_frame(sheet: Sheet, view: View, spec: BoardSpec,
     ext_start = (None if height_edge == "right"
                  else board.x - DATUM_SIZE / 2 - style.EXT_GAP)
     dims.linear(c, (edge_x, board.y), (edge_x, board.y1),
-                _height_line(board, height_edge) - edge_x,
+                _height_line(board, height_edge,
+                             _edge_reach(view, spec, height_edge)) - edge_x,
                 horizontal=False, value=o.height, ext_start=ext_start)
     dims.datum_marker(c, board.x, board.y, size=DATUM_SIZE, label="")
     if o.corner_radius:
@@ -1031,8 +1103,144 @@ def place_legend_and_notes(sheet: Sheet, entries, notes: list[str],
                              spill=spill)
 
 
+def _chain_room(spec: BoardSpec, overlay: BoardSpec | None,
+                scale: float, overlay_detail: bool = False) -> float:
+    """Room the dimensions on the chain's edge need, in sheet millimetres.
+
+    Outboard of the lowest thing drawn come, in this order, one spacing
+    dimension for each horizontal board edge carrying more than one host, then
+    the X ordinate chain nine millimetres beyond that, then its labels.  The
+    labels are the part that varies: two values closer together than a label
+    is tall stagger into a second lane, which reaches a whole lane further
+    out, and `VIEW_MARGIN_BOTTOM` is only enough for a chain that stays in
+    one.
+
+    The figure does not depend on which horizontal edge `_x_chain_edge` put
+    the chain on: the same dimensions in the same order stack outward from
+    the board either way, so this is the depth of that stack and the caller
+    says which margin it belongs to.
+
+    Measured with `dims.ordinate_reach`, so the figure a sheet is planned
+    against comes from the same lane assignment that will place the labels.
+    The positions go in at *scale* because that assignment compares them
+    against a label's height, which is a sheet figure and does not grow with
+    the view: read as model millimetres they crowd a 2:1 sheet that is not
+    crowded, and the Pmod HAT Adapter and the Icepi Zero were each asked to
+    reserve 30.30 mm for a chain that wants 19.83.
+
+    A phantom part drawn in detail puts its own holes into the chain, so they
+    are counted here too: the room is for the chain that will be drawn.
+    """
+    by_edge: dict[tuple[str, str], list] = {}
+    for p in spec.pmods:
+        by_edge.setdefault((p.edge, p.role), []).append(p)
+    # A spacing dimension is drawn only where there are two hosts to measure
+    # between AND they are not on top of each other: the Pmod HAT Adapter's
+    # JA and JB share a cx, and render_board skips that pair.  Counting it
+    # here would reserve a dimension's worth of paper for nothing.
+    horiz = 0
+    for (edge, _), group in by_edge.items():
+        if edge not in ("bottom", "top") or len(group) < 2:
+            continue
+        along = sorted(p.cx for p in group)
+        if along[1] - along[0] >= 0.01:
+            horiz += 1
+    step = 6.0 + style.T_DIM + 2.0
+    xvals, _ = _ordinate_values(spec, overlay, overlay_detail)
+    reach = dims.ordinate_reach(
+        [(v * scale, f"{v:.2f}", f) for v, f in xvals.items()],
+        0.0, zero_pos=0.0)
+    return horiz * step + 9.0 + reach
+
+
+def _view_room_free_edge() -> float:
+    """What the strip on the edge the chain did not take actually holds.
+
+    One dimension.  The overall width sits `OVERALL_GAP` off the board, its
+    extension lines overshoot the dimension line and its value is written
+    above it with the descender allowed for.  Nothing else goes there, which
+    is why the free edge's margin is the smaller of the two to begin with;
+    this is the figure `VIEW_MARGIN_TOP` rounds up, and it is what a board is
+    allowed to move into when the dimensions on the chain's edge are short of
+    room.
+    """
+    return OVERALL_GAP + max(style.EXT_OVER,
+                             style.DIM_TEXT_GAP + style.descender(style.T_DIM)
+                             + style.text_height(style.T_DIM)) + 1.0
+
+
+def _view_margins(spec: BoardSpec, overlay: BoardSpec | None,
+                  area_height: float, drawn_height: float, scale: float,
+                  chain_edge: str = "bottom",
+                  shared_frame: bool = False,
+                  overlay_detail: bool = False) -> tuple[float, float]:
+    """This sheet's top and bottom view margins, with the band already fixed.
+
+    A view is centred in what its margins leave, so half of whatever height
+    the sheet has spare already falls on the chain's side of the board and
+    pays for most of a staggered ordinate lane.  Every sheet here leans on
+    that: measured against `_chain_room`, every board sheet `render_board`
+    draws wants more than `VIEW_MARGIN_BOTTOM` except the ULX3S, the Icepi
+    Zero, the Pmod HAT Adapter and the camera modules, all at 19.83, and all
+    but the Zybo Z7 and the Cynthion are given it by the centring alone.
+
+    So nothing moves unless the centring leaves a sheet short.  When it does,
+    the board is pushed away from the chain: the chain's margin is raised by
+    twice the shortfall, which puts the whole of the spare height on that side
+    rather than half of it, and the free edge gives way as far as
+    `_view_room_free_edge`, because a strip holding one dimension does not
+    need the generous figure.  The move stops at whatever is available; the
+    board can reach its dimension on the far edge but never leave the sheet,
+    and the scale is fixed before any of this, so it cannot cost one.
+
+    A bias inside the room the sheet already has, not a claim on the notes
+    band: reserving the full figure in `_view_height_needed` was tried and
+    rejected, because it pays for the chain out of the notes band, which is
+    not this decision's to spend.
+
+    Not applied to a sheet drawn on a family's shared view frame.  The point
+    of such a frame is that a feature lands on the same point of every page,
+    and this is a per-sheet decision: one member of the family whose chain
+    happened to stagger would move alone and break the frame for the rest.
+    No sheet on a shared frame is short today, so nothing is given up; a
+    family that needs it wants the biggest of its members' margins, the way
+    it already takes the tallest of their notes bands.
+    """
+    if shared_frame:
+        return ((VIEW_MARGIN_BOTTOM, VIEW_MARGIN_TOP) if chain_edge == "top"
+                else (VIEW_MARGIN_TOP, VIEW_MARGIN_BOTTOM))
+    room = _chain_room(spec, overlay, scale, overlay_detail)
+    free = VIEW_MARGIN_TOP
+    spare = area_height - free - drawn_height
+    if 2 * room - spare > VIEW_MARGIN_BOTTOM:
+        free = min(VIEW_MARGIN_TOP, _view_room_free_edge())
+        spare = area_height - free - drawn_height
+    chain = max(VIEW_MARGIN_BOTTOM, min(2 * room - spare, spare))
+    return (chain, free) if chain_edge == "top" else (free, chain)
+
+
+def _overlay_detail_extent(overlay: BoardSpec
+                           ) -> tuple[list[float], list[float]]:
+    """What a phantom part's own holes and bodies add to the view.
+
+    Only ever asked for when the caller has opted into drawing them, so a
+    sheet whose overlay is an outline and a row of connectors is unaffected.
+    """
+    xs: list[float] = []
+    ys: list[float] = []
+    for f in overlay.features:
+        xs += [f.x0, f.x1]
+        ys += [f.y0, f.y1]
+    for h in overlay.holes:
+        r = max(h.dia, h.keepout_dia or 0.0) / 2
+        xs += [h.x - r, h.x + r]
+        ys += [h.y - r, h.y + r]
+    return xs, ys
+
+
 def _view_height_needed(spec: BoardSpec, overlay: BoardSpec | None,
-                        view_bbox=None) -> float:
+                        view_bbox=None,
+                        overlay_detail: bool = False) -> float:
     """Vertical room the view and its dimensions want, in sheet millimetres.
 
     The two margins are added, so which of them the ordinate chain takes makes
@@ -1050,13 +1258,15 @@ def _view_height_needed(spec: BoardSpec, overlay: BoardSpec | None,
             ys += [p.body_y0, p.body_y1]
     if overlay is not None:
         ys += overlay.outline.extent()[1::2]
+        if overlay_detail:
+            ys += _overlay_detail_extent(overlay)[1]
     return (max(ys) - min(ys)) + VIEW_MARGIN_TOP + VIEW_MARGIN_BOTTOM
 
 
 def planned_band_height(spec: BoardSpec, *, sheet_size: str = "A3",
                         extra_notes: tuple[str, ...] = (),
                         overlay: BoardSpec | None = None,
-                        view_bbox=None) -> float:
+                        view_bbox=None, overlay_detail: bool = False) -> float:
     """The notes band height render_board would choose for *spec*.
 
     Exposed so a caller drawing a family can give every sheet the same band.
@@ -1064,12 +1274,19 @@ def planned_band_height(spec: BoardSpec, *, sheet_size: str = "A3",
     sheets with different bands centre their views at different heights --
     which defeats a shared view frame, whose whole purpose is that a feature
     lands in the same place on every page.
+
+    The same reasoning is why `_view_margins` does not bias a view drawn on
+    such a frame: that bias is decided per sheet, and one member of a family
+    moving alone would break the frame as surely as a taller band would.  A
+    family that comes to need it should take the largest of its members'
+    margins, as it takes the tallest of their bands here.
     """
-    notes, src_lines = _sheet_text(spec, overlay, extra_notes)
+    notes, src_lines = _sheet_text(spec, overlay, extra_notes,
+                                   overlay_detail)
     return Sheet.plan_notes_band(
         sheet_size, note_blocks(notes, src_lines),
         max_height=style.SHEET_SIZES[sheet_size][1] - 2 * style.FRAME_MARGIN
-        - _view_height_needed(spec, overlay, view_bbox) - 6.0)[0]
+        - _view_height_needed(spec, overlay, view_bbox, overlay_detail) - 6.0)[0]
 
 
 #: Finished PCB thicknesses a fabricator actually offers.  A KiCad board file
@@ -1166,7 +1383,7 @@ def legend_height(rows: int) -> float:
 
 
 def draw_legend(sheet: Sheet,
-                entries: list[tuple[str | tuple, str]]) -> None:
+                entries: list[tuple[str | tuple, str]]) -> Rect | None:
     """A key to the line styles, in the annotation column.
 
     Each entry is a style and its label.  The style is the name of one of
@@ -1177,9 +1394,11 @@ def draw_legend(sheet: Sheet,
     Without one, the only thing telling a reader that a grey chain-double-dot
     rectangle is an adjacent part and a red one is a component is the colour,
     and these sheets are meant to be printed.
+
+    Returns the block the legend took, or None if there was nothing to key.
     """
     if not entries:
-        return
+        return None
     rect = sheet.column_block(legend_height(len(entries)))
     c = sheet.canvas
     y = sheet.heading(rect, "LEGEND")
@@ -1217,6 +1436,7 @@ def draw_legend(sheet: Sheet,
         c.text(rect.x + LEGEND_SWATCH + 3.0, cy - style.T_NOTE / 2, label,
                size=style.T_NOTE)
         y -= LEGEND_ROW
+    return rect
 
 
 def _legend_entries(spec: BoardSpec, overlay: BoardSpec | None
@@ -1252,6 +1472,7 @@ def _join(items) -> str:
 
 def _sheet_text(spec: BoardSpec, overlay: BoardSpec | None,
                 extra_notes: tuple[str, ...],
+                overlay_detail: bool = False,
                 overlay_under: bool = False) -> tuple[list[str], list[str]]:
     """The notes and sources this sheet will carry.
 
@@ -1273,9 +1494,12 @@ def _sheet_text(spec: BoardSpec, overlay: BoardSpec | None,
     elif overlay is not None:
         # Said from the geometry rather than asserted: it is true of every
         # Raspberry Pi, and of a board whose header is somewhere else it is
-        # the first thing a plate designer needs to know is false.
+        # the first thing a plate designer needs to know is false.  Only its
+        # mounting holes: a part that brings holes of its own, such as the M.2
+        # HAT's card standoffs, has them where no board hole is meant to be.
         misses = [min((math.dist((h.x, h.y), (b.x, b.y)) for b in spec.holes),
-                      default=math.inf) for h in overlay.holes]
+                      default=math.inf)
+                  for h in overlay.holes if h.kind == "mount"]
         if misses and max(misses) < 0.05:
             holes = "its mounting holes coincide with this board's"
         else:
@@ -1283,8 +1507,12 @@ def _sheet_text(spec: BoardSpec, overlay: BoardSpec | None,
             holes = (f"its mounting holes miss this board's by "
                      f"{math.floor(min(misses) * 10) / 10:.1f} mm or more, so "
                      "no standoff can join the two")
-        notes.append(f"Phantom outline is the {overlay.title} fitted on the "
-                     f"40-pin GPIO header; {holes}.")
+        notes.append(
+            f"Phantom outline is the {overlay.title} fitted on the 40-pin "
+            f"GPIO header; {holes}."
+            + (" Its own holes and bodies, and anything seated in them, are "
+               "phantom too and are scheduled under its name."
+               if overlay_detail else ""))
     if spec.kits:
         # Which product a board arrives in is how most people identify the one
         # on their desk.  Just the list: what a kit is belongs to the shop,
@@ -1320,13 +1548,37 @@ def _sheet_text(spec: BoardSpec, overlay: BoardSpec | None,
         # which is a change of its own and not one to slip in beside a new
         # board.  ``envelope_note`` is how the new board says the truth
         # meanwhile.
-        x0 = min([0.0] + [f.x0 for f in fitted])
-        x1 = max([o.width] + [f.x1 for f in fitted])
-        y0 = min([0.0] + [f.y0 for f in fitted])
-        y1 = max([o.height] + [f.y1 for f in fitted])
+        #
+        # A phantom part drawn in detail is part of the envelope too: on the
+        # M.2 HAT assembly the retention standoff's boss reaches further past
+        # the board edge than any connector on the Pi does, and a note that
+        # left it out would contradict the one beside it that gives it.
+        extra_x, extra_y = (_overlay_detail_extent(overlay)
+                            if overlay is not None and overlay_detail
+                            else ([], []))
+        # The board's own envelope first, then what the phantom part adds to
+        # it, so the two can be compared: the note's wording turns on whether
+        # a phantom value actually sets one of the four extremities, not on
+        # whether a phantom part is drawn that might.  An overlay drawn in
+        # detail entirely inside the board leaves a plain connector overhang
+        # figure, which is what it is.
+        hx0 = min([0.0] + [f.x0 for f in fitted])
+        hx1 = max([o.width] + [f.x1 for f in fitted])
+        hy0 = min([0.0] + [f.y0 for f in fitted])
+        hy1 = max([o.height] + [f.y1 for f in fitted])
+        x0, x1 = min([hx0] + extra_x), max([hx1] + extra_x)
+        y0, y1 = min([hy0] + extra_y), max([hy1] + extra_y)
         if max(-x0, -y0, x1 - o.width, y1 - o.height) > ENVELOPE_TOL:
+            # What overhangs is not always a connector.  On the M.2 HAT
+            # assembly the figure is set by the retention standoff's boss, and
+            # a note that called that a connector would be describing the one
+            # part of the envelope it is not.
+            overhang = ("connector overhang included"
+                        if (x0, y0, x1, y1) == (hx0, hy0, hx1, hy1)
+                        else "every overhang drawn included, the phantom "
+                             "part's as well")
             notes.append(
-                "Assembled envelope, connector overhang included: "
+                f"Assembled envelope, {overhang}: "
                 f"{x1 - x0:.2f} x {y1 - y0:.2f} mm.")
     if o.profile_note:
         notes.append(o.profile_note)
@@ -1369,8 +1621,10 @@ def notes_spill_needed(sheet: Sheet, notes: list[str], sources: list[str],
 
 def _place_notes_and_sources(sheet: Sheet, notes: list[str],
                              sources: list[str], columns: int = 2,
-                             spill: float | None = None) -> None:
+                             spill: float | None = None) -> list[Rect]:
     """Draw the notes and sources in the band across the bottom of the sheet.
+
+    Returns the columns they were flowed into, in reading order.
 
     The band comes first and is used in full.  Only when it cannot hold
     everything does the tail spill into the annotation column, and then into
@@ -1386,6 +1640,7 @@ def _place_notes_and_sources(sheet: Sheet, notes: list[str],
     if spill > 0:
         cols = cols + [sheet.column_block_bottom(spill)]
     sheet.notes_columns(cols, blocks)
+    return cols
 
 
 def draw_overlay(c: Canvas, view: View, spec: BoardSpec,
@@ -1400,6 +1655,10 @@ def draw_overlay(c: Canvas, view: View, spec: BoardSpec,
     subject shows what the subject sits on and what it has to clear, each
     box named, with its pins where it has them.  A part fitted on top shows
     its outline and its hosts alone, as before.
+
+    A part fitted on top that is more than an outline and its hosts has its
+    own holes and component bodies drawn by :func:`draw_overlay_detail`,
+    which goes on after the board's own parts rather than here.
     """
     outline_path(c, view, spec, colour=style.C_PHANTOM, w=style.W_PHANTOM,
                  dash=style.D_PHANTOM)
@@ -1498,6 +1757,77 @@ def draw_overlay(c: Canvas, view: View, spec: BoardSpec,
                else "alphabetic", bold=True)
 
 
+def draw_overlay_detail(c: Canvas, view: View, spec: BoardSpec,
+                        host: BoardSpec | None = None) -> None:
+    """An adjacent part's own holes and component bodies, in phantom.
+
+    For an overlay that is more than an outline and a row of connectors: the
+    M.2 HAT's retention standoffs and the card in its socket are the whole
+    point of that sheet, and drawing them in phantom is what says they belong
+    to the adjacent part and not to the board underneath.
+
+    Drawn AFTER the board's own features, unlike the overlay outline, which
+    goes on first.  The board's component bodies are filled, and the card runs
+    the length of the Pi and ends over the Ethernet jack: drawn before them,
+    the one thing this sheet exists to show -- where the card's far end and
+    its retention standoff land -- disappeared under the fill of the
+    connector it lands on.  The outline stays underneath, where it belongs:
+    it is the edge of the board this part is, not a thing on top of it.
+
+    A phantom hole that lands on one of *host*'s own holes is drawn once, by
+    the host.  The M.2 HAT bolts through the Pi's four mounting holes, so
+    drawing both gives a dashed circle a fortieth of a millimetre outside a
+    solid one, which reads as a defect rather than as a coincidence.
+    """
+    host_boxes = [(*view.pt(g.x0, g.y0), *view.pt(g.x1, g.y1))
+                  for g in (host.features if host else ())]
+    shared = [(h.x, h.y) for h in (host.holes if host else ())]
+    for hole in spec.holes:
+        if any(abs(hole.x - x) < 0.5 and abs(hole.y - y) < 0.5
+               for x, y in shared):
+            continue
+        px, py = view.pt(hole.x, hole.y)
+        if hole.keepout_dia:
+            c.circle(px, py, view.d(hole.keepout_dia / 2),
+                     w=style.W_PHANTOM, colour=style.C_PHANTOM,
+                     dash=style.D_PHANTOM)
+        c.circle(px, py, view.d(hole.dia / 2), w=style.W_PHANTOM,
+                 colour=style.C_PHANTOM, dash=style.D_PHANTOM)
+    for f in spec.features:
+        fx0, fy0 = view.pt(f.x0, f.y0)
+        fx1, fy1 = view.pt(f.x1, f.y1)
+        c.rect(min(fx0, fx1), min(fy0, fy1), abs(fx1 - fx0),
+               abs(fy1 - fy0), weight=style.W_PHANTOM,
+               colour=style.C_PHANTOM, dash=style.D_PHANTOM)
+        # Named inside its own outline, along the top edge, and only when the
+        # name fits between the sides of it and lands on clear paper.  A
+        # phantom body carries no balloon -- balloons belong to the subject of
+        # the drawing -- so without this the reader has only the schedule's
+        # extents to tell one dashed rectangle from another, and the card the
+        # whole sheet is about is the one that needs saying.  A body too
+        # narrow for its name, or one whose name would print across a part of
+        # the board underneath, keeps to the schedule: the card on the M.2 HAT
+        # is long enough to reach over the Pi's USB ports, and a label centred
+        # in it runs into them.
+        #
+        # The designator when there is one: a mark short enough for the view,
+        # with the full name kept for the schedule.  That is what a designator
+        # is for, and the card's full name is half as wide again as the clear
+        # paper inside its own outline.
+        text = f.designator or f.label
+        tw = style.text_width(text, style.T_LABEL)
+        tx0, tx1 = (fx0 + fx1) / 2 - tw / 2, (fx0 + fx1) / 2 + tw / 2
+        ty1 = max(fy0, fy1) - 1.4
+        ty0 = ty1 - style.T_LABEL
+        clear = all(
+            tx1 + 1.0 < min(gx0, gx1) or tx0 - 1.0 > max(gx0, gx1)
+            or ty1 + 1.0 < min(gy0, gy1) or ty0 - 1.0 > max(gy0, gy1)
+            for gx0, gy0, gx1, gy1 in host_boxes)
+        if tw < abs(fx1 - fx0) - 4.0 and clear:
+            c.text((fx0 + fx1) / 2, ty0, text, size=style.T_LABEL,
+                   colour=style.C_PHANTOM, anchor="middle")
+
+
 def _pin_row_centre_line(c: Canvas, view: View, group, edge: str,
                          lane: float) -> None:
     """Centre line through a row of Pmod pin fields, on the row's own axis.
@@ -1592,6 +1922,12 @@ def _clear_lane(view: View, host, edge: str, board: Rect,
         view.y(centre + half + 4.0))
 
 
+def _boxes_meet(a, b, clear: float) -> bool:
+    """Whether two boxes, (x0, y0, x1, y1), come within *clear* of each other."""
+    return (a[0] < b[2] + clear and b[0] < a[2] + clear
+            and a[1] < b[3] + clear and b[1] < a[3] + clear)
+
+
 def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
                  ) -> tuple[list[tuple[float, float, float, float]], list[tuple]]:
     """The witness-line blockers, and the lane each depth dimension runs on.
@@ -1618,6 +1954,20 @@ def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
                          *view.pt(p.cx + hx, p.cy + hy)))
     blockers = [(min(b[0], b[2]), min(b[1], b[3]),
                  max(b[0], b[2]), max(b[1], b[3])) for b in blockers]
+
+    # A Pmod's body, where the drawing has one, is drawn round its pins in
+    # phantom.  The value is kept off every body but its own host's: on
+    # ACC-HAT-RMOD the plug row's "4.13", written up its lane past the pin
+    # row, landed on the corner of the host row's body above it.  The lane
+    # stays where the search put it, and the value goes to the lane's other
+    # end, beyond the board's edge.  Only a value written outside its arrows
+    # can move, and only when the first end meets a body.
+    bodies = []
+    for p in spec.pmods:
+        if p.body_x1 > p.body_x0:
+            b = (*view.pt(p.body_x0, p.body_y0), *view.pt(p.body_x1, p.body_y1))
+            bodies.append((p, (min(b[0], b[2]), min(b[1], b[3]),
+                               max(b[0], b[2]), max(b[1], b[3]))))
 
     lanes: list[tuple] = []
     for (edge, _), group in by_edge.items():
@@ -1653,8 +2003,14 @@ def _depth_lanes(view: View, spec: BoardSpec, by_edge: dict, board: Rect
             call = ((view.x(outer.cx), lane), (board.x1, lane), 0.0,
                     dict(horizontal=True, value=o.width - outer.cx,
                          text_side="low"))
-        lanes.append((edge, group, lane, lo, hi, call,
-                      dims.linear_geometry(*call[:3], **call[3])))
+        geom = dims.linear_geometry(*call[:3], **call[3])
+        others = [b for p, b in bodies if p is not outer]
+        if not geom.inside and any(_boxes_meet(geom.text_box, b, 0.3)
+                                   for b in others):
+            flip = {"high": "low", "low": "high"}[call[3]["text_side"]]
+            call = (*call[:3], {**call[3], "text_side": flip})
+            geom = dims.linear_geometry(*call[:3], **call[3])
+        lanes.append((edge, group, lane, lo, hi, call, geom))
     return blockers, lanes
 
 
@@ -1665,6 +2021,7 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
                  overlay_under: bool = False,
                  view_bbox: tuple[float, float, float, float] | None = None,
                  band_height: float | None = None,
+                 overlay_detail: bool = False,
                  family_numbers: dict[int, str] | None = None) -> Sheet:
     """Build a complete drawing sheet for *spec* and return it.
 
@@ -1680,7 +2037,7 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
     # Which horizontal edge the dimensions take has to be settled before the
     # view is fitted, because it decides which margin is the deep one.  +1
     # means everything the chain brings with it stacks upwards.
-    chain_edge = _x_chain_edge(spec, overlay)
+    chain_edge = _x_chain_edge(spec, overlay, overlay_detail)
     x_out = 1.0 if chain_edge == "top" else -1.0
     if o.corner_radius and chain_edge == "top":
         # The corner radius callout is drawn above the board, five millimetres
@@ -1702,8 +2059,9 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
     # The notes are known before anything is drawn, and their height decides
     # how much of the sheet is left for the view, so they are built first and
     # the band is sized to them.
-    notes, src_lines = _sheet_text(spec, overlay, extra_notes, overlay_under)
-    view_needs = _view_height_needed(spec, overlay, view_bbox)
+    notes, src_lines = _sheet_text(spec, overlay, extra_notes,
+                                   overlay_detail, overlay_under)
+    view_needs = _view_height_needed(spec, overlay, view_bbox, overlay_detail)
     band_h, band_cols = Sheet.plan_notes_band(
         sheet_size, note_blocks(notes, src_lines),
         max_height=style.SHEET_SIZES[sheet_size][1] - 2 * style.FRAME_MARGIN
@@ -1753,6 +2111,10 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
         for p in overlay.pmods:
             xs += [p.cx - p.pin_span / 2 - 2, p.cx + p.pin_span / 2 + 2]
             ys += [p.cy - p.pin_span / 2 - 2, p.cy + p.pin_span / 2 + 2]
+        if overlay_detail:
+            dxs, dys = _overlay_detail_extent(overlay)
+            xs += dxs
+            ys += dys
     bbox = (min(xs), min(ys), max(xs), max(ys))
     if view_bbox is not None:
         # The caller's frame has to cover this board as well, or the board
@@ -1772,6 +2134,7 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
     # room on the other horizontal edge.  The deep margin follows the chain.
     m_top = VIEW_MARGIN_BOTTOM if chain_edge == "top" else VIEW_MARGIN_TOP
     m_bottom = VIEW_MARGIN_TOP if chain_edge == "top" else VIEW_MARGIN_BOTTOM
+    margin_right = VIEW_MARGIN_SIDE
     view = View.fit(sheet.area, bbox, margin=VIEW_MARGIN_SIDE,
                     margin_top=m_top,
                     margin_bottom=m_bottom, force_scale=force_scale)
@@ -1786,7 +2149,25 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
                           margin_bottom=m_bottom,
                           margin_right=VIEW_MARGIN_RIGHT_MIN)
         if narrow.scale > view.scale:
-            view = narrow
+            view, margin_right = narrow, VIEW_MARGIN_RIGHT_MIN
+
+    # The scale is settled; now give the ordinate chain the spare height it
+    # needs, if the centring has not already.  Nothing but the placement
+    # changes -- same rectangle, same margins otherwise, same scale -- so the
+    # scale label is carried over rather than recomputed from the figure.
+    bias_top, bias_bottom = _view_margins(
+        spec, overlay, sheet.area.h, (bbox[3] - bbox[1]) * view.scale,
+        view.scale, chain_edge, shared_frame=view_bbox is not None,
+        overlay_detail=overlay_detail)
+    # Either margin may be the one that moved: a sheet can want the free
+    # edge's give without wanting the chain's margin raised past its floor.
+    if (bias_top, bias_bottom) != (m_top, m_bottom):
+        view = replace(View.fit(sheet.area, bbox, margin=VIEW_MARGIN_SIDE,
+                                margin_top=bias_top,
+                                margin_bottom=bias_bottom,
+                                margin_right=margin_right,
+                                force_scale=view.scale),
+                       scale_label=view.scale_label)
     sheet.title.scale = view.scale_label
 
     board = Rect(view.x(0), view.y(0), view.d(o.width), view.d(o.height))
@@ -1796,6 +2177,9 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
         draw_overlay(c, view, overlay, parts=overlay_under)
     for f in spec.features:
         draw_feature(c, view, f)
+    # After the board's own features, which are filled: see draw_overlay_detail.
+    if overlay is not None and overlay_detail:
+        draw_overlay_detail(c, view, overlay, spec)
     for p in spec.pmods:
         draw_pmod(c, view, p, spec)
     outline_path(c, view, spec)
@@ -1902,6 +2286,14 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
             else:
                 obstacles.add_rect(mx - lw / 2, ly1, mx + lw / 2,
                                    ly1 + lh + 3.0, pad=1.0, weight=HARD)
+    if overlay is not None and overlay_detail:
+        # The phantom part's own holes, the same way the board's own are
+        # treated.  Its bodies are handled below with the board outline
+        # instead: they are regions, not solid parts of this board.
+        for h in overlay.holes:
+            obstacles.add_circle(*view.pt(h.x, h.y),
+                                 view.d(max(h.dia, h.keepout_dia or 0) / 2)
+                                 + 1.0)
     for h in spec.holes:
         obstacles.add_circle(*view.pt(h.x, h.y),
                              view.d(max(h.dia, h.keepout_dia or 0) / 2) + 1.0)
@@ -1913,6 +2305,19 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
     crossing_only = Obstacles()
     reserve_overall_dimensions(sheet, view, spec, board, obstacles,
                                edge_only, chain_edge, crossing=crossing_only)
+    # A phantom part's bodies get the same treatment as the board outline,
+    # and for the same reason.  The M.2 card is a region eighty millimetres
+    # long drawn in phantom, not a solid part of this board: a balloon parked
+    # across its edge breaks that line the way one across the board edge
+    # breaks the outline, while a balloon inside it, or a leader crossing it
+    # to reach a connector underneath, is ordinary.  Treated as a filled
+    # rectangle instead, the card would forbid two thirds of the board.
+    if overlay is not None and overlay_detail:
+        for f in overlay.features:
+            corners = [view.pt(f.x0, f.y0), view.pt(f.x1, f.y0),
+                       view.pt(f.x1, f.y1), view.pt(f.x0, f.y1)]
+            for a, b in zip(corners, corners[1:] + corners[:1]):
+                edge_only.add_segment(*a, *b, weight=HARD)
 
     # The ordinate witness lines are drawn after the balloons but stand in
     # their way all the same: a balloon sitting on one reads as though it
@@ -1923,7 +2328,7 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
     # ordinary.  Charged to the leader as well, they cost more to cross than a
     # feature costs to sit on, and on the Pi 3A+ a balloon chose to cover a
     # neighbouring connector rather than cross the witness line beside it.
-    xvals, yvals = _ordinate_values(spec, overlay)
+    xvals, yvals = _ordinate_values(spec, overlay, overlay_detail)
     witness_end = strip.y1 if chain_edge == "top" else strip.y
     for v, f in xvals.items():
         edge_only.add_segment(view.x(v), view.y(f), view.x(v),
@@ -2188,6 +2593,33 @@ def render_board(spec: BoardSpec, *, drawing_no: str, version: str,
                     ["PORT", "EDGE", "CX mm", "CY mm", "PIN1 X mm",
                      "PIN1 Y mm"], rows,
                     ["start", "start", "end", "end", "end", "end"])
+
+    if overlay is not None and overlay_detail:
+        # The phantom part's own schedules.  Its holes and its bodies are
+        # drawn on the view but carry no balloons -- balloons belong to the
+        # subject of the drawing -- so these tables are the only place their
+        # numbers can be read.  Headed with the part's own name, not with the
+        # word "phantom": a table of holes called 2230 to 2280 says nothing
+        # about whose standoffs they are, and a reader who has not got to the
+        # notes yet will take any unattributed schedule for the board's.
+        if overlay.holes:
+            rows = [[h.label or f"H{i}", f"{h.x:.2f}", f"{h.y:.2f}",
+                     f"{h.dia:.2f}",
+                     f"{h.keepout_dia:.2f}" if h.keepout_dia else "not given"]
+                    for i, h in enumerate(overlay.holes, 1)]
+            head = f"{overlay.title.upper()}: HOLES"
+            block = sheet.column_block(sheet.table_height(head, len(rows)))
+            sheet.table(block, head,
+                        ["ID", "X mm", "Y mm", "DIA mm", "BOSS mm"], rows,
+                        ["start", "end", "end", "end", "end"])
+        if overlay.features:
+            rows = [[f.label, f"{f.x0:.2f} to {f.x1:.2f}",
+                     f"{f.y0:.2f} to {f.y1:.2f}"] for f in overlay.features]
+            head = f"{overlay.title.upper()}: BODIES"
+            block = sheet.column_block(sheet.table_height(head, len(rows)))
+            sheet.table(block, head,
+                        ["ITEM", "X EXTENT mm", "Y EXTENT mm"], rows,
+                        ["start", "end", "end"])
 
     place_legend_and_notes(sheet, _legend_entries(spec, overlay), notes,
                            src_lines, band_cols, spec.key)

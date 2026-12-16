@@ -34,6 +34,15 @@ from .view import View
 PLATE_MARGIN_TOP = 12.0
 PLATE_MARGIN_BOTTOM = 40.0
 
+#: How far a docs panel reaches past a block's edge, in sheet millimetres: a
+#: block's rules are drawn on its edge and half of each stroke lies outside
+#: it.  The same figure as ``camera_sheet.DOCS_PAD``.
+DOCS_PAD = 1.0
+
+#: Where a leader's text starts past its tail, in sheet millimetres: the gap
+#: ``dims.leader`` leaves.
+LEADER_TEXT_GAP = 1.2
+
 BOARD_HOLE = "#a00000"
 PLATE_HOLE = "#006060"
 #: The USB-C outlines.  Distinct from both hole colours because it is neither
@@ -576,8 +585,9 @@ def render_plate(*, drawing_no: str, version: str,
                      f"{s.y0:.2f} / {s.y1:.2f}",
                      f"{s.width:.2f}", f"{s.length:.2f}",
                      s.label.replace(LABEL_SEP, ", ")])
-    block = sheet.column_block(sheet.table_height("BOARD MOUNTING HOLES", len(rows)))
-    sheet.table(block, "BOARD MOUNTING HOLES",
+    holes_block = sheet.column_block(
+        sheet.table_height("BOARD MOUNTING HOLES", len(rows)))
+    sheet.table(holes_block, "BOARD MOUNTING HOLES",
                 ["ID", "X mm", "Y mm", "DIA/WIDTH mm", "LENGTH mm", "USED BY"], rows,
                 ["start", "end", "end", "end", "end", "start"])
 
@@ -595,10 +605,61 @@ def render_plate(*, drawing_no: str, version: str,
             f"the plate sheet's annotation column cannot hold both the legend "
             f"and the notes' tail ({want:.0f} mm wanted, "
             f"{sheet.column_remaining:.0f} mm left); shorten the notes")
-    draw_legend(sheet, PLATE_LEGEND)
-    _place_notes_and_sources(sheet, notes, src, columns=band_cols, spill=spill)
+    legend = draw_legend(sheet, PLATE_LEGEND)
+    note_cols = _place_notes_and_sources(sheet, notes, src, columns=band_cols,
+                                         spill=spill)
 
     sheet.draw_title_block()
+
+    # What the docs show of this sheet, for a builder fitting a demo board to
+    # the plate -- how the board sits on it and what it stands on -- and not
+    # for whoever cuts the plate.  The sheet is one plan, so there is no
+    # elevation to take: the standoff height and the board stack are in the
+    # notes, and they are panels of their own because they are what a builder
+    # most needs and the drawing does not show.  From the layout just drawn,
+    # so it moves when the views do; tools/docs_images.py refuses a panel
+    # edge that cuts through anything drawn.
+    #
+    # The plan, where each board revision's holes and slots land, its Pmod
+    # hosts and its USB-C; then the legend, since the plan's colours (a board's
+    # holes, the plate's own fixings, a connector overhanging the edge) are
+    # what tell one outline from another; then the table of which board
+    # revisions use each hole, which is the plan's labels read back; then the
+    # notes, a column to a panel, which say what the boards stand on (M3 on 8
+    # mm standoffs), which side they mount on, and where the figures come
+    # from.  Left out: the table of the plate's own fixing holes, which the
+    # chassis fitter and the cutter need and the builder fitting a board does
+    # not (the plan shows the fixings and the legend says what they are), and
+    # the sheet's frame, which is furniture.  The plan's panel runs from its
+    # dimensions on the left to the radius callout's text on the right, and
+    # down to the lowest dimension line, each as far as this drew them.
+    # The height's value is set turned, left of its dimension line, and
+    # reaches as far off it as any dimension's value does.
+    plan_left = y_extent - 7.0 - dims.value_reach(style.T_DIM)
+    # The radius callout's text runs left from its elbow, back over the paper
+    # above the plate, when the elbow is left of the corner it points at (it
+    # is held inside the drawing area), and right of it otherwise.
+    corner_x = view.x(o.width - o.corner_radius * 0.3)
+    # The outline's corners are arcs, which the docs' cut check bounds by their
+    # radius past their end points.
+    plan_right = max(plate.x1 + view.d(o.corner_radius), corner_x)
+    if radius_elbow >= corner_x:
+        plan_right = max(plan_right, radius_elbow + dims.LEADER_TAIL
+                         + LEADER_TEXT_GAP + radius_w)
+    plan_bottom = plate.y - PLATE_MARGIN_BOTTOM
+    sheet.docs_panels = [
+        (Rect(plan_left - DOCS_PAD, plan_bottom,
+              plan_right + 2 * DOCS_PAD - plan_left,
+              plate.y1 + PLATE_MARGIN_TOP - plan_bottom),
+         "the plan: every board revision's holes, slots, Pmod hosts and "
+         "USB-C, dimensioned"),
+        (legend.inset(-DOCS_PAD),
+         "the legend, which says what each line and colour in the plan is"),
+        (holes_block.inset(-DOCS_PAD),
+         "which board revisions use each hole and slot"),
+    ] + [(col.inset(-DOCS_PAD),
+          "the notes: the standoffs and fasteners, and the sources")
+         for col in note_cols]
     return sheet
 
 
@@ -631,11 +692,12 @@ def render_fitting_guide(*, drawing_no: str, version: str,
     cell_w = area.w / cols
     cell_h = area.h / rows
 
+    extents: list[Rect] = []
     for n, (name, pl) in enumerate(PLACEMENTS.items()):
         col, row = n % cols, n // cols
         cell = Rect(area.x + col * cell_w, area.y1 - (row + 1) * cell_h,
                     cell_w, cell_h)
-        _guide_view(c, cell, scale, name, pl)
+        extents.append(_guide_view(c, cell, scale, name, pl))
 
     by_version = dict(holes_by_version(spec))
     rows_t = []
@@ -652,15 +714,15 @@ def render_fitting_guide(*, drawing_no: str, version: str,
                        ", ".join(by_version[name])])
     # In the annotation column, not in a half-width cell: at a true 2.5 mm cap
     # height this table does not fit in half the drawing area.
-    block = sheet.column_block(sheet.table_height("BOARD PLACEMENT ON THE PLATE",
-                                                  len(rows_t)))
+    placement_block = sheet.column_block(
+        sheet.table_height("BOARD PLACEMENT ON THE PLATE", len(rows_t)))
     # Six columns, not seven.  The board revisions each group covers are on
     # that group's own view a few centimetres away; carrying them here as well
     # cost 36 mm of a 162 mm column, and the table then overflowed and drew its
     # own headings through each other.  Headings are abbreviated for the same
     # reason: "PLATE PMODS" and "dX mm" were each wider than anything beneath
     # them, so the heading, not the data, was setting the column width.
-    sheet.table(block, "BOARD PLACEMENT ON THE PLATE",
+    sheet.table(placement_block, "BOARD PLACEMENT ON THE PLATE",
                 ["BOARD", "SHUTTLES", "dX", "dY", "PMODS", "HOLES USED"],
                 rows_t,
                 ["start", "start", "end", "end", "middle", "start"])
@@ -668,9 +730,9 @@ def render_fitting_guide(*, drawing_no: str, version: str,
     rows_u = [[name, f"{USB_C[name][0]:.2f} to {USB_C[name][2]:.2f}",
                f"{USB_C[name][1]:.2f} to {USB_C[name][3]:.2f}"]
               for name in PLACEMENTS]
-    block = sheet.column_block(
+    usb_block = sheet.column_block(
         sheet.table_height("USB-C CONNECTOR POSITION ON THE PLATE", len(rows_u)))
-    sheet.table(block, "USB-C CONNECTOR POSITION ON THE PLATE",
+    sheet.table(usb_block, "USB-C CONNECTOR POSITION ON THE PLATE",
                 ["BOARD", "X EXTENT mm", "Y EXTENT mm"], rows_u,
                 ["start", "end", "end"])
 
@@ -688,14 +750,52 @@ def render_fitting_guide(*, drawing_no: str, version: str,
         "own frame to get a plate coordinate.",
     ]
     spill = notes_spill_needed(sheet, notes, [])
-    draw_legend(sheet, GUIDE_LEGEND)
-    _place_notes_and_sources(sheet, notes, [], spill=spill)
+    legend = draw_legend(sheet, GUIDE_LEGEND)
+    note_cols = _place_notes_and_sources(sheet, notes, [], spill=spill)
     sheet.draw_title_block()
+
+    # What the docs show of this sheet, for a builder fitting a demo board:
+    # which way up it sits on the plate and which holes it takes.  The views
+    # come first because "where does my board go" is the builder's question;
+    # the guide's own order is kept for the rest.  Three views across is 212
+    # mm of drawing, and a picture that wide prints its 2.5 mm capitals at
+    # 2.1 mm on a 180 mm page, so the views go two to a panel, in the sheet's
+    # own rows: DB mpw with DB 4+, DB 06+ alone, and DB ETR v3.2 with v3.3.
+    # Then the legend, since the red holes, grey holes and the USB-C fill are
+    # what read one board from the next; the placement table (dX, dY, which
+    # Pmod positions, which holes); the USB-C extents; and the notes.  Left
+    # out is the sheet's frame, which is furniture.  Each view's panel is its
+    # own extent as _guide_view drew it, the plate and its captions, from the
+    # layout just drawn, and tools/docs_images.py refuses a panel edge that
+    # cuts through anything drawn.
+    def together(*rects: Rect) -> Rect:
+        x0 = min(r.x for r in rects)
+        y0 = min(r.y for r in rects)
+        x1 = max(r.x1 for r in rects)
+        y1 = max(r.y1 for r in rects)
+        return Rect(x0, y0, x1 - x0, y1 - y0)
+
+    sheet.docs_panels = [
+        (together(extents[0], extents[1]).inset(-DOCS_PAD),
+         "DB mpw and DB 4+ on the plate: holes used, board outline, USB-C"),
+        (extents[2].inset(-DOCS_PAD), "DB 06+ on the plate"),
+        (together(extents[3], extents[4]).inset(-DOCS_PAD),
+         "DB ETR v3.2 and v3.3 on the plate"),
+        (legend.inset(-DOCS_PAD), "the legend"),
+        (placement_block.inset(-DOCS_PAD),
+         "where each board sits and which holes it uses"),
+        (usb_block.inset(-DOCS_PAD), "where each board's USB-C lands"),
+    ] + [(Rect(col.x, sheet.notes_floor[n], col.w,
+               col.y1 - sheet.notes_floor[n]).inset(-DOCS_PAD),
+          "the notes, as far down as their text goes")
+         for n, col in enumerate(note_cols) if n in sheet.notes_floor]
     return sheet
 
 
 def _guide_view(c: Canvas, cell: Rect, scale: float, name: str,
-                pl: dict) -> None:
+                pl: dict) -> Rect:
+    """Draw one board revision on the plate; returns the paper it took: the
+    plate and the widest of its three captions, down to the last."""
     spec = PLATE
     o = spec.outline
     view = View(cell, 0, 0, o.width, o.height, scale, "1:2",
@@ -786,3 +886,15 @@ def _guide_view(c: Canvas, cell: Rect, scale: float, name: str,
         c.text(cell.cx, view.y(0) - drop, text, size=style.T_LABEL,
                anchor="middle", bold=bold, colour=colour,
                face="sans" if bold else "condensed")
+
+    half = max(style.text_width(t, style.T_LABEL, bold=b)
+               for t, _, b, _ in captions) / 2
+    # The outline's corners are arcs, which the docs' cut check bounds by
+    # their radius past their end points, so the plate's sides are that far
+    # out.
+    reach = view.d(o.corner_radius)
+    left = min(view.x(0) - reach, cell.cx - half)
+    right = max(view.x(o.width) + reach, cell.cx + half)
+    bottom = view.y(0) - captions[-1][1] - style.descender(style.T_LABEL)
+    return Rect(left, bottom, right - left,
+                view.y(o.height) + reach - bottom)

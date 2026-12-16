@@ -21,18 +21,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from accessories.parts import GENERIC_POE, PMOD_HAT, WAVESHARE_POE  # noqa: E402
+from accessories.parts import (GENERIC_POE, PMOD_HAT,  # noqa: E402
+                               POE_M2_HAT_WITH_ACORN, WAVESHARE_POE)
 from accessories.raspmod import RASPMOD                       # noqa: E402
 from accessories.raspmod_direct import RASPMOD_DIRECT         # noqa: E402
 from tinytapeout.mounting_plate.plate import PLATE                              # noqa: E402
 from fpga.boards import BOARDS as FPGA                        # noqa: E402
+from fpga.light_pipe.adapter import ADAPTER as LIGHT_PIPE     # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI                 # noqa: E402
 from raspberry_pi_camera.boards import BOARDS as RPICAM       # noqa: E402
 from raspberry_pi_camera.optics import subjects as RPICAM_SUBJECTS  # noqa: E402
 from tinytapeout.boards import BOARDS as TT                   # noqa: E402
 from tools.drafting import rpi_compare_sheet              # noqa: E402
-from tools.generate_diagrams import (FPGA_ORDER, LENS_SUBTITLE,  # noqa: E402
-                                     LENS_TITLE, RPICAM_ORDER,
+from tools.generate_diagrams import (ACC_M2_HAT_SUBTITLE,  # noqa: E402
+                                     ACC_M2_HAT_TITLE, FPGA_ORDER,
+                                     LENS_SUBTITLE, LENS_TITLE, RPICAM_ORDER,
                                      RPICAM_POSITION_ORDER, RPI_ORDER,
                                      RPI_OTHERS, holder_title, position_stem,
                                      tt_sheets)
@@ -109,6 +112,9 @@ def groups() -> list[tuple[str, str, int, list[tuple[str, str, str, str]]]]:
         ("FPGA development boards", "fpga", COLUMNS,
          named("fpga", [(slug(k), FPGA[k].title, FPGA[k].subtitle)
                         for k in FPGA_ORDER])),
+        ("Arty A7 Ethernet light pipe", "light-pipe", COLUMNS,
+         named("light-pipe", [(LIGHT_PIPE.key, LIGHT_PIPE.title,
+                               LIGHT_PIPE.subtitle)])),
         ("Accessories", "accessories", COLUMNS,
          named("accessories",
                [(PMOD_HAT_STEM, PMOD_HAT.title, PMOD_HAT.subtitle),
@@ -119,7 +125,9 @@ def groups() -> list[tuple[str, str, int, list[tuple[str, str, str, str]]]]:
                 (acc_stem(RASPMOD.key), RASPMOD.title, RASPMOD.subtitle),
                 (acc_stem(RASPMOD_DIRECT.key), RASPMOD_DIRECT.title,
                  RASPMOD_DIRECT.subtitle),
-                (FIT_DRMOD_STEM, FIT_TITLE, FIT_SUBTITLE)])),
+                (FIT_DRMOD_STEM, FIT_TITLE, FIT_SUBTITLE),
+                (acc_stem(POE_M2_HAT_WITH_ACORN.key), ACC_M2_HAT_TITLE,
+                 ACC_M2_HAT_SUBTITLE)])),
         ("Mounting plate", "mounting-plate", 2,
          named("mounting-plate",
                [(PLATE_STEM, PLATE.title, PLATE.subtitle),
@@ -205,6 +213,7 @@ FAMILY_READMES = {
     "raspberry-pi": ROOT / "raspberry_pi" / "README.md",
     "raspberry-pi-camera": ROOT / "raspberry_pi_camera" / "README.md",
     "fpga": ROOT / "fpga" / "README.md",
+    "light-pipe": ROOT / "fpga" / "light_pipe" / "README.md",
     "accessories": ROOT / "accessories" / "README.md",
     "mounting-plate": ROOT / "tinytapeout" / "mounting_plate" / "README.md",
     "camera-holder": ROOT / "tinytapeout" / "camera_holder" / "README.md",

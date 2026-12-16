@@ -132,11 +132,21 @@ checker that measures the finished PDFs rather than trusting them.
 - [x] Ultra96-V2 from Avnet's Altium "Mechanical and Drill" plot, scale
       recovered from the outline and checked against the 96Boards CE
       specification; no Pmod, no Ethernet
+- [x] Zybo Z7 from the same drawing pair as the Arty A7, with Digilent's STEP
+      assembly naming which of the plot's outlines is which
 - [x] `fpga-sheets.pdf`, every FPGA sheet bound into one document
 - [ ] PYNQ-Z2 LED positions, by photogrammetry from TUL's product photo if
       no vector source turns up
-- [ ] Check the Pmod HAT Adapter's pin 1 corner against the adapter's
-      silkscreen; `accessories/parts.py` has it opposite the Pmod convention
+- [x] `dims.ordinate_reach` and `_view_margins`: a view whose ordinate chain
+      staggers a label into a second lane is given the room out of the height
+      the sheet has spare, instead of a flat 30 mm on the chain's edge. Only
+      a sheet the centring leaves short moves: the Zybo Z7, short by 9.17 mm,
+      and the Cynthion, short by 3.33; no other sheet changes
+- [x] Check the Pmod HAT Adapter's pin 1 corner against the adapter's
+      silkscreen: `accessories/parts.py` had pin 12's place. Pin 1 is the
+      square pad Digilent's photographs show, in the row further from the
+      edge and at the end away from 3V3 and GND, and an import-time check
+      holds the figures to that (issue #50)
 - [ ] Cynthion's three side buttons and its two SWD connectors are not drawn.
       The buttons reach 2.50 mm past the left and right edges and a case
       needs holes for them, which is in the notes and the envelope figure but
@@ -290,14 +300,52 @@ checker that measures the finished PDFs rather than trusting them.
       and 41.41 come back out of the declared 3.60 mm and 2592 x 1944 to four
       thousandths of a degree, and only against the active pixel array
 - [x] A sheet per subject, each named for what it is over:
-      `RPICAM-OVER-PLATE` and `RPICAM-OVER-ARTY`
-- [x] Two frames per subject, whole subject and indicators, each the smallest
-      4:3 rectangle holding its target plus 5.00 mm all round, with the camera
-      height for both lenses and the focus verdict against the published near
-      limit
+      `RPICAM-OVER-PLATE`, `RPICAM-OVER-ARTY`, and `RPICAM-OVER-ACORN` for
+      an Acorn CLE-215+ in a Waveshare PoE M.2 HAT+ (B) on a Pi 5
+- [x] Two frames per subject, whole subject and indicators, and one on the
+      Acorn's, its LEDs: each the smallest 4:3 rectangle holding its target
+      plus 5.00 mm all round, with the camera height for both lenses and the
+      focus verdict against the published near limit
+- [x] `RPICAM-OVER-ACORN` reworked for one module, the v1.3 with its stock
+      lens, and lens-face heights: F 60.0 above the card, H1 = S + 60.0
+      above the mounting plate, H2 = 60.0 - T clear of the highest point;
+      the 120 degree lens and the other modules are off that sheet
+- [x] Tim Ansell's report of 3 October 2026 recorded on the sheet and in the
+      README: the autofocus camera about 10 cm above the Acorn's LEDs, in
+      focus, wanting a crop -- of 3.97, DERIVED, the LED column 386 pixels
+- [x] The same rework for `RPICAM-OVER-PLATE` (7 October 2026): the v1.3
+      alone, refocused, H1 = S + F, H2 = F - T and F per frame -- frame A
+      152.4, 142.8 - T and 142.8, frame B 113.3, 103.7 - T and 103.7 --
+      with S the plate's own 9.60 +/-0.04; the 120 degree lens and the
+      other modules' in-focus table are off the sheet
+- [x] The same rework for `RPICAM-OVER-ARTY` (7 October 2026): the v1.3
+      alone, refocused, frame A the whole board -- F 131.9, H1 S + 131.9,
+      H2 131.9 - T -- and frame B the LEDs, F 60.0 from the close limit;
+      S, what the Arty stands on to its top face, and T both MEASURE, the
+      A7 drawing giving no height. Digilent's Arty Rev C 3D model's figures
+      are quoted beside them, read back by `arty_revc.py`, and nothing set
+      from them
+- [ ] The same rework for `RPICAM-LENS`
+- [ ] MEASURE S and T on an Arty A7: S from what it stands on, under its
+      rubber feet, to its top face; T from its top face to the top of its
+      tallest part, and which part. Into `arty_stack_s()` and
+      `arty_stack_t()` in `raspberry_pi_camera/optics.py`, with tolerance
+      and source, and `RPICAM-OVER-ARTY` prints H1 and H2. The Rev C model
+      gives 5.20 and 14.80 (J9's shield), not the A7's: a check, not a figure.
+      A T over 13.6 mm anywhere but where J9 stands (20.9) wants the camera
+      higher
+- [ ] `camera_sheet.py`'s path for a sheet without `face`, drawing both
+      lenses and the in-focus table, now draws no sheet: every position
+      sheet gives lens-face heights. Remove it, or keep it for a sheet that
+      wants it
+- [ ] MEASURE T on the plate: a demo board's top face to the top of its
+      tallest part, on each revision in use, and which part that is. Into
+      `plate_stack_t()` in `raspberry_pi_camera/optics.py`, with its
+      tolerance and source, and `RPICAM-OVER-PLATE` prints H2 as a figure.
+      Over 13.6 mm, frame A's headroom, the camera goes higher
 - [x] Z measured from the plane the frame's target lies in, not the subject's
       own top face: the demo boards' indicators are on a board standing on
-      standoffs above the plate
+      standoffs above the plate, and the Acorn is a card seated above a Pi
 - [x] `raspberry_pi_camera/verify_optics.py`: the quotes, the model, and
       every frame against its target and its height
 - [x] The 120 degree lens's field of view: the B006604's own page gives the
@@ -305,22 +353,31 @@ checker that measures the finished PDFs rather than trusting them.
       catalogue's 96 x 72 for the same camera without its IR filter -- the
       diagonal split equidistantly, which Commonlands reproduce from a real
       fisheye -- is used
-- [x] A focus range for the autofocus version: the B0176 is "80mm to
-      infinity" on UCTRONICS, its predecessor the B0121 "4 cm"; the sheets
-      hold to the 80, and give its height and whether each height is in range
+- [x] The autofocus module used here is its own lens record: the "AF-65
+      Degrees" variant of an AliExpress listing, a v1.3 clone board, not the
+      Arducam B0176 the sheets used to take it for. The B0176's "80mm to
+      infinity" stays only as a comparison, marked as a different module
+- [x] Focus per variant: the v1.3 as sold, unscrewed by hand (6 cm, a forum
+      user's measurement), focused by hand (Arducam's B0031, "less than an
+      inch") and motorised, each with the lowest height that both frames and
+      focuses, the higher of its close limit and Z + f
 - [x] Lens distortion, bounded rather than guessed: coverage of a plane is
       2 Z tan(A/2) whatever the projection, the frame's corners are inside a
       barrel-distorted picture, and the margin is checked to absorb the
       equisolid split and YXF's lens at every height
-- [x] Both lenses drawn on every position sheet, each with its camera at its
+- [x] Both lenses drawn on the plate's and the Arty's position sheet, each with its camera at its
       own height, and `RPICAM-LENS` for every lens figure, declared and
       derived, and the depth of field
 - [ ] The B006604's real projection. Nobody publishes its lens's focal
       length, F number or distortion; 2.17 mm is derived from its diagonal
       and F2.4 is YXF's for a lens of the same angle. A photograph of a
       ruler at a known height would settle H and V to a tenth of a degree
-- [ ] The autofocus lens's F number, which the depth of field figures
-      ASSUME is the stock lens's F2.9
+- [ ] The autofocus module's close limit. Its listing publishes none, and
+      the rpi-hwid focus sweep recorded no object distances: a ruler or a
+      target at measured heights under it, swept through its focus codes,
+      would give one, and with it the module's height in focus
+- [ ] The autofocus module's focal length and F number, which the sheets
+      ASSUME are the stock lens's 3.60 mm and F2.9
 - [x] A standoff height for the Tiny Tapeout plate: 8 mm, in
       `tinytapeout/mounting_plate/plate.py`, no shorter than Tiny Tapeout's
       own printed base stands the board, and `RPICAM-OVER-PLATE` adds it
@@ -339,11 +396,30 @@ checker that measures the finished PDFs rather than trusting them.
       of this one. Its note cites the light pipe that brings those LEDs up
       from `fpga/light_pipe/adapter.py`, so it waits for the light pipe
       branch (issue #8, PR #29) to be on its base, then re-renders
-- [ ] `RPICAM-OVER-ACORN`, an Acorn CLE-215+ in a PoE M.2 HAT+ on a Pi 5, is
-      parked on the branch `issue-7-camera-over-acorn`, one source commit on
-      top of this one. It takes the card and where it sits from
-      `accessories/parts.py`, so it waits for the M.2 HAT branch (issue #6,
-      PR #25) to be on its base, then re-renders
+- [x] The Acorn taken from `accessories/parts.py` rather than restated: the
+      card feature, its seated position and its LEDs are that module's, which
+      `ACC-HAT-M2POE` is drawn from too, so the card is one rectangle in one
+      place
+- [x] `RPICAM-OVER-ACORN` frames the Acorn's LEDs alone, A1 to A4 and PWR
+      at the card's far end, with the camera over them: measured off SQRL's
+      own product photograph by `accessories/measure_acorn_leds.py`, to
+      +/-1.0 mm
+- [ ] MEASURE S on the rig: the mounting plate's face, the base of the
+      standoffs under the Pi 5, to the Acorn card's top face. Not published
+      and, the hardware's owners say, not measured. Put it in
+      `ACORN_STACK_S` in `accessories/parts.py` with its tolerance and
+      source, and `RPICAM-OVER-ACORN` prints H1 as a figure
+- [ ] MEASURE T on the rig: the card's top face to the highest point of the
+      assembly, and note which part that is, the heatsink's blower or a part
+      of the HAT. Into `ACORN_STACK_T`, and the sheet prints the clearance H2
+- [ ] Measure the lens-to-LED distance on the reference Acorn, which is
+      "about 10 cm" by eye, and how the camera is held
+- [ ] The Acorn's LEDs measured on a card in hand, which would take the
+      +/-1.0 mm off them: the photograph's own scale checks come out up to
+      7 % short of the specification
+- [ ] The v1.3's close limit with its lens unscrewed is one forum user's
+      "about 6 cm"; raspi.tv's page gives none. Unscrew one over a ruler and
+      measure it: F on `RPICAM-OVER-ACORN` is that figure
 
 ## A camera holder on the TT plate  -- DONE, unprinted
 - [x] `tinytapeout/camera_holder/holder.py`: a portal of two window-shaped
@@ -369,12 +445,153 @@ checker that measures the finished PDFs rather than trusting them.
 - [x] A holder per lens: `TT-MP-CAM65` and `TT-MP-CAM120`, the lens face at
       150.00 and 83.00, sharing the beam and the carrier; `verify.py` makes
       every check of each and checks the two share those parts
+- [x] Re-derive `TT-MP-CAM65` from `RPICAM-OVER-PLATE`'s H1 for frame A,
+      152.37 with the lens refocused to F, against its 150.00, which was
+      set from the lens as sold: 2.37 over its 1.00 mm print allowance.
+      Decided, Tim Ansell, 7 October 2026 (question mech-1, "Accept the
+      smaller margin"): the holder stays at 150.00. Refocused there the
+      picture is 0.89 mm short of frame A each side along Y and 1.18 along
+      X. Tim was shown 3.82 mm (X) and 4.11 mm (Y) of the 5.00 mm margin,
+      which is 5.00 less the shortfall, a lower bound. The boards in fact
+      keep 8.08 mm of the frame's own 9.26 mm margin along X (frame A is
+      made 4:3, so it is wider than the boards plus 5.00) and 4.11 of 5.00
+      along Y. The sheet's KEPT LOW note prints those, from
+      `Holder.boards_keep()`, and `verify.py` works them again from the
+      boards' envelopes and fails if they drift
+- [x] `TT-MP-CAM120`'s FOR note named `RPICAM-OVER-PLATE` for its height,
+      which that sheet no longer draws: it now says the height is worked on
+      the sheet, `optics.place()` of frame A and the 120 lens
 - [ ] A 120 degree OV5647 on a board this carrier takes. `TT-MP-CAM120`
       carries a v1.3's board with the wide lens ASSUMED 5.20 mm proud of it,
       and has 1.00 mm to spare; a taller lens, any M12 fisheye, drops the
       face further than that and cuts the boards' edges off. Either a
       carrier for the B006604, a Pi Zero spy camera, from a measured drawing
       of it, or bosses cut to a measured lens
+
+## An Acorn in a PoE M.2 HAT on a Pi 5  -- DONE
+- [x] Identify the card: SQRL Acorn CLE-215+, M.2 2280 M-key, which is what
+      "Acorn" means at fpgas.online
+- [x] Identify the HAT: Waveshare PoE M.2 HAT+ **(B)**, the only one of their
+      three that takes a 2280 card
+- [x] Waveshare's dimension drawing transcribed as declared figures, and the
+      M.2 socket and standoffs recovered from it by photogrammetry, checked
+      three ways to 0.12 mm and a fourth, the board's corner, to 0.23
+- [x] Card outline from the PCI Express M.2 Specification's Type 2280, with
+      SQRL's own extra millimetre of width
+- [x] `overlay_detail`: an overlay's holes and bodies drawn in phantom, in
+      the view frame, the ordinate chain, the envelope note and their own
+      tables; off by default, so no existing sheet moves
+- [x] `ACC-HAT-M2POE`, the assembly sheet: the Pi 5 drawn, the HAT and
+      the card phantom
+- [ ] Heights. Nothing published gives the HAT's stack-up or the CLE-215+'s
+      heatsink, so the sheet is plan only and claims no Z at all. A measured
+      part would settle both; `ACORN_STACK_S` and `ACORN_STACK_T` in
+      `parts.py` are where the two a camera needs go
+- [ ] Check the derived socket footprint against a real board: it is the one
+      figure here quoted at +/-1 mm rather than +/-0.2
+
+## Pictures for the docs site  -- DONE for RPICAM-OVER-ACORN, RPICAM-OVER-PLATE, RPICAM-OVER-ARTY, TT-MP-PLATE and TT-MP-FIT
+- [x] `tools/docs_images.py`: each listed sheet's views and whole sheet,
+      light and dark, transparent, SVG and PNG, under `output/docs/`
+- [x] `tools/docs_palette.py`: every colour's dark-ground value and its
+      reason, held to WCAG 7:1 for text on the dark ground (4.5:1 on its
+      fills) and 3:1 for lines; an unmapped colour, an opacity or an
+      unknown attribute stops the build
+- [x] `tools/check_docs_images.py`: the committed pictures are what the
+      committed sheet makes
+- [x] `RPICAM-OVER-ACORN` pictured: its elevations and plan, heights table
+      and legend
+- [x] `TT-MP-PLATE` pictured (7 October 2026): the plan, legend, hole
+      table and notes, for a builder fitting a board. Whole-sheet pictures
+      PNG only, `SHEET_PNG_ONLY`
+- [x] `TT-MP-FIT` pictured (7 October 2026): the board revisions on the
+      plate, two to a panel, and the legend, as `-views-a`; the placement
+      and USB-C tables and the notes as `-views-b` (`VIEW_GROUPS`, since
+      one SVG of them is over the 400-line hook). Whole-sheet pictures PNG
+      only
+- [x] `TT-MP-FIT` pictured a third way (7 October 2026): `-v3`, the DB ETR
+      v3.2 and v3.3 view and the legend, for the fitting step that needs
+      only the version 3 boards (`EXTRA_VIEWS`, panels chosen by label)
+- [ ] The plate's and the fitting guide's whole-sheet SVGs are over the
+      commit-size hook's 400 lines: question mech-01 to Tim is open. When
+      answered, drop them from `SHEET_PNG_ONLY` and commit the SVGs
+- [ ] The next sheets: give the renderer `docs_panels` and add the SVG to
+      `DOCS_SHEETS`
+- [x] `RPICAM-OVER-PLATE` pictured (7 October 2026): the elevations, plan,
+      first notes, heights and frames tables and legend as `-views-a`; the
+      notes that run on and the sources as `-views-b`. Whole-sheet pictures
+      PNG only
+- [x] `RPICAM-OVER-ARTY` pictured (7 October 2026), as the plate's camera
+      sheet: `-views-a` and `-views-b`, whole-sheet pictures PNG only. Its
+      frames' coincident-edge leader was phantom grey, under text contrast
+      on white too; it is now the leaders' blue
+- [x] The views print at A4 width (180 mm) with the smallest text at
+      2.71 mm: the notes beside the plan are a panel of their own, so the
+      widest panel is the 164 mm heights table and legend
+
+## Where pin 1 is, for the docs site  -- DONE, 7 October 2026
+- [x] `tinytapeout/pmod_pin1/`: the demo board v3.2's Pmod sockets from
+      above, pin 1 and the corner mark beside pin 6 marked, read out of the
+      rev 3.2 board file at `tt-demo-pcb` 0277545 by its own extractor,
+      which checks every claim the picture makes
+- [x] The Pmod HAT Adapter's ports, HAT's own way up, pin 1 and the
+      3V3/GND end as Digilent's photographs show them
+- [x] `tools/docs_images.py` writes pictures of no sheet, `PICTURE_MODULES`,
+      held to the 2.5 mm floor at 180 mm wide and to no text overprinting;
+      `check_docs_images.py` holds the committed files to what their module
+      draws
+- [x] `accessories/parts.py` gives the Pmod HAT's ports `pin1_x`, `pin1_y`
+      at the wrong end and in the wrong row: by Digilent's top view and the
+      Rev. B manual's photograph, pin 1 (the square pad, printed 1) is in
+      the row further from the edge, at the bottom end of JA and JB and the
+      barrel jack end of JC, and `parts.py` puts it where pin 12 is.
+      `ACC-HAT-PMOD`'s and the Raspberry Pi sheets' Pmod tables print those
+      figures. Fixing it changes those sheets, so it is its own pull request
+      (fpgas.online-mechanical issue #50,
+      https://github.com/fpgas-online/fpgas.online-mechanical/issues/50).
+      Fixed: the figures are the square pad's, and `hat.py` stops if its
+      pin 1 is not where `parts.py` puts it
+
+## Arty A7 Ethernet light pipe (issue #8)  -- DONE, unprinted
+- [x] Name the jack from Digilent's schematic: `J9`, Bel `08B0-1X1T-36-F`
+- [x] Measure its LED windows, plug aperture, latch keyway and EMI springs
+      off Bel's own drawing, scale recovered per axis from the figures it
+      dimensions
+- [x] Cross-check the two drawings against each other: Digilent's board-lock
+      pads are 16.104 mm apart, Bel's are 16.13
+- [x] Bore the part for a catalogue light pipe, Bivar `PLP2-4MM`, to Bivar's
+      own mounting hole and panel thickness
+- [x] `fpga/light_pipe/verify.py`: checks over the cable, the light path
+      and the fit, and the figures it reports rather than claims
+- [x] `FPGA-LP-ARTY`, three views at 5:1, bound into
+      `fpga-sheets.pdf`
+- [x] STEP solid, `fpga/light_pipe/output/arty-ethernet-light-pipe.step`
+- [x] Act on the review: the 7.75 reading, the proud LED window, the skirt
+      clearance against the grip, the section's hatch angle, the tautologies
+      in verify.py, and `make clean`
+- [x] Act on the review of PR 29: the plan turned to first angle and the
+      A-A cutting plane marked across, on the plan; the section's heights
+      off the skirt and the jack's phantom edge (the check that would have
+      caught them, `check_sheets.py` reading shapes as well as lines, is
+      its own branch, `sheets-text-over-outlines`, with the other sheets
+      it finds); Bivar's figures read out of the PDF and Bel's typed ones named; the
+      fitting order on the sheet and in the README
+- [ ] Print one and try it. Two things are calculated and neither has been
+      put on a real jack: the retention, which is 0.33 mm of deflection in
+      the jack's own EMI spring at minimum material and nothing else, and the
+      bore, which is a printed hole holding a press fit
+- [ ] Decide whether 0.33 mm of spring deflection is enough grip in practice.
+      It is what the two tolerances leave after the shield is cleared by
+      0.31; if it turns out not to be, the answer is a barb on the skirt or
+      a screw into the roof, not a smaller clearance
+- [ ] Measure a snagless patch cord's boot against the cheeks. The sheet says
+      a boot standing proud of the plug's own top face within 7 mm of the
+      jack will foul them; that 7 mm is the part's own geometry, and no
+      published boot drawing was found to check it against
+- [ ] Say which LED is link and which is speed. Bel's schematic gives LED1 as
+      yellow on pins 7/8 and LED2 as a bi-colour green/orange on 9/10;
+      Digilent's sheet 8 drives two of those four pins through 274 ohm
+      resistors, and which is which was not read off the schematic
 
 ## The direct Raspmod, and a base plate for each board it joins to a Pi
 - [x] `ACC-HAT-DRMOD`: Pat Deegan's board forked, the 2x20 box header

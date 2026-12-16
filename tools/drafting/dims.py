@@ -67,12 +67,23 @@ class LinearDim:
         return (x0, self.ty - desc, x0 + w, self.ty + asc)
 
 
+def value_reach(size: float = style.T_DIM) -> float:
+    """How far a dimension's value reaches off its own line, ink to ink.
+
+    The gap, then the descender, then the capital: a horizontal value sits
+    above its line with its descender towards it, and a vertical one is the
+    same text turned, so the same sum holds for both.
+    """
+    return style.DIM_TEXT_GAP + style.descender(size) + style.text_height(size)
+
+
 def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
                     offset: float, *, horizontal: bool | None = None,
                     text: str | None = None, places: int = 2,
                     value: float | None = None, size: float = style.T_DIM,
                     text_offset: float = 0.0,
-                    text_side: str | None = None) -> LinearDim:
+                    text_side: str | None = None,
+                    text_at: float | None = None) -> LinearDim:
     """Where :func:`linear` would put everything, without drawing any of it.
 
     :func:`linear` places its own line, arrows and value from this and nothing
@@ -101,7 +112,14 @@ def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
     # outside the extension lines, and only the caller knows which side is
     # free: in a stack of dimensions one side is the next dimension's.
     along, anchor = (lo + hi) / 2, "middle"
-    if not inside and text_side:
+    if text_at is not None:
+        # The caller's own place along the line, for a value whose middle
+        # lands on something drawn there, such as a datum marker.
+        if not (inside and lo < text_at < hi):
+            raise ValueError(f"text_at {text_at} is not between the arrows "
+                             f"of a dimension from {lo} to {hi}")
+        along = text_at
+    elif not inside and text_side:
         along, anchor = ((lo - stub, "end") if text_side == "low"
                          else (hi + stub, "start"))
 
@@ -111,10 +129,14 @@ def linear_geometry(p1: tuple[float, float], p2: tuple[float, float],
         below = style.DIM_TEXT_GAP + style.descender(size)
         return LinearDim(True, line, lo, hi, inside, label, size,
                          along, line + below + text_offset, anchor, 0.0)
-    # Turned on its side and centred, so half the character height sticks out
-    # towards the dimension line and has to be cleared as well.
-    aside = (style.DIM_TEXT_GAP + style.text_height(size) / 2
-             + style.descender(size) / 2)
+    # Turned on its side, reading from the right, with its baseline at the
+    # point given: the descender is towards the line and the capitals away
+    # from it, exactly as for a horizontal value.  This used to be worked out
+    # as if the text were centred on that point, which put the ink half a
+    # capital further out than anything that reserved paper for it allowed:
+    # on FPGA-ULX3S the overall height's value then lay 0.15 mm, not 1.0,
+    # off the connector it was moved out to clear.
+    aside = style.DIM_TEXT_GAP + style.descender(size)
     return LinearDim(False, line, lo, hi, inside, label, size,
                      line - aside - text_offset, along, anchor, 90.0)
 
@@ -125,7 +147,8 @@ def linear(c: Canvas, p1: tuple[float, float], p2: tuple[float, float],
            colour: str = style.C_DIM, size: float = style.T_DIM,
            extension: bool = True,
            text_offset: float = 0.0, ext_start: float | None = None,
-           text_side: str | None = None) -> LinearDim:
+           text_side: str | None = None,
+           text_at: float | None = None) -> LinearDim:
     """Dimension between two sheet points, offset perpendicular to their span.
 
     *offset* is signed: positive puts the dimension line above a horizontal
@@ -141,10 +164,14 @@ def linear(c: Canvas, p1: tuple[float, float], p2: tuple[float, float],
     span is written beyond: "low" past the left or bottom end, "high" past the
     right or top.  See :func:`linear_geometry`, which decides all of that and
     is returned, so a caller can reserve the paper the value lands on.
+
+    *text_at* puts the value's middle at that point along the line instead of
+    at the span's middle; the value has to fit between the arrows.
     """
     g = linear_geometry(p1, p2, offset, horizontal=horizontal, text=text,
                         places=places, value=value, size=size,
-                        text_offset=text_offset, text_side=text_side)
+                        text_offset=text_offset, text_side=text_side,
+                        text_at=text_at)
     (x1, y1), (x2, y2) = p1, p2
     over = style.EXT_OVER if g.inside else 0.0
     tail = style.ARROW_LEN * 2.2
@@ -380,6 +407,74 @@ def _outside_own(pos: float, from_pos: float, out: int, horizontal: bool,
     return edge + out * style.EXT_GAP
 
 
+def _lane_plan(values, base: float, *, size: float, text_gap: float,
+               stagger: float | None, zero_label: str,
+               zero_pos: float | None, zero_from: float | None):
+    """Which lane each ordinate label goes in, and how far a lane steps.
+
+    Split out of :func:`ordinate_plan`, which places the labels for
+    :func:`ordinate_chain`, so that a sheet can ask how far the chain will
+    reach before it decides how much room to leave for it -- before there is
+    a view to plan the chain in -- and get the answer from the code that will
+    place the labels rather than from a second guess at the same arithmetic.
+
+    Two labels closer along the chain than a label is tall would overprint, so
+    the second goes to the next lane out.  A lane is a label's WIDTH further
+    out on either kind of chain: on a horizontal chain the labels are turned
+    on their side and run outward by their width; on a vertical chain they
+    read normally and again run outward by their width.  The horizontal case
+    used the height, which put ButterStick's 18.09 and 18.50 on top of each
+    other.
+    """
+    labels = [v[1] for v in values] + [zero_label]
+    widest = max((style.text_width(t, size) for t in labels), default=0.0)
+    tall = style.text_height(size) + style.descender(size)
+    if stagger is None:
+        stagger = widest + text_gap + 1.6
+    need = tall + 1.6
+
+    # The zero ordinate marks the datum on the chain's own axis.  Using the
+    # chain's *base*, which is the perpendicular coordinate, drops it somewhere
+    # arbitrary along the chain.
+    entries = list(values)
+    if zero_pos is not None:
+        entries = [(zero_pos, zero_label,
+                    base if zero_from is None else zero_from)] + entries
+
+    lanes: list[float] = []
+    placed = []
+    for pos, label, from_pos in sorted(entries, key=lambda e: e[0]):
+        lane = 0
+        while lane < len(lanes) and pos - lanes[lane] < need:
+            lane += 1
+        if lane == len(lanes):
+            lanes.append(pos)
+        else:
+            lanes[lane] = pos
+        placed.append((pos, label, from_pos, lane))
+    return stagger, placed
+
+
+def ordinate_reach(values, base: float = 0.0, *, size: float = style.T_DIM,
+                   text_gap: float = 2.0, stagger: float | None = None,
+                   zero_label: str = "0", zero_pos: float | None = None,
+                   zero_from: float | None = None) -> float:
+    """How far outward :func:`ordinate_chain` reaches from its own line.
+
+    The chain's line sits a fixed distance from the view; what varies is how
+    many lanes its labels need and how long the outermost one is, and that is
+    what decides how much paper the view has to leave beyond it.  Nothing is
+    drawn: the lane assignment is the one the chain will use, so a sheet
+    planned against this figure and the chain drawn on it cannot disagree
+    about where the last label ends.
+    """
+    stagger, placed = _lane_plan(values, base, size=size, text_gap=text_gap,
+                                 stagger=stagger, zero_label=zero_label,
+                                 zero_pos=zero_pos, zero_from=zero_from)
+    return max((lane * stagger + text_gap + style.text_width(label, size)
+                for _, label, _, lane in placed), default=0.0)
+
+
 def ordinate_chain(c: Canvas, values, base: float, line_pos: float, *,
                    horizontal: bool, colour: str = style.C_DIM,
                    size: float = style.T_DIM, text_gap: float = 2.0,
@@ -442,40 +537,10 @@ def ordinate_plan(values, base: float, line_pos: float, *, horizontal: bool,
     the same sums: see "Reserve, then draw" in the README.
     """
     out = 1 if line_pos > base else -1
-
-    # Two labels closer along the chain than a label is tall would overprint,
-    # so the second goes to the next lane out.  A lane is a label's WIDTH
-    # further out on either kind of chain: on a horizontal chain the labels
-    # are turned on their side and run outward by their width; on a vertical
-    # chain they read normally and again run outward by their width.  The
-    # horizontal case used the height, which put ButterStick's 18.09 and
-    # 18.50 on top of each other.
-    labels = [v[1] for v in values] + [zero_label]
-    widest = max((style.text_width(t, size) for t in labels), default=0.0)
+    stagger, placed = _lane_plan(values, base, size=size, text_gap=text_gap,
+                                 stagger=stagger, zero_label=zero_label,
+                                 zero_pos=zero_pos, zero_from=zero_from)
     tall = style.text_height(size) + style.descender(size)
-    if stagger is None:
-        stagger = widest + text_gap + 1.6
-    need = tall + 1.6
-
-    # The zero ordinate marks the datum on the chain's own axis.  Using the
-    # chain's *base*, which is the perpendicular coordinate, drops it somewhere
-    # arbitrary along the chain.
-    entries = list(values)
-    if zero_pos is not None:
-        entries = [(zero_pos, zero_label,
-                    base if zero_from is None else zero_from)] + entries
-
-    lanes: list[float] = []
-    placed = []
-    for pos, label, from_pos in sorted(entries, key=lambda e: e[0]):
-        lane = 0
-        while lane < len(lanes) and pos - lanes[lane] < need:
-            lane += 1
-        if lane == len(lanes):
-            lanes.append(pos)
-        else:
-            lanes[lane] = pos
-        placed.append((pos, label, from_pos, lane))
 
     # Two passes: every label's box is known before any witness line is
     # drawn, so a line to an outer lane can break where it passes a label in

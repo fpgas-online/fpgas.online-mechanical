@@ -111,7 +111,7 @@
 <line x1="64.0785" y1="134.483" x2="64.0785" y2="110.099" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="64.0785,134.483 64.9785,131.483 63.1785,131.483" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="64.0785,110.099 63.1785,113.099 64.9785,113.099" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="61.5238" y="122.291" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 61.5238 122.291)">24.38</text>
+<text x="62.3692" y="122.291" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 62.3692 122.291)">24.38</text>
 <line x1="197.3915" y1="146.133" x2="197.3915" y2="95.749" stroke="#a00000" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="3.2,1.2,0.6,1.2"/>
 <line x1="197.3915" y1="100.949" x2="197.3915" y2="99.749" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <line x1="207.6785" y1="100.949" x2="207.6785" y2="99.749" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
@@ -149,7 +149,7 @@
 <line x1="219.6785" y1="151.2" x2="219.6785" y2="64.2" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
 <polygon points="219.6785,151.2 220.5785,148.2 218.7785,148.2" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
 <polygon points="219.6785,64.2 218.7785,67.2 220.5785,67.2" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
-<text x="217.1238" y="107.7" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 217.1238 107.7)">87.00</text>
+<text x="217.9692" y="107.7" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 217.9692 107.7)">87.00</text>
 <circle cx="70.6785" cy="151.2" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
 <path d="M 70.6785 151.2 L 72.6785 151.2 A 2.0 2.0 0 0 1 70.6785 149.2 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 70.6785 151.2 L 68.6785 151.2 A 2.0 2.0 0 0 1 70.6785 153.2 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
@@ -336,7 +336,7 @@
 <text x="244.6" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="284.25" y1="263" x2="284.25" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="285.85" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-270-gc2d9e2f</text>
+<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-802-g2a79daf</text>
 <line x1="325.5" y1="263" x2="325.5" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="327.1" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="327.1" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>

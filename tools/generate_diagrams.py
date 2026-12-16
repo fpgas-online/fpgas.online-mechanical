@@ -18,12 +18,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from accessories.parts import (ACCESSORIES, GENERIC_POE,  # noqa: E402
+from accessories.parts import (ACCESSORIES, ACORN_WIDTH,  # noqa: E402
+                               GENERIC_POE,
+                               M2_CARD_WIDTH, M2_LENGTHS,
+                               M2_STANDOFF_THREAD,
+                               POE_M2_BOSS_DIA, POE_M2_DATUM_X,
+                               POE_M2_HAT_TOL, POE_M2_HAT_WIDTH,
+                               POE_M2_HAT_WITH_ACORN, POE_M2_SOCKET_TOL,
+                               POE_M2_STANDOFF_OVERHANG,
                                PMOD_HAT, PMOD_HAT_TOL, WAVESHARE_POE)
 from accessories.raspmod import RASPMOD  # noqa: E402
 from accessories.raspmod_direct import RASPMOD_DIRECT  # noqa: E402
 from fpga.boards import BOARDS as FPGA_BOARDS  # noqa: E402
 from fpga.boards import FEATURE_NUMBERS as FPGA_NUMBERS  # noqa: E402
+from fpga.light_pipe.adapter import ADAPTER as LIGHT_PIPE  # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI_BOARDS  # noqa: E402
 from raspberry_pi.boards import FEATURE_NUMBERS as RPI_NUMBERS  # noqa: E402
 from raspberry_pi.orangepi_pc import FEATURE_NUMBERS as OPI_NUMBERS  # noqa: E402
@@ -44,6 +52,7 @@ from tools.drafting.camera_sheet import render_camera_position  # noqa: E402
 from tools.drafting.enclosure_sheet import render_enclosure  # noqa: E402
 from tools.drafting.holder_sheet import render_holder  # noqa: E402
 from tools.drafting.lens_sheet import render_lenses  # noqa: E402
+from tools.drafting.lightpipe_sheet import render_light_pipe  # noqa: E402
 from tools.drafting.plate_sheet import render_fitting_guide, render_plate  # noqa: E402
 from tools.drafting import rpi_compare_sheet  # noqa: E402
 from tinytapeout.mounting_plate.plate import PLATE  # noqa: E402
@@ -84,7 +93,9 @@ RPI_BUNDLE = "raspberry-pi-sheets.pdf"
 #: that say where to put a camera once it is mounted.
 RPICAM_BUNDLE = "raspberry-pi-camera-sheets.pdf"
 
-#: And the FPGA development boards.
+#: And the FPGA development boards, with the light pipe adapter after them:
+#: it is a part for one of those boards, so a reader of the set meets the
+#: board first and the thing that clips onto it second.
 FPGA_BUNDLE = "fpga-sheets.pdf"
 
 # Reading order: what a bound copy pages through and what the README grid
@@ -110,17 +121,17 @@ RPICAM_ORDER = ["cm1", "cm2", "cm3"]
 #: family: they are about the same modules, and a reader who has just found
 #: out where the optical axis sits on the board is the reader who wants to
 #: know where to put the board.  The plate first, because it is the thing
-#: this repository is mostly about, then the Arty.  Each entry is the key of
-#: a subject in ``raspberry_pi_camera.optics``, which is the thing the camera
-#: is pointed at; ``position_stem`` says what the sheet drawn for it is
-#: called.
-RPICAM_POSITION_ORDER = ["tt-mounting-plate", "arty-a7"]
+#: this repository is mostly about, then the Arty, then the Acorn.  Each
+#: entry is the key of a subject in ``raspberry_pi_camera.optics``, which is
+#: the thing the camera is pointed at; ``position_stem`` says what the sheet
+#: drawn for it is called.
+RPICAM_POSITION_ORDER = ["tt-mounting-plate", "arty-a7", "acorn-cle-215-plus"]
 #: In the order they were asked for.  No shared frame: unlike the demo
 #: boards, which register on their Pmod hosts, and the Pis, which share an
 #: outline, these have nothing in common to hold still, so each sheet is
 #: fitted to its own board.
 FPGA_ORDER = ["arty-a7", "ulx3s", "pynq-z2", "butterstick", "icepi-zero",
-              "cynthion", "ultra96-v2"]
+              "cynthion", "ultra96-v2", "zybo-z7"]
 
 #: The pitch is dimensioned on the view; what the view cannot say is where
 #: the number comes from and that every revision shares it, which is what
@@ -163,7 +174,7 @@ def position_stem(key: str) -> str:
     ``RPICAM-OVER-ARTY``, the family prefix, the word the title shares with
     the other position sheets, and one word for the subject, as ``RPICAM-2``
     does not say camera twice either.  The widest of them,
-    ``RPICAM-OVER-PLATE``, is 36.03 mm of lettering at the ISO 3098 floor in
+    ``RPICAM-OVER-ACORN``, is 37.70 mm of lettering at the ISO 3098 floor in
     the 79.30 mm the DRAWING NO cell has.
 
     Here rather than in ``tools/layout.py``, which holds the stems that notes
@@ -204,6 +215,54 @@ def other_notes(spec) -> tuple[str, ...]:
         "underside is not established: no heights are measured.",
         RPI_NOTES[1],
     )
+
+
+#: The M.2 HAT assembly sheet's own title and subtitle.  Named here rather
+#: than written into the render call because the README grid has to print the
+#: same words, and a sheet whose caption and title block disagree is exactly
+#: the drift tools/update_readme.py exists to stop.
+ACC_M2_HAT_TITLE = "Acorn CLE-215+ in a PoE M.2 HAT+ on a Pi 5"
+ACC_M2_HAT_SUBTITLE = ("Plan envelope of the assembly; the Raspberry Pi 5 is "
+                       "the board drawn")
+
+#: Where the card's far end lands, which is where its retention screw is:
+#: the M.2 specification puts the half-moon cutout on the module's far edge.
+_ACORN_END = POE_M2_DATUM_X + M2_LENGTHS["2280"]
+
+#: What this sheet has to say that neither the Pi's own data nor the HAT's
+#: says on its own: it is the assembly, not either part, that projects past
+#: the Pi and that has to be given room.
+#:
+#: Every figure here is interpolated from accessories/parts.py rather than
+#: typed again, for the reason RPI_NOTES gives above: a note and the data it
+#: describes that are two copies of one number drift apart silently, and the
+#: note is the copy nobody rebuilds.
+ACC_M2_HAT_NOTES = (
+    f"The card's far end and its retention screw land at X {_ACORN_END:.2f}, "
+    f"just past the Pi's Ethernet-end edge, and the standoff's "
+    f"{POE_M2_BOSS_DIA:.2f} mm boss reaches "
+    f"{_ACORN_END + POE_M2_BOSS_DIA / 2:.2f}: allow "
+    f"{POE_M2_STANDOFF_OVERHANG:.2f} mm past the {POE_M2_HAT_WIDTH:.0f} mm "
+    "board, on the edge the RJ45 and USB already overhang.",
+    f"The Acorn is {ACORN_WIDTH:.0f} mm wide, a millimetre over the M.2 "
+    f"specification's {M2_CARD_WIDTH:.0f} +/-0.15; SQRL say to make sure of "
+    "the clearance.",
+    "PLAN ONLY, no Z anywhere: neither Waveshare nor SQRL publish a height "
+    "for the HAT, its standoffs, the card, or the heatsink the CLE-215+ "
+    "carries, which is therefore not drawn.",
+    # Which figures are NOT derived is as much a provenance question as which
+    # are, and the phantom schedule's four 2.75s are the only ones on the
+    # sheet that come from neither Raspberry Pi Ltd's drawing nor Waveshare's.
+    "Waveshare dimension nothing of the M.2 system but the standoff's "
+    f"{POE_M2_STANDOFF_OVERHANG:.2f} mm overhang, so the socket, the "
+    "standoffs and the card are DERIVED from their drawing by "
+    f"accessories/measure_poe_m2_hat.py, to +/-{POE_M2_HAT_TOL} mm and the "
+    f"socket to +/-{POE_M2_SOCKET_TOL:.0f} mm; the standoffs' DIA is the "
+    f"{M2_STANDOFF_THREAD} tapped thread, not a clearance hole, and BOSS is "
+    "what they occupy. MT1 to MT4 are not derived at all: their 2.75 mm is "
+    "the Raspberry Pi HAT specification's DECLARED M2.5 clearance, which "
+    "Waveshare do not dimension.",
+)
 
 
 def tt_sheets() -> list[tuple[str, "BoardSpec"]]:
@@ -556,6 +615,25 @@ def fpga_sheets() -> list[tuple[str, Path, "BoardSpec"]]:
             for key in FPGA_ORDER]
 
 
+def light_pipe_sheet() -> tuple[str, Path, str]:
+    """The light pipe adapter's sheet: drawing name, path, outline entry.
+
+    A made part rather than a board, so it has a directory and a family row
+    of its own -- its design script, its checks and its STEP solid do not
+    belong among the extracted board data -- but its prefix begins with the
+    boards', ``FPGA-LP``, and it binds with them, because that is where it
+    is read.  See ``tools.layout.FAMILY_PREFIXES``.
+
+    Beside ``fpga_sheets`` rather than in it: those are a board each,
+    rendered by ``render_board`` from a ``BoardSpec``; this one is a part,
+    rendered by a module of its own.  Its title and subtitle do come from its
+    data module, so ``_label`` reads them the way it does for a board.
+    """
+    name = drawing_name("light-pipe", LIGHT_PIPE.key)
+    return (name, FAMILY_DIRS["light-pipe"] / f"{LIGHT_PIPE.key}.svg",
+            _label(name, LIGHT_PIPE))
+
+
 def plate_sheets() -> list[tuple[str, Path, str]]:
     """The two A3 mounting plate sheets: drawing name, path, outline label.
 
@@ -677,6 +755,12 @@ def bundles() -> list[Bundle]:
     cam_pages.append((lens_path.with_suffix(".pdf"), lens_label))
     cam_pages += [(path.with_suffix(".pdf"), _label(name, subject))
                   for name, path, subject in rpicam_position_sheets()]
+    # The boards, then the light pipe: it is a part for one of them, so a
+    # reader meets the board first and the thing that clips onto it second.
+    fpga_pages = [(path.with_suffix(".pdf"), _label(name, spec))
+                  for name, path, spec in fpga_sheets()]
+    _, lp_path, lp_label = light_pipe_sheet()
+    fpga_pages.append((lp_path.with_suffix(".pdf"), lp_label))
     return [
         Bundle(FAMILY_DIRS["tinytapeout"] / TT_BUNDLE,
                "Tiny Tapeout - mechanical drawings", tuple(tt_pages)),
@@ -687,8 +771,7 @@ def bundles() -> list[Bundle]:
                tuple(cam_pages)),
         Bundle(FAMILY_DIRS["fpga"] / FPGA_BUNDLE,
                "FPGA development boards - mechanical drawings",
-               tuple((path.with_suffix(".pdf"), _label(name, spec))
-                     for name, path, spec in fpga_sheets())),
+               tuple(fpga_pages)),
     ]
 
 
@@ -794,6 +877,14 @@ def draw_sheets():
                              family_numbers=FPGA_NUMBERS)
         yield sheet, path, f"{name} ({spec.title})"
 
+    # The light pipe adapter: a made part for the Arty A7's Ethernet jack, so
+    # it sits under fpga/ the way the mounting plate sits under tinytapeout/,
+    # and binds into the FPGA set after the boards.  Its own directory, but
+    # the boards' prefix, so the name says which board it clips onto.
+    lp_name, lp_path, _ = light_pipe_sheet()
+    sheet = render_light_pipe(drawing_no=lp_name, version=VERSION)
+    yield sheet, lp_path, f"{lp_name} ({LIGHT_PIPE.title})"
+
     acc_dir = FAMILY_DIRS["accessories"]
     sheet = render_board(PMOD_HAT, drawing_no=PMOD_HAT_SHEET, version=VERSION)
     yield sheet, acc_dir / f"{PMOD_HAT_STEM}.svg", PMOD_HAT_SHEET
@@ -823,6 +914,36 @@ def draw_sheets():
     fit_name = drawing_name("accessories", FIT_DRMOD_STEM)
     sheet = render_fit(drawing_no=fit_name, version=VERSION)
     yield sheet, acc_dir / f"{FIT_DRMOD_STEM}.svg", fit_name
+
+    # An assembly rather than a part.  The board drawn is the Pi 5, whose
+    # geometry is Raspberry Pi Ltd's and is already on that model's own
+    # sheet; what is new is the phantom part on top of it, and that is an
+    # accessory, curated by hand from a dimensioned vendor image the way
+    # everything else in accessories/parts.py is.  So the sheet is named and
+    # filed with the accessories even though the outline on it belongs to a
+    # Raspberry Pi.
+    m2_stem = acc_stem(POE_M2_HAT_WITH_ACORN.key)
+    m2_name = drawing_name("accessories", m2_stem)
+    sheet = render_board(
+        replace(RPI_BOARDS["rpi5"],
+                key=POE_M2_HAT_WITH_ACORN.key,
+                title=ACC_M2_HAT_TITLE,
+                subtitle=ACC_M2_HAT_SUBTITLE,
+                # Not the Pi 5 sheet's notes: those are about where that
+                # family's numbers come from and about the Pmod HAT Adapter,
+                # and the Pi 5's own sheet is where a reader goes for
+                # them.  This sheet says what the assembly does, which is all
+                # it is for.
+                notes=ACC_M2_HAT_NOTES,
+                # The Pi's own drawing, then the HAT's and the card's, all
+                # of them: a figure on this sheet that no line under SOURCES
+                # accounts for is the one thing these drawings are for.
+                sources=RPI_BOARDS["rpi5"].sources[:1]
+                + POE_M2_HAT_WITH_ACORN.sources),
+        drawing_no=m2_name, version=VERSION,
+        overlay=POE_M2_HAT_WITH_ACORN, overlay_detail=True,
+        family_numbers=RPI_NUMBERS)
+    yield sheet, acc_dir / f"{m2_stem}.svg", m2_name
 
     plate_dir = FAMILY_DIRS["mounting-plate"]
     # The two A3 plate sheets are drawn by a function each rather than by one

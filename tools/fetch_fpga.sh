@@ -5,7 +5,9 @@
 # file out at a pinned commit.  The rest are vendor downloads:
 #
 #   Digilent's file host answers a plain curl with 403, but serves the same
-#   URL to anything that sends a browser User-Agent.
+#   URL to anything that sends a browser User-Agent.  It serves the
+#   mechanical drawing zips; the pages that link them are behind a challenge
+#   a script cannot pass, so the URLs are written out here.
 #   TUL's PYNQ-Z2 model is the copy Xilinx posted on the PYNQ forum, which is
 #   where TUL directed people to for it.
 #   Avnet's Ultra96-V2 files come from Linaro's 96Boards documentation
@@ -18,9 +20,14 @@
 #   like Digilent's file host it refuses a plain curl -- an Akamai WAF
 #   PR_WAF_DENY, HTTP 400 -- and serves the same URL to a browser
 #   User-Agent.
+#
+# Three more come from the makers of the parts on those boards, for the
+# Ethernet light pipe adapter: Digilent's Arty A7 schematic, which names the
+# RJ45; Bel's drawing of that RJ45; and Bivar's drawing of the light pipe the
+# adapter carries.
 set -eu
 cd "$(dirname "$0")/.."
-mkdir -p tmp/src/arty_a7 tmp/src/pynq tmp/src/ultra96 tmp/src/96boards
+mkdir -p tmp/src/arty_a7 tmp/src/zybo_z7 tmp/src/pynq tmp/src/ultra96 tmp/src/96boards tmp/src/bel_magjack tmp/src/bivar
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
 
 test -d tmp/src/ulx3s || git clone --quiet https://github.com/emard/ulx3s tmp/src/ulx3s
@@ -38,13 +45,43 @@ test -d "tmp/src/arty_a7/mechanical_drawing/Arty A7" || \
     unzip -q -o "$f" -d tmp/src/arty_a7/mechanical_drawing
 printf '%-40s %9s bytes\n' "$(basename "$f")" "$(wc -c < "$f")"
 
-# Digilent's Arty rev C STEP model: the board's thickness and its four rubber
-# feet, which the base plate that carries an Arty is built on.
+# Digilent's 3D model of the Arty Rev C, not the A7: the heights
+# RPICAM-OVER-ARTY quotes, which raspberry_pi_camera/arty_revc.py reads
+# back.  Pinned, because a figure quoted from it has to stay the file's.
 f=tmp/src/arty_a7/arty_revc_cad.zip
-test -s "$f" || curl -sSL -A "$UA" -o "$f" \
+test -s "$f" || curl -sSfL -A "$UA" -o "$f" \
     https://digilent.com/reference/_media/reference/programmable-logic/arty/arty_revc_cad.zip
-test -f "tmp/src/arty_a7/arty_revc_cad/ARTY For Web/Arty Rev C.stp" || \
-    unzip -q -o "$f" -d tmp/src/arty_a7/arty_revc_cad
+printf '%s  %s\n' e2c3e19245847c721d8dd90fda89a5bc7da9a37dbc36ec5a085157461e18f6ac "$f" \
+    | sha256sum -c --quiet - \
+    || { echo "$f is not the file the sheet quotes: sha256 differs" >&2; exit 1; }
+test -s "tmp/src/arty_a7/revc_cad/ARTY For Web/Arty Rev C.stp" || \
+    unzip -q -o "$f" -d tmp/src/arty_a7/revc_cad
+printf '%-40s %9s bytes\n' "$(basename "$f")" "$(wc -c < "$f")"
+
+f=tmp/src/zybo_z7/zybo_z7_dimensions.zip
+test -s "$f" || curl -sSL -A "$UA" -o "$f" \
+    https://digilent.com/reference/_media/reference/programmable-logic/zybo-z7/zybo_z7_dimensions.zip
+test -d tmp/src/zybo_z7/mechanical_drawing/ZYBO_Z7 || \
+    unzip -q -o "$f" -d tmp/src/zybo_z7/mechanical_drawing
+printf '%-40s %9s bytes\n' "$(basename "$f")" "$(wc -c < "$f")"
+
+f=tmp/src/arty_a7/arty_a7_sch.pdf
+test -s "$f" || curl -sSL -A "$UA" -o "$f" \
+    https://digilent.com/reference/_media/reference/programmable-logic/arty-a7/arty_a7_sch.pdf
+printf '%-40s %9s bytes\n' "$(basename "$f")" "$(wc -c < "$f")"
+
+# Bel's drawing of the Arty's RJ45, J9.  The part number is on the schematic
+# sheet above; the drawing is what says where its LED windows are.
+f=tmp/src/bel_magjack/dr-mag-08b0-1x1t-36-f.pdf
+test -s "$f" || curl -sSL -A "$UA" -o "$f" \
+    "https://www.belfuse.com/media/drawings/products/magjack%20ICMs/dr-mag-08b0-1x1t-36-f.pdf"
+printf '%-40s %9s bytes\n' "$(basename "$f")" "$(wc -c < "$f")"
+
+# Bivar's drawing of the PLP2 press-fit light pipe, which fixes the adapter's
+# bore diameter, its press-fit depth and the pipe lengths on offer.
+f=tmp/src/bivar/PLP2-XXX.pdf
+test -s "$f" || curl -sSL -A "$UA" -o "$f" \
+    https://www.bivar.com/parts_content/Datasheets/PLP2-XXX.pdf
 printf '%-40s %9s bytes\n' "$(basename "$f")" "$(wc -c < "$f")"
 
 f=tmp/src/pynq/PYNQ_Z2_20220218.zip

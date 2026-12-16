@@ -30,6 +30,7 @@ FAMILY_DIRS = {
     "raspberry-pi": ROOT / "raspberry_pi" / "output",
     "raspberry-pi-camera": ROOT / "raspberry_pi_camera" / "output",
     "fpga": ROOT / "fpga" / "output",
+    "light-pipe": ROOT / "fpga" / "light_pipe" / "output",
     "accessories": ROOT / "accessories" / "output",
     "mounting-plate": ROOT / "tinytapeout" / "mounting_plate" / "output",
     "camera-holder": ROOT / "tinytapeout" / "camera_holder" / "output",
@@ -59,13 +60,21 @@ TT_STEM_LEAD = "tt-demo-board"
 #: * ``waveshare-poe-usbc`` and ``generic-poe-microusb`` are keys that do name
 #:   the vendor, because the data is a catalogue of parts somebody has to buy
 #:   and that is what they buy.  The stem drops it.
+#: * ``waveshare-poe-m2-hat-b-acorn`` names its vendor for the same reason,
+#:   and the sheet is an assembly rather than one part: what is left says
+#:   which HAT and what is in it.  The ``-b`` goes with the vendor, since
+#:   which of Waveshare's three PoE M.2 HATs this is is exactly what the
+#:   title block's part number says.
 #: * ``raspmod`` is already what the thing is called; nothing to drop.
 #: * ``raspmod-direct`` likewise: the Raspmod altered to sit on the Pi's
 #:   header, and the word is the branch it lives on.
+#:
+#: The table below is in that order.
 ACC_STEMS = {
     "pmod-hat-adapter": "pmod-hat",
     "waveshare-poe-usbc": "poe-usbc",
     "generic-poe-microusb": "poe-microusb",
+    "waveshare-poe-m2-hat-b-acorn": "poe-m2-hat-acorn",
     "raspmod": "raspmod",
     "raspmod-direct": "raspmod-direct",
 }
@@ -96,6 +105,13 @@ FIT_DRMOD_STEM = "raspmod-direct-on-pi"
 #: The direct Raspmod is filed under HAT as well, and this time on the
 #: specification's own test: it sits on the Pi's 40-pin header.  DRMOD, the
 #: Raspmod with a D in front, so the two read as the same board twice.
+#: The PoE M.2 HAT+ (B) is filed under HAT on the test that file uses and the
+#: Raspmod fails: it sits on the Pi's 40-pin header and bolts through the Pi's
+#: four mounting holes.  Not on the specification's shape -- that is a
+#: 65 x 56.0/56.5 mm board and this one is 85 x 56 -- and nothing published
+#: says
+#: whether it carries the ID EEPROM, so neither is claimed.  M2POE is what it
+#: adds to the Pi underneath it: an M.2 slot and Power over Ethernet.
 ACC_NAMES = {
     "pmod-hat": "hat-pmod",      # Digilent's Pmod HAT Adapter
     "raspmod": "hat-rmod",       # the Raspmod, the other Pi-to-Pmod board
@@ -103,6 +119,7 @@ ACC_NAMES = {
     # The direct Raspmod drawn on the Pi it sits on, every model at once:
     # FIT, as the mounting plate's fitting guide is TT-MP-FIT.
     "raspmod-direct-on-pi": "fit-drmod",
+    "poe-m2-hat-acorn": "hat-m2poe",  # the PoE M.2 HAT+ (B) and its card
     "poe-usbc": "poe-usbc",      # Waveshare's splitter, Type-C output
     "poe-microusb": "poe-musb",  # the generic splitter, micro-USB output
 }
@@ -155,6 +172,15 @@ PLATE_NAMES = {
 #: the four names says nothing the prefix has not.  The sheet whose stem is
 #: exactly the lead is left the lead's last word by ``drawing_name``, and
 #: ``PLATE_NAMES`` keeps that word, so it is ``TT-MP-PLATE``.
+#:
+#: The light pipe is a made part for one of the boards above it, filed in a
+#: directory of its own so its design, its checks and its STEP solid do not
+#: sit among the extracted board data, and bound into the FPGA set because
+#: that is where it is read.  Its prefix says both: ``FPGA-LP``, the set and
+#: the kind of thing, and ``LP_NAMES`` says which board in one word, so the
+#: sheet is ``FPGA-LP-ARTY``.  Two prefixes beginning ``FPGA`` are safe for
+#: the reason the rule is safe at all: ``check_sheets.py`` tests every name
+#: against every other across the whole set, not family by family.
 FAMILY_PREFIXES = {
     "tinytapeout": ("TT-DB", TT_STEM_LEAD),
     "raspberry-pi": ("RPI", "rpi"),
@@ -164,6 +190,7 @@ FAMILY_PREFIXES = {
     # name does not say camera twice.
     "raspberry-pi-camera": ("RPICAM", "cm"),
     "fpga": ("FPGA", ""),
+    "light-pipe": ("FPGA-LP", ""),
     "accessories": ("ACC", ""),
     "mounting-plate": ("TT-MP", PLATE_STEM),
     # The camera holder is a made part built on the plate, and filed in a
@@ -385,6 +412,7 @@ RPICAM_NAMES = {
     LENS_STEM: "lens",                         # the OV5647's lens options
     "over-tt-mounting-plate": "over-plate",    # the TT mounting plate
     "over-arty-a7": "over-arty",               # the Arty A7
+    "over-acorn-cle-215-plus": "over-acorn",   # the Acorn CLE-215+ in its HAT
 }
 
 #: What a camera module sheet's stem leaves behind the lead: the module
@@ -478,6 +506,25 @@ def bp_name(stem: str) -> str:
             "which board the Pi is paired with")
 
 
+#: The light pipes, by file stem.  A stem says the board, the jack and the
+#: part -- ``arty-ethernet-light-pipe`` -- where the prefix has already said
+#: the part, so the name is the board alone.
+LP_NAMES = {
+    "arty-ethernet-light-pipe": "arty",  # the Arty A7's Ethernet LEDs
+}
+
+
+def lp_name(stem: str) -> str:
+    """What the light pipe sheet written to *stem* is called: see LP_NAMES."""
+    try:
+        return LP_NAMES[stem]
+    except KeyError:
+        raise SystemExit(
+            f"no drawing name for the light pipe sheet {stem!r}; add one to "
+            "LP_NAMES in tools/layout.py, as four or five characters saying "
+            "which board it clips onto")
+
+
 #: How a family cuts what is left of a stem down to a drawing name, for the
 #: families that need it.  A separate table rather than a third column
 #: of FAMILY_PREFIXES: several branches are open at once each adding a row to
@@ -498,6 +545,7 @@ def bp_name(stem: str) -> str:
 #: * a camera position sheet's says its subject in full
 #: * a camera holder's says what it is and what it is on
 #: * a base plate's says both boards it carries
+#: * a light pipe's says the board, the jack and the part
 #:
 #: Each is right for a file name and too long for a drawing number.
 FAMILY_NAME_RULES = {
@@ -508,6 +556,7 @@ FAMILY_NAME_RULES = {
     "raspberry-pi-camera": rpicam_name,
     "camera-holder": holder_name,
     "base-plates": bp_name,
+    "light-pipe": lp_name,
 }
 
 
@@ -657,6 +706,16 @@ def bundles() -> list[Path]:
 def preview_for(svg: Path) -> Path:
     """Where a sheet's small render belongs: beside it, not in a common pool."""
     return svg.parent / "previews" / f"{svg.stem}.png"
+
+
+def docs_dir_for(svg: Path) -> Path:
+    """Where a sheet's pictures for the docs site belong: beside it too.
+
+    A directory of its own inside the output directory, so that nothing
+    that walks a family's sheets -- ``sheets()``, the PDF check -- takes a
+    picture of a sheet for a sheet.  See ``tools/docs_images.py``.
+    """
+    return svg.parent / "docs"
 
 
 def rel(path: Path | str) -> str:

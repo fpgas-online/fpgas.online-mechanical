@@ -185,7 +185,7 @@ def pi_thickness() -> tuple[float, str]:
 def arty_from_step() -> dict:
     """The Arty's thickness and feet, read off Digilent's rev C STEP."""
     from tools import step_model
-    stp = ROOT / "tmp" / "src" / "arty_a7" / "arty_revc_cad" / "ARTY For Web" / "Arty Rev C.stp"
+    stp = ROOT / "tmp" / "src" / "arty_a7" / "revc_cad" / "ARTY For Web" / "Arty Rev C.stp"
     if not stp.exists():
         raise SystemExit(f"missing {stp.relative_to(ROOT)}; run make fetch")
     m = step_model.load(str(stp))
