@@ -5,7 +5,7 @@
 <text x="10" y="9.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">DRILL TEMPLATE - BASE PLATE, ARTY A7 AND RASPBERRY PI</text>
 <text x="287" y="9.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">BP-DRILL-ARTY    A4 LANDSCAPE    SCALE 1:1</text>
 <text x="10" y="14.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">An Arty A7 in corner cups, a Pi, and the direct Raspmod between them</text>
-<text x="287" y="14.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">v0.0-433-gfa66092</text>
+<text x="287" y="14.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">v0.0-860-gb60d989</text>
 <rect x="10" y="17.4" width="277" height="9" fill="none" stroke="#000000" stroke-width="0.7"/>
 <text x="148.5" y="25.4" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="9.6022" fill="#000000" text-anchor="middle" font-weight="bold">PRINT AT 100 %   -   DO NOT FIT TO PAGE</text>
 <rect x="114" y="39.4" width="87" height="109" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
@@ -19,7 +19,7 @@
 <text x="120.9" y="83.83" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="middle">JC</text>
 <text x="120.9" y="61.03" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="middle">JD</text>
 <text x="62.67" y="144.59" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="middle">RASPBERRY PI, A</text>
-<text x="103.215" y="124.59" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="middle" transform="rotate(90 103.215 124.59)">ACC-HAT-DRMOD</text>
+<text x="103.215" y="93.44" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="middle" transform="rotate(90 103.215 93.44)">ACC-HAT-DRMOD</text>
 <text x="62.67" y="60.79" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="middle">RASPBERRY PI, B</text>
 <path d="M 26.0000 35.4000 L 26.0000 159.4000 A 4.0000 4.0000 0 0 0 30.0000 163.4000 L 205.0000 163.4000 A 4.0000 4.0000 0 0 0 209.0000 159.4000 L 209.0000 35.4000 A 4.0000 4.0000 0 0 0 205.0000 31.4000 L 30.0000 31.4000 A 4.0000 4.0000 0 0 0 26.0000 35.4000 L 26.0000 159.4000 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="29.6" y="97.4" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold" transform="rotate(-90 29.6 97.4)">FRONT EDGE  -  the Pi&#x27;s end</text>
@@ -73,16 +73,16 @@
 <text x="48.1162" y="125.865" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIA2</text>
 <line x1="91.0333" y1="71.0337" x2="93.256" y2="69.4191" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="97.1162" y="67.865" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIA3</text>
-<line x1="83.3067" y1="134.6463" x2="81.084" y2="136.2609" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="77.2238" y="140.315" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIA4</text>
+<line x1="91.0333" y1="129.0337" x2="93.256" y2="127.4191" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="97.1162" y="125.865" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIA4</text>
 <line x1="42.0308" y1="48.2303" x2="44.2549" y2="46.6116" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="48.0977" y="45.065" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIB1</text>
 <line x1="42.0308" y1="106.2303" x2="44.2549" y2="104.6116" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="48.0977" y="103.065" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIB2</text>
 <line x1="91.0308" y1="48.2303" x2="93.2549" y2="46.6116" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="97.0977" y="45.065" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIB3</text>
-<line x1="91.0308" y1="106.2303" x2="93.2549" y2="104.6116" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
-<text x="97.0977" y="103.065" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIB4</text>
+<line x1="91.0308" y1="111.8497" x2="93.2549" y2="113.4684" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="97.0977" y="117.515" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">PIB4</text>
 <rect x="14" y="153.4" width="2.6" height="10" fill="#000000" stroke="#000000" stroke-width="0.25"/>
 <rect x="14" y="143.4" width="2.6" height="10" fill="#ffffff" stroke="#000000" stroke-width="0.25"/>
 <rect x="14" y="133.4" width="2.6" height="10" fill="#000000" stroke="#000000" stroke-width="0.25"/>
