@@ -133,6 +133,7 @@ jobs:
             tinytapeout/output/
             tinytapeout/mounting_plate/output/
             tinytapeout/camera_holder/output/
+            base_plates/output/
             tmp/check-pdfs/
           if-no-files-found: warn
           retention-days: 14
