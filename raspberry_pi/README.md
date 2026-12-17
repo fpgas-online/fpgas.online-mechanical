@@ -62,6 +62,20 @@ Each thumbnail links to the PDF. The same sheet is also there as SVG.
 <b>RPI-ALL</b> Raspberry Pi 3B/3B+, 4B and 5 compared<br>One 85 x 56 outline: what is shared and what moves
 </td>
 <td width="33%" valign="top" align="center">
+<a href="output/rpizero-w.pdf"><img src="output/previews/rpizero-w.png" width="270" alt="RPI-ZERO-W Raspberry Pi Zero W"></a><br>
+<b>RPI-ZERO-W</b> Raspberry Pi Zero W<br>65 x 30 mm
+</td>
+<td width="33%" valign="top" align="center">
+<a href="output/rpizero-2w.pdf"><img src="output/previews/rpizero-2w.png" width="270" alt="RPI-ZERO-2W Raspberry Pi Zero 2 W"></a><br>
+<b>RPI-ZERO-2W</b> Raspberry Pi Zero 2 W<br>65 x 30 mm
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top" align="center">
+<a href="output/rpi-gpio-clearance.pdf"><img src="output/previews/rpi-gpio-clearance.png" width="270" alt="RPI-GPIO Raspberry Pi 40-pin header: clearance on five models"></a><br>
+<b>RPI-GPIO</b> Raspberry Pi 40-pin header: clearance on five models<br>Pi 3B+, 4B, 5, Zero W and Zero 2 W on pin 1: holes, edges and what a board on the header must clear
+</td>
+<td width="33%" valign="top" align="center">
 <a href="output/orangepi-pc.pdf"><img src="output/previews/orangepi-pc.png" width="270" alt="RPI-OPIPC Xunlong Orange Pi PC"></a><br>
 <b>RPI-OPIPC</b> Xunlong Orange Pi PC<br>Allwinner H3, v1.2 and v1.3, 85 x 56 mm
 </td>
