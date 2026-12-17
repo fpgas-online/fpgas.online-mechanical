@@ -68,6 +68,7 @@ diagrams:
 	$(UV) --with cadquery python tinytapeout/camera_holder/export_step.py
 	$(UV) --with ezdxf python tinytapeout/camera_holder/export_dxf.py
 	$(UV) --with cadquery python fpga/light_pipe/export_step.py
+	$(UV) --with cadquery --with pillow --with numpy python base_plates/export_step.py
 	$(DRAW) python tools/update_readme.py
 	$(UV) python accessories/compare.py
 

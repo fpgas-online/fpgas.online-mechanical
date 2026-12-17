@@ -22,7 +22,8 @@ Imported, not run.
 | `step_model.py` | Minimal STEP assembly reader on OpenCascade: the board slab, its through-holes, and each named part's placed box |
 | `photo_frame.py` | Measuring a board off a square-on photograph: its edges, a homography onto its known size, and circles, blobs and ruled grids in that frame |
 | `render_svg.py` | SVG to PDF and PNG via Inkscape, text exported as paths |
-| `reproducible.py` | Pins the clocks, tool version strings and GUIDs that cairo, Inkscape, pypdf and ezdxf stamp into their output, and the export clock, the absolute path and the per-process product counter OpenCascade stamps into a STEP |
+| `render_solids.py` | Shaded pictures of solids with no GPU: a fixed OpenCascade mesh, a depth buffer in numpy, the visible edges of the same view's SVG drawn over it, so two machines draw the same bytes |
+| `reproducible.py` | Pins the clocks, tool version strings and GUIDs that cairo, Inkscape, pypdf and ezdxf stamp into their output, and the export clock, the absolute path and the per-process product counter OpenCascade stamps into a STEP; and settles the colour block OpenCascade writes in hash order into a fixed one |
 
 ## Build
 

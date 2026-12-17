@@ -23,11 +23,13 @@ every level dimensioned from the plate's top face.
 | `design.py` | Works out both plates from the adapter, the Pi, the TT plate, the Arty and the connectors, and writes `plates.py` |
 | `plates.py` | **Generated.** The two plates |
 | `verify.py` | Proves the rows meet, the plugs land on the hosts, nothing on the Pi is in the adapter's way, nothing overlaps, and every hole is where it should be |
-| `output/` | `BP-TT` and `BP-ARTY`, as SVG and PDF, and an A4 drill template for each, `BP-DRILL-TT` and `BP-DRILL-ARTY` |
+| `export_step.py` | Builds `BP-ARTY` as solids from the same boxes -- plate, cups, Pi, adapter, Arty -- checks that nothing interpenetrates, writes the STEP and draws it from [three sides](#the-assembly) |
+| `output/` | `BP-TT` and `BP-ARTY`, as SVG and PDF, an A4 drill template for each, `BP-DRILL-TT` and `BP-DRILL-ARTY`, the Arty plate's assembly as `arty-pi.step`, and its three views in `renders/` |
 
 ```sh
 uv run --no-project --with pdfplumber --with cadquery python base_plates/design.py
 uv run --no-project python base_plates/verify.py
+uv run --no-project --with cadquery --with pillow --with numpy python base_plates/export_step.py
 ```
 
 ## The sheets
@@ -61,6 +63,55 @@ Each thumbnail links to the PDF. The same sheet is also there as SVG.
 
 <!-- sheets:end -->
 
+## The assembly
+
+[`output/arty-pi.step`](output/arty-pi.step) is `BP-ARTY` built up as
+solids, with the Pi at position A: the plate drilled, the four printed
+cups, the Pi on its standoffs with its 40-pin header, every pin, its
+Ethernet jack, USB stacks and fan connector, the adapter on the header with
+its socket and its three right-angle plugs, and the Arty on its rubber feet
+with its four host sockets, its Ethernet jack and its micro-USB. Each board
+is a slab with the features the plate has to clear or meet, and nothing
+else; every position and height is `plates.py`'s, the same boxes the sheet
+and `verify.py` read, and the export refuses to write a model in which any
+two solids share volume except where one is meant to be inside another --
+a plug's pins in a host, the Pi's pins in the adapter's socket.
+
+The three views are shaded pictures of that model, each part in the colour
+of the real thing, drawn without a GPU (`tools/render_solids.py`: a fixed
+mesh, a depth buffer in numpy, the visible edges from OpenCascade's
+hidden-line projection over it) so that a rebuild gives the same bytes.
+The same colours are in the STEP.
+
+| Colour | Part | Why |
+|---|---|---|
+| grey `#B8BABF` | base plate | bare aluminium |
+| orange `#ED731C` | corner cups | a print filament, the sheet's made parts |
+| green `#1F6B38` | Raspberry Pi PCB | the green Raspberry Pi make it |
+| white `#EDEDE3` | Arty A7 PCB | white mask and black silk, as Digilent's product photo of the A7 shows |
+| purple `#612E85` | adapter PCB | no other board here is purple; its maker has not said |
+| black `#1F1F1F` | header, socket, plug and host bodies | black plastic |
+| gold `#D9AD33` | every pin and tail | gold-plated contacts |
+| brass `#C79E4F` | the Pi's standoffs | brass M2.5 standoffs |
+| tin `#BDC2C7` | USB, Ethernet and micro-USB shells | tin-plated steel |
+| cream `#EBEBDB` | the Pi 5's fan connector | a JST SH's white nylon |
+| near-black `#383838` | the Arty's rubber feet | rubber |
+| white `#F5F5F5` | the Pi's pin 1, and the mark at its corner of the header | so that pin 1 reads on the black body and through the adapter |
+
+From above, with the plate's X to the right and Y up, as the data modules
+have it:
+
+<a href="output/renders/arty-pi-above.png"><img src="output/renders/arty-pi-above.png" width="100%" alt="BP-ARTY assembly seen from above"></a>
+
+From the plate's right-hand end, the way the sheet's elevation looks, so
+that the Pi, the adapter and the Arty read left to right at their heights:
+
+<a href="output/renders/arty-pi-side.png"><img src="output/renders/arty-pi-side.png" width="100%" alt="BP-ARTY assembly seen from the side, along the plate's X"></a>
+
+And from the front left corner, above:
+
+<a href="output/renders/arty-pi-angled.png"><img src="output/renders/arty-pi-angled.png" width="100%" alt="BP-ARTY assembly seen from the front left, above"></a>
+
 ## The stack
 
 From the Pi's top face up: its header body is 2.54 tall, the adapter's
@@ -79,9 +130,11 @@ rubber feet -- in four printed corner cups whose height, 4.89, follows.
 The Pi's PCB thickness is not something Raspberry Pi Ltd publish; it is
 measured off the Pi 5 drawing's 1:1 side elevation as 1.41. The Arty's
 thickness (1.5) and its feet (3.7 tall, 8.7 across) come from Digilent's
-rev C STEP model, whose Pmod sockets are placeholder boxes: that the Arty's
-sockets stand on 3.3 mm legs like the demoboard's Wurth part is an
-assumption, stated on the sheet with what to do if it is wrong.
+rev C STEP model, and so do the heights of the Ethernet jack and the
+micro-USB the assembly model stands on it. That model's Pmod sockets are
+placeholder boxes, so that the Arty's sockets stand on 3.3 mm legs like the
+demoboard's Wurth part is an assumption, stated on the sheet with what to
+do if it is wrong.
 
 ## Which Pi
 
