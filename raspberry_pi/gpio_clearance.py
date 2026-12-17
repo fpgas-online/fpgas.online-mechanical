@@ -28,7 +28,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from accessories.parts import HAT_HEIGHT_SMT, HAT_SPEC_SOURCE, HAT_WIDTH
+from accessories.parts import (HAT_HEIGHT_SMT, HAT_HEIGHT_TH, HAT_HOLE_LAND,
+                               HAT_HOLES, HAT_SPEC_SOURCE, HAT_WIDTH)
 from accessories.pi_under import CLASH_PARTS, JST_SH, POE_CENTRE
 from raspberry_pi.boards import BOARDS
 
@@ -45,9 +46,10 @@ DRAWING = {
 #: through-hole header, 65 x 56.5 for an SMT one, R3 corners, the four
 #: holes on the Pi's 58 x 49, drilled to 2.75 +/-0.05, with a land of at
 #: least 6.2.  The figures are accessories/parts.py's, which the Pmod HAT
-#: Adapter is drawn from; one copy.
-HAT_HEIGHT = 56.0
-HAT_KEEPOUT = 6.2
+#: Adapter is drawn from; one copy, these two under the names the sheet
+#: uses.
+HAT_HEIGHT = HAT_HEIGHT_TH
+HAT_KEEPOUT = HAT_HOLE_LAND
 
 #: The five models, in sheet order, and the ``boards.py`` entry each is
 #: drawn from.  The 3B+ shares the 3B's sheet (its DXF is read and required
@@ -102,6 +104,10 @@ class Part:
     source: str
     #: Z with a plug in, where that is taller and how the part is used.
     plugged: float | None = None
+    #: Each model's own box, where the models put the part a few tenths
+    #: apart: the row's box is then their union, and the view draws each
+    #: model's own in its own line type rather than the union three times.
+    per_model: dict | None = None
 
     @property
     def box(self) -> tuple[float, float, float, float]:
@@ -159,22 +165,41 @@ def _stack(model: str, key: str, z: float, basis: str, source: str) -> Part:
                 z, basis, f"{f.label}: {source}")
 
 
+#: What each Zero drawing gives for a part boards.py does not extract,
+#: read off the plot in that drawing's own board frame, so that _zero_part
+#: can hold the two drawings to each other for it as for the rest.
+ZERO_READINGS = {
+    # The lower edge's mini-HDMI, dimensioned 12.4 to its centre on both.
+    "hdmi": {"rpizero_2w": (6.96, -0.6, 17.88, 6.96),
+             "rpizero_w": (6.96, -0.6, 17.88, 6.96)},
+}
+
+
+def _zero_box(model: str, key: str) -> tuple[float, float, float, float]:
+    if key in ZERO_READINGS:
+        return ZERO_READINGS[key][model]
+    f = _feature(model, key)
+    return (f.x0, f.y0, f.x1, f.y1)
+
+
 def _zero_part(key: str, label: str, z: float, source: str) -> Part:
     """A part both Zeros carry, boxed by the Zero 2 W's 1:1 plot.
 
     The Zero W's reduced plot is required to put it within ZERO_AGREE of
-    the same place, so the two are drawn once and tabulated once.
+    the same place, so the two are drawn once and tabulated once.  Every
+    part drawn once for the Zeros goes through here, the ones boards.py
+    extracts and the ones ZERO_READINGS types, so the sheet's claim that
+    the two drawings agree on all of them is checked for all of them.
     """
-    a = _feature("rpizero_2w", key)
-    b = _feature("rpizero_w", key)
-    spread = max(abs(u - v) for u, v in zip((a.x0, a.y0, a.x1, a.y1),
-                                            (b.x0, b.y0, b.x1, b.y1)))
+    a = _zero_box("rpizero_2w", key)
+    b = _zero_box("rpizero_w", key)
+    spread = max(abs(u - v) for u, v in zip(a, b))
     if spread > ZERO_AGREE:
         raise SystemExit(
             f"gpio_clearance: the Zero W and Zero 2 W drawings put the "
             f"{label} {spread:.2f} mm apart, over {ZERO_AGREE}; draw it per "
             "model rather than once for both")
-    return Part(key, label, ZEROS, a.x0, a.y0, a.x1, a.y1, z, ASSUMED, source)
+    return Part(key, label, ZEROS, *a, z, ASSUMED, source)
 
 
 #: How far apart the two Zero drawings may put a part that is drawn once.
@@ -193,10 +218,12 @@ PARTS: tuple[Part, ...] = (
          f"pins centred ({POE_CENTRE[0]:g}, {POE_CENTRE[1]:g}), on MT4's X"),
     Part("wireless", "Wireless module, canned", ("rpi3bplus", "rpi4b", "rpi5"),
          6.6, 35.76, 17.68, 49.36, 2.5, ASSUMED,
-         "The 10.5 x 13 can under pins 1 to 8: 3B+ DXF (6.6, 36.16)-(17.1, "
-         "49.36), 4B DXF (6.6, 36.1)-(17.4, 49.1), Pi 5 PDF (7.2, 35.76)-"
-         "(17.68, 48.84); the box is their union. No drawing gives its "
-         "height; 2.5 is an upper bound for a shield can of this size"),
+         "The 10.5 x 13 can under pins 1 to 8, each drawing's own box; the "
+         "row's is their union. No drawing gives its height; 2.5 is an upper "
+         "bound for a shield can of this size",
+         per_model={"rpi3bplus": (6.6, 36.16, 17.1, 49.36),
+                    "rpi4b": (6.6, 36.1, 17.4, 49.1),
+                    "rpi5": (7.2, 35.76, 17.68, 48.84)}),
     _stack("rpi3bplus", "usb_a_1", 16.0, LABELLED,
            "3B+ drawing, Z-Height=16.0; box from boards.py"),
     _stack("rpi4b", "ethernet", 13.5, LABELLED,
@@ -232,10 +259,10 @@ PARTS: tuple[Part, ...] = (
                "receptacles of the same class"),
     _zero_part("usb_power", "micro-USB power", 3.0,
                f"{_ZERO_NO_Z}; as the OTG port"),
-    Part("hdmi", "mini-HDMI", ZEROS, 6.96, -0.6, 17.88, 6.96, 3.3, ASSUMED,
-         "Both Zero drawings, centred 12.4 from the left edge (dimensioned); "
-         f"{_ZERO_NO_Z}, 3.3 is a mini-HDMI receptacle's catalogue class, "
-         "above the 4B's micro-HDMI at 3.0"),
+    _zero_part("hdmi", "mini-HDMI", 3.3,
+               "both Zero drawings, centred 12.4 from the left edge "
+               f"(dimensioned); {_ZERO_NO_Z}, 3.3 is a mini-HDMI receptacle's "
+               "catalogue class, above the 4B's micro-HDMI at 3.0"),
     Part("soc_w", "SoC, BCM2835 PoP", ("rpizero_w",),
          19.68, 6.96, 31.8, 19.0, 2.0, ASSUMED,
          f"Zero W drawing, the 12 x 12 outline; {_ZERO_NO_Z}, 2.0 bounds a "
@@ -249,6 +276,15 @@ PARTS: tuple[Part, ...] = (
 for _p in PARTS:
     if _unknown := set(_p.models) - set(MODELS):
         raise SystemExit(f"gpio_clearance: {_p.label} names {sorted(_unknown)}")
+    if _p.per_model is not None:
+        if set(_p.per_model) != set(_p.models):
+            raise SystemExit(f"gpio_clearance: {_p.label} has per-model boxes "
+                             "for other models than it names")
+        _u = (min(b[0] for b in _p.per_model.values()), min(b[1] for b in _p.per_model.values()),
+              max(b[2] for b in _p.per_model.values()), max(b[3] for b in _p.per_model.values()))
+        if any(abs(a - b) > 0.005 for a, b in zip(_u, _p.box)):
+            raise SystemExit(f"gpio_clearance: {_p.label}'s box {_p.box} is not the "
+                             f"union of its models' {_u}")
     if _p.basis not in (LABELLED, MEASURED, ASSUMED):
         raise SystemExit(f"gpio_clearance: {_p.label} has basis {_p.basis!r}")
 
@@ -282,8 +318,15 @@ def stacks(model: str):
 
 
 def hat_box(model: str) -> tuple[float, float, float, float]:
-    """The HAT envelope on *model*, in its frame: 65 wide from the board's
-    left edge, HAT_HEIGHT_SMT down from the upper edge, where the
-    specification's holes meet MT3 and MT4."""
-    h = BOARDS[BOARD_OF[model]].outline.height
-    return (0.0, h - HAT_HEIGHT_SMT, HAT_WIDTH, h)
+    """The HAT specification's envelope on *model*, in its frame, placed by
+    its holes: the specification dimensions the outline from the LOWER
+    edge, holes 3.5 up and 49 apart, so with the HAT's upper two holes on
+    MT3 and MT4 its upper edge stands 4.0 above them with an SMT header
+    (56.5 - 52.5), 0.5 above the Pi's own edge, and its lower edge 3.5
+    below its lower holes.  Every figure is parts.py's HAT_HOLES and
+    heights; nothing is measured from the Pi's edge."""
+    hat_mt3 = min((h for h in HAT_HOLES if h[1] == max(y for _, y in HAT_HOLES)),
+                  key=lambda h: h[0])
+    pi_mt3 = next(h for h in BOARDS[BOARD_OF[model]].holes if h.label == "MT3")
+    x0, y0 = pi_mt3.x - hat_mt3[0], pi_mt3.y - hat_mt3[1]
+    return (x0, y0, x0 + HAT_WIDTH, y0 + HAT_HEIGHT_SMT)
