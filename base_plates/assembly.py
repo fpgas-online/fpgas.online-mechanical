@@ -63,12 +63,40 @@ PIN1_CHAMFER = 1.0
 #: How far a cutter runs past what it cuts, so no face is left coincident.
 OVER = 1.0
 
+#: What each part is coloured, in the STEP and in the shaded views, as RGB
+#: in 0..1: what the real thing looks like, so that the picture reads as
+#: the assembly and not as a diagram of it.
+#: The plate as bare aluminium (acrylic would be whatever was bought); the
+#: cups in a print filament's orange, the colour the sheet's made parts
+#: are set apart by.  The Pi's PCB the green Raspberry Pi make it; the
+#: Arty's white, which is what Digilent's product photo of the A7 shows,
+#: white mask and black silk, not the dark red of their older boards; the
+#: adapter's purple, which no board here is, so that it stands out from
+#: the Pi it lies on -- its maker has not said what it will be.
+#: Connector bodies black plastic, pins gold, standoffs brass, the rubber
+#: feet near-black, metal connector shells the tin-plated steel they are,
+#: the fan connector the white nylon of a JST SH, and the pin-1 mark white
+#: so that it reads on the black header.
+ALUMINIUM = (0.72, 0.73, 0.75)
+PRINT_ORANGE = (0.93, 0.45, 0.10)
+PI_GREEN = (0.12, 0.42, 0.22)
+ARTY_WHITE = (0.93, 0.93, 0.89)
+ADAPTER_PURPLE = (0.38, 0.18, 0.52)
+BLACK_PLASTIC = (0.12, 0.12, 0.12)
+GOLD = (0.85, 0.68, 0.20)
+BRASS = (0.78, 0.62, 0.30)
+RUBBER = (0.22, 0.22, 0.22)
+TIN = (0.74, 0.76, 0.78)
+WHITE_NYLON = (0.92, 0.92, 0.86)
+WHITE = (0.96, 0.96, 0.96)
+
 
 class Part:
-    """One solid of the assembly, named, and in a group the overlap rule reads."""
+    """One solid of the assembly: named, in a group the overlap rule reads,
+    and coloured."""
 
-    def __init__(self, name: str, group: str, shape):
-        self.name, self.group, self.shape = name, group, shape
+    def __init__(self, name: str, group: str, shape, color: tuple[float, float, float]):
+        self.name, self.group, self.shape, self.color = name, group, shape, color
 
 
 # ---------------------------------------------------------------------------
@@ -154,7 +182,7 @@ def plate_parts(plate) -> list[Part]:
     o = plate.spec.outline
     shape = slab(0.0, o.width, 0.0, o.height, -o.thickness, 0.0, o.corner_radius)
     shape = drilled(shape, [(h.x, h.y, h.dia) for h in plate.spec.holes])
-    parts = [Part(f"Base plate {drawing_name('base-plates', plate.key)}", "plate", shape)]
+    parts = [Part(f"Base plate {drawing_name('base-plates', plate.key)}", "plate", shape, ALUMINIUM)]
     # Each cup: its ledge and the two walls standing on it, one solid, with
     # the hole the M3 screw cuts its thread in.
     cups = boxes(plate, "Cup")
@@ -173,7 +201,7 @@ def plate_parts(plate) -> list[Part]:
             raise SystemExit(f"a cup at ({cup.x0}, {cup.y0}) has {len(screw)} screw holes, not one")
         shape = shape.cut(cylinder(screw[0].x, screw[0].y, cup.z0 - OVER, cup.z1 + OVER,
                                    P.CUP_SCREW_HOLE))
-        parts.append(Part(f"Cup {n}", "cup", shape.clean()))
+        parts.append(Part(f"Cup {n}", "cup", shape.clean(), PRINT_ORANGE))
     return parts
 
 
@@ -194,13 +222,13 @@ def pi_parts(plate) -> tuple[list[Part], list[float], tuple[float, float]]:
     shape = slab(board.x0, board.x1, board.y0, board.y1, board.z0, board.z1,
                  pi.outline.corner_radius)
     shape = drilled(shape, [(*at(h.x, h.y), h.dia) for h in pi.holes])
-    parts = [Part(pi.title, "pi-board", shape)]
+    parts = [Part(pi.title, "pi-board", shape, PI_GREEN)]
     standoffs = [b for b in plate.boxes if b.kind == "standoff" and b.position == POSITION]
     if len(standoffs) != 4:
         raise SystemExit(f"{len(standoffs)} Pi standoffs at position {POSITION}, not four")
     for n, b in enumerate(standoffs, 1):
         parts.append(Part(f"Pi standoff {n}", "standoff",
-                          hex_prism(b.cx, b.cy, b.z0, b.z1, STANDOFF_AF)))
+                          hex_prism(b.cx, b.cy, b.z0, b.z1, STANDOFF_AF), BRASS))
     # The header: its body with the pin-1 corner chamfered, and 40 pins.
     # Pin 1 is the first pin of the inner row, at the body's low-X, low-Y
     # corner on this plate; design.py's own reading of the drawing agrees.
@@ -214,18 +242,28 @@ def pi_parts(plate) -> tuple[list[Part], list[float], tuple[float, float]]:
     body = (cq.Workplane("XY", origin=(g.cx, g.cy, g.z0))
             .rect(g.x1 - g.x0, g.y1 - g.y0).extrude(PI_HEADER_BODY)
             .edges("|Z").edges("<X").edges("<Y").chamfer(PIN1_CHAMFER).val())
-    parts.append(Part("Pi 40-pin header", "pi-header", body))
+    parts.append(Part("Pi 40-pin header", "pi-header", body, BLACK_PLASTIC))
+    # The mark: a white prism filling the chamfer's notch, the body's full
+    # height, clear of pin 1 (whose near edge is further in than the notch).
+    mark = (cq.Workplane("XY", origin=(0, 0, g.z0))
+            .polyline([(g.x0, g.y0), (g.x0 + PIN1_CHAMFER, g.y0), (g.x0, g.y0 + PIN1_CHAMFER)])
+            .close().extrude(PI_HEADER_BODY).val())
+    parts.append(Part("Pi header pin 1 mark", "pi-pin1-mark", mark, WHITE))
     pins_top = g.z0 + PI_HEADER_H
     if round(pins_top, 2) != g.z1:
         raise SystemExit(f"the header box stands {g.z1 - g.z0} tall, not {PI_HEADER_H}")
+    # Pin 1 is its own part, white like the mark: the body is under the
+    # adapter in every view, and the pins' tips are what shows through it.
     pins = [pin_z(x, y, g.z0, pins_top) for y in ys for x in xs]
-    parts.append(Part("Pi header pins", "pi-pins", compound(pins)))
-    # What stands tall on the Pi, from its drawing: USB, Ethernet, and the
-    # fan connector with a plug in it.
+    parts.append(Part("Pi header pin 1", "pi-pins", pins[0], WHITE))
+    parts.append(Part("Pi header pins 2-40", "pi-pins", compound(pins[1:]), GOLD))
+    # What stands tall on the Pi, from its drawing: USB and Ethernet in
+    # their shells, and the fan connector with a plug in it.
     for label, x0, y0, x1, y1, z in D.pi_tall_parts(pi):
         (bx0, by0), (bx1, by1) = at(x0, y0), at(x1, y1)
         parts.append(Part(f"Pi {label}", "pi-tall",
-                          box(bx0, bx1, by0, by1, board.z1, board.z1 + z)))
+                          box(bx0, bx1, by0, by1, board.z1, board.z1 + z),
+                          WHITE_NYLON if label.startswith("Fan") else TIN))
     return parts, xs, ys
 
 
@@ -238,9 +276,10 @@ def adapter_parts(plate, pin_xs, pin_ys) -> list[Part]:
         raise SystemExit(f"the adapter's pin 1 lands at {want}, the Pi's is at ({pin_xs[0]}, {pin_ys[0]})")
     shape = slab(a.x0, a.x1, a.y0, a.y1, a.z0, a.z1, RASPMOD_DIRECT.outline.corner_radius)
     shape = drilled(shape, [(x, y, ADAPTER_PIN_HOLE) for y in pin_ys for x in pin_xs])
-    parts = [Part(a.label, "adapter-board", shape)]
+    parts = [Part(a.label, "adapter-board", shape, ADAPTER_PURPLE)]
     parts.append(Part("Adapter socket J1", "adapter-socket",
-                      from_box(one(plate, "Adapter socket, on the Pi's header", POSITION))))
+                      from_box(one(plate, "Adapter socket, on the Pi's header", POSITION)),
+                      BLACK_PLASTIC))
     # Each plug: the body, and twelve pins.  A pin stands on the adapter at
     # its leg row, bends at its row's height and runs out past the edge to
     # the tip the pins box gives: the near leg to the lower row, the far one
@@ -250,7 +289,7 @@ def adapter_parts(plate, pin_xs, pin_ys) -> list[Part]:
     if len(plugs) != 3:
         raise SystemExit(f"{len(plugs)} plugs, not three")
     for body in plugs:
-        parts.append(Part(f"{body.label} body", "plug-body", from_box(body)))
+        parts.append(Part(f"{body.label} body", "plug-body", from_box(body), BLACK_PLASTIC))
         field = one(plate, f"{body.label} pins", POSITION)
         legs = (body.y0 - D.PLUG_LEG_TO_BODY, body.y0 - D.PLUG_LEG_TO_BODY - PITCH)
         pins = []
@@ -258,7 +297,7 @@ def adapter_parts(plate, pin_xs, pin_ys) -> list[Part]:
             for x in columns(field.x0, field.x1, 6):
                 pins.append(pin_z(x, leg_y, a.z1, row_z + PIN / 2))
                 pins.append(pin_y(x, row_z, leg_y - PIN / 2, field.y1))
-        parts.append(Part(f"{body.label} pins", "plug-pins", compound(pins)))
+        parts.append(Part(f"{body.label} pins", "plug-pins", compound(pins), GOLD))
     return parts
 
 
@@ -275,10 +314,10 @@ def arty_parts(plate) -> list[Part]:
 
     shape = slab(board.x0, board.x1, board.y0, board.y1, board.z0, board.z1,
                  arty.outline.corner_radius)
-    parts = [Part(arty.title, "arty-board", shape)]
+    parts = [Part(arty.title, "arty-board", shape, ARTY_WHITE)]
     for n, f in enumerate(boxes(plate, "Rubber foot"), 1):
         parts.append(Part(f"Arty foot {n}", "foot",
-                          cylinder(f.cx, f.cy, f.z0, f.z1, f.x1 - f.x0)))
+                          cylinder(f.cx, f.cy, f.z0, f.z1, f.x1 - f.x0), RUBBER))
     # The hosts: a body HOST_SOCKET_DEPTH deep from its face, and twelve
     # tails from the back of the body down into the board at the pin field,
     # the lower row to the nearer field row.
@@ -286,7 +325,7 @@ def arty_parts(plate) -> list[Part]:
         b = one(plate, f"Pmod host {h.label}")
         face, back = b.y0, b.y0 + D.HOST_SOCKET_DEPTH
         body = box(b.x0, b.x1, face, back, b.z0, b.z1)
-        parts.append(Part(f"Arty host {h.label} body", "host-body", body))
+        parts.append(Part(f"Arty host {h.label} body", "host-body", body, BLACK_PLASTIC))
         fx, fy = at(h.cx, h.cy)
         # The drawing's body outline is centred on its field to a few
         # hundredths, which is the rounding of its figures.
@@ -300,12 +339,12 @@ def arty_parts(plate) -> list[Part]:
             for x in columns(fx, fx, 6):
                 tails.append(pin_y(x, row_z, back - PIN / 2, row_y + PIN / 2))
                 tails.append(pin_z(x, row_y, board.z1, row_z + PIN / 2))
-        parts.append(Part(f"Arty host {h.label} tails", "host-tails", compound(tails)))
+        parts.append(Part(f"Arty host {h.label} tails", "host-tails", compound(tails), GOLD))
     for designator, label, x0, y0, x1, y1, z, _ in P.ARTY_PARTS:
         (px0, py0), (px1, py1) = at(x0, y0), at(x1, y1)
         parts.append(Part(f"Arty {designator}", "arty-tall",
                           box(min(px0, px1), max(px0, px1), min(py0, py1), max(py0, py1),
-                              board.z1, board.z1 + z)))
+                              board.z1, board.z1 + z), TIN))
     return parts
 
 

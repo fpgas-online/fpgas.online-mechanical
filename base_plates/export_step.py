@@ -10,16 +10,20 @@ a plug's pins reaching into its host and the Pi's pins into the socket.  A
 plug landing beside its host instead of in it, or the fan plug a tenth too
 tall, fails here, where the sheet would only look slightly wrong.
 
-The STEP is an assembly, each part a named node, so that a viewer shows
-which solid is what.  The three views are hidden-line projections of
-the same solids, drawn by OpenCascade as SVG and rastered by Inkscape
-exactly as every sheet is, so a rebuild gives the same bytes; the SVGs are
-working files under ``tmp/`` and the PNGs are what is kept.  Looking down
-on the plate; from its right-hand end, the way the sheet's elevation looks,
-so the Pi, the adapter and the Arty read left to right with their heights;
-and from the front left corner, above.
+The STEP is an assembly, each part a named and coloured node, so that a
+viewer shows which solid is what; ``reproducible.normalise_step`` settles
+the colour block OpenCascade writes in hash order.  The three views are
+shaded pictures of the same solids, each part in its colour, drawn by
+``tools/render_solids.py`` without a GPU so that a rebuild gives the same
+bytes: the page and the visible edges come from OpenCascade's hidden-line
+projection of the view, exported as SVG, and the shading is a depth buffer
+in numpy over a fixed mesh; the SVGs are working files under ``tmp/`` and
+the PNGs are what is kept.  Looking down on the plate; from its right-hand
+end, the way the sheet's elevation looks, so the Pi, the adapter and the
+Arty read left to right with their heights; and from the front left
+corner, above.
 
-Run: uv run --no-project --with cadquery --with pillow python base_plates/export_step.py
+Run: uv run --no-project --with cadquery --with pillow --with numpy python base_plates/export_step.py
 """
 
 from __future__ import annotations
@@ -34,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 from base_plates import assembly as A  # noqa: E402
 from base_plates import plates as P  # noqa: E402
 from tools import reproducible  # noqa: E402
-from tools.render_svg import to_png  # noqa: E402
+from tools.render_solids import render  # noqa: E402
 
 OUT = ROOT / "base_plates" / "output"
 RENDERS = OUT / "renders"
@@ -114,8 +118,7 @@ def joints(parts: list[A.Part]) -> list[str]:
             bad.append(f"{pins.name} reach {reach:.2f} mm3 into the hosts, "
                        f"less than {PLUG_REACH} mm of each pin")
     (socket,) = by_group["adapter-socket"]
-    (pi_pins,) = by_group["pi-pins"]
-    inside = pi_pins.shape.intersect(socket.shape).Volume()
+    inside = sum(pins.shape.intersect(socket.shape).Volume() for pins in by_group["pi-pins"])
     if inside < 40 * pin_area * SOCKET_REACH:
         bad.append(f"the Pi's pins reach {inside:.2f} mm3 into the adapter's socket, "
                    f"less than {SOCKET_REACH} mm of each pin")
@@ -127,37 +130,45 @@ def joints(parts: list[A.Part]) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def write_step(parts: list[A.Part], path: Path) -> None:
-    """The parts as a STEP assembly, each a named node, with no colours.
+    """The parts as a STEP assembly, each a named, coloured node.
 
-    No colours because OpenCascade writes a STYLED_ITEM per coloured face
-    in the order of a hash map, which differs from one process to the next,
-    and a file that moves when nothing has changed is what
-    ``tools/reproducible.py`` exists to prevent.  The names come through in
-    a fixed order; they are what a viewer needs to tell the solids apart.
+    OpenCascade writes the colours in the order of a hash map, which
+    differs from one process to the next; ``reproducible.normalise_step``
+    settles that block into a fixed order, so the file is the same twice.
     """
     import cadquery as cq
     asm = cq.Assembly(name=path.stem)
     for p in parts:
-        asm.add(p.shape, name=p.name)
+        asm.add(p.shape, name=p.name, color=cq.Color(*p.color))
     asm.export(str(path))
     reproducible.normalise_step(path, name=path.stem)
 
 
-def project(shape, path: Path, look_from, up, width: int) -> Path:
-    """Draw *shape* seen from *look_from*, *up* up the page, as an SVG.
+def view_frame(look_from, up):
+    """The page's right, up and toward-the-viewer axes, in the model's frame.
 
-    OpenCascade's projector takes only the viewing direction and picks the
-    page's X for itself (``gp_Ax2`` from one direction), so the model is
-    turned about the viewing direction first, until what should be the
-    page's right lies along the X the projector will pick.  A viewer looking
-    along -d with *up* up sees ``up x d`` to their right.
+    A viewer looking along -d with *up* up sees ``up x d`` to their right.
     """
     import cadquery as cq
-    from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
     d = cq.Vector(*look_from).normalized()
     u = cq.Vector(*up)
     u = (u - d * u.dot(d)).normalized()          # up, square to the view
     r = u.cross(d).normalized()                  # the viewer's right
+    return r, u, d
+
+
+def project(shape, path: Path, r, u, d, width: int) -> Path:
+    """*shape*'s visible edges as seen in the frame (r, u, d), as an SVG.
+
+    OpenCascade's projector takes only the viewing direction and picks the
+    page's X for itself (``gp_Ax2`` from one direction), so the model is
+    turned about the viewing direction first, until what should be the
+    page's right lies along the X the projector will pick.  The page's
+    coordinates then come out as (p . r, p . u), which is what the shaded
+    render of the same view draws in.
+    """
+    import cadquery as cq
+    from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
     ax = gp_Ax2(gp_Pnt(), gp_Dir(d.x, d.y, d.z))
     px = cq.Vector(ax.XDirection().X(), ax.XDirection().Y(), ax.XDirection().Z())
     # The turn about d that takes r onto px; u then lands on the projector's
@@ -170,12 +181,6 @@ def project(shape, path: Path, look_from, up, width: int) -> Path:
                              "projectionDir": (d.x, d.y, d.z),
                              "showAxes": False, "showHidden": False,
                              "strokeWidth": -1.0})
-    # A white ground, so the drawing reads on a dark page too.
-    text = path.read_text()
-    head, sep, tail = text.partition("\n>")
-    if not sep:
-        raise SystemExit(f"{path}: not the SVG the exporter writes")
-    path.write_text(f'{head}{sep}\n<rect width="100%" height="100%" fill="white" />{tail}')
     return path
 
 
@@ -200,8 +205,11 @@ def main() -> None:
     RENDERS.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     for name, look_from, up, width in VIEWS:
-        svg = project(whole, WORK / f"{plate.key}-{name}.svg", look_from, up, width)
-        png = to_png(svg, dpi=96, out=RENDERS / f"{plate.key}-{name}.png")
+        r, u, d = view_frame(look_from, up)
+        svg = project(whole, WORK / f"{plate.key}-{name}.svg", r, u, d, width)
+        png = render([(p.shape, p.color) for p in parts], svg,
+                     (r.x, r.y, r.z), (u.x, u.y, u.z), (d.x, d.y, d.z),
+                     RENDERS / f"{plate.key}-{name}.png")
         print(f"{png.relative_to(ROOT)}: seen from {look_from}")
 
 

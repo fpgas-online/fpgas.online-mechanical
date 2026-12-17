@@ -77,9 +77,29 @@ and `verify.py` read, and the export refuses to write a model in which any
 two solids share volume except where one is meant to be inside another --
 a plug's pins in a host, the Pi's pins in the adapter's socket.
 
-The three views are hidden-line projections of that model, rendered the way
-every sheet is so that a rebuild gives the same bytes. From above, with the
-plate's X to the right and Y up, as the data modules have it:
+The three views are shaded pictures of that model, each part in the colour
+of the real thing, drawn without a GPU (`tools/render_solids.py`: a fixed
+mesh, a depth buffer in numpy, the visible edges from OpenCascade's
+hidden-line projection over it) so that a rebuild gives the same bytes.
+The same colours are in the STEP.
+
+| Colour | Part | Why |
+|---|---|---|
+| grey `#B8BABF` | base plate | bare aluminium |
+| orange `#ED731A` | corner cups | a print filament, the sheet's made parts |
+| green `#1F6B38` | Raspberry Pi PCB | the green Raspberry Pi make it |
+| white `#EDEDE3` | Arty A7 PCB | white mask and black silk, as Digilent's product photo of the A7 shows |
+| purple `#612E85` | adapter PCB | no other board here is purple; its maker has not said |
+| black `#1F1F1F` | header, socket, plug and host bodies | black plastic |
+| gold `#D9AD33` | every pin and tail | gold-plated contacts |
+| brass `#C79E4D` | the Pi's standoffs | brass M2.5 standoffs |
+| tin `#BDC2C7` | USB, Ethernet and micro-USB shells | tin-plated steel |
+| cream `#EBEBDB` | the Pi 5's fan connector | a JST SH's white nylon |
+| near-black `#383838` | the Arty's rubber feet | rubber |
+| white `#F5F5F5` | the Pi's pin 1, and the mark at its corner of the header | so that pin 1 reads on the black body and through the adapter |
+
+From above, with the plate's X to the right and Y up, as the data modules
+have it:
 
 <a href="output/renders/arty-pi-above.png"><img src="output/renders/arty-pi-above.png" width="100%" alt="BP-ARTY assembly seen from above"></a>
 
