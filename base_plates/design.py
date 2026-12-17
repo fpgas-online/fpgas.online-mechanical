@@ -198,7 +198,46 @@ def arty_from_step() -> dict:
                       round((f.y0 + f.y1) / 2 - board.y0, 2)) for f in feet)
     return dict(thickness=round(hi - lo, 3), feet_h=heights.pop(), feet_dia=dias.pop(),
                 feet=centres, width=round(board.x1 - board.x0, 2),
-                height=round(board.y1 - board.y0, 2))
+                height=round(board.y1 - board.y0, 2),
+                parts=arty_parts_from_step(m, board, hi))
+
+
+#: How far a STEP solid's centre may lie outside the A7 drawing's outline
+#: of the part it is taken for: the STEP's slab is a fifth of a millimetre
+#: off the DXF's size, and the drawing's bodies are good to about 0.3.
+STEP_PART_SLOP = 1.0
+
+
+def arty_parts_from_step(m, board, top: float) -> list[tuple]:
+    """The Arty's edge connectors, for the assembly model: how tall each is.
+
+    The Ethernet jack J9 and the micro-USB J10 stand on the edge away from
+    the Pi, and the solid model of the plate wants their heights.  Digilent's
+    A7 drawing is a plan and gives none; the rev C STEP does.  Each part is
+    the tallest solid whose centre lies inside the drawing's outline of it,
+    and its outline is the drawing's, not the STEP's, since the STEP's frame
+    is not trusted for a position (see ``dxf_feet``).  J9's height is
+    checked against the figure ``raspberry_pi_camera/optics.py`` quotes for
+    the same shield, which ``raspberry_pi_camera/arty_revc.py`` reads back.
+    """
+    from raspberry_pi_camera.optics import ARTY_REVC_TALLEST
+    a = FPGA["arty-a7"]
+    out = []
+    for f in a.features:
+        if f.kind not in ("ethernet", "usb_power"):
+            continue
+        inside = [s for s in m.solids
+                  if f.x0 - STEP_PART_SLOP <= (s.x0 + s.x1) / 2 - board.x0 <= f.x1 + STEP_PART_SLOP
+                  and f.y0 - STEP_PART_SLOP <= (s.y0 + s.y1) / 2 - board.y0 <= f.y1 + STEP_PART_SLOP]
+        if not inside:
+            raise SystemExit(f"the Arty STEP has nothing where the drawing puts {f.designator}")
+        tall = max(inside, key=lambda s: s.z1)
+        h = round(tall.z1 - top, 2)
+        if f.kind == "ethernet" and abs(h - ARTY_REVC_TALLEST) > 0.01:
+            raise SystemExit(f"the Arty STEP's {f.designator} is {h} tall, not the "
+                             f"{ARTY_REVC_TALLEST} optics.py quotes for its shield")
+        out.append((f.designator, f.label, f.x0, f.y0, f.x1, f.y1, h, tall.name))
+    return out
 
 
 def dxf_feet(arty: dict) -> list[tuple[float, float]]:
@@ -655,6 +694,13 @@ ARTY_PCB_T = {arty_t}
 ARTY_FEET_H = {arty_feet_h}
 ARTY_FEET_DIA = {arty_feet_dia}
 ARTY_FEET = {arty_feet}
+#: The Arty's connectors on the edge away from the Pi, for the assembly
+#: model (export_step.py): (designator, label, x0, y0, x1, y1, height over
+#: the top face, the STEP solid the height is read off), in the Arty's own
+#: frame.  The outlines are fpga/boards.py's, the heights the STEP's.
+ARTY_PARTS = (
+{arty_parts}
+)
 #: The adapter's footprint over the Pi, in the Pi's frame: what has to be
 #: no taller than ADAPTER_UNDER there.
 ADAPTER_OVER_PI = {adapter_over_pi}
@@ -802,6 +848,7 @@ def main() -> None:
         cup_screw_hole=CUP_SCREW_HOLE,
         pi_t=pi_t, pi_t_src=pi_t_src, arty_t=arty["thickness"], arty_feet_h=arty["feet_h"],
         arty_feet_dia=arty["feet_dia"], arty_feet=tuple(arty["feet"]),
+        arty_parts="\n".join(f"    {p!r}," for p in arty["parts"]),
         adapter_over_pi=adapter_over_pi(),
         plates=render_plate(tt, fits, excluded, tt_sources, tt_notes)
         + render_plate(ar, fits, excluded, arty_sources, arty_notes))
