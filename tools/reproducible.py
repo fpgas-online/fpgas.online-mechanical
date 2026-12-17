@@ -179,8 +179,123 @@ def normalise_step(path: Path, *, name: str) -> Path:
             out.append(line)
     if not done:
         raise SystemExit(f"{path}: no FILE_NAME line to pin")
-    path.write_text(STEP_PRODUCT_N.sub(r"\1 1", "".join(out)))
+    path.write_text(settle_step_styles(STEP_PRODUCT_N.sub(r"\1 1", "".join(out))))
     return path
+
+
+#: The entity that starts a STEP file's colour block, see ``settle_step_styles``.
+STEP_STYLE_ROOT = "MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION"
+STEP_ENTITY = re.compile(r"^#(\d+) = (\w+)\((.*)\);$")
+STEP_REF = re.compile(r"#(\d+)")
+#: Where OpenCascade's writer wraps a long entity line, and how it indents
+#: the rest; followed here so that a settled block reads like the rest.
+STEP_LINE = 72
+STEP_INDENT = "    "
+
+
+def settle_step_styles(text: str) -> str:
+    """Put a coloured STEP file's style block into a fixed order.
+
+    When an assembly is written with colours, OpenCascade appends, after
+    the geometry, one MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION
+    per node and under each a STYLED_ITEM per solid, each the head of a
+    chain of six style entities ending at a COLOUR_RGB shared by every
+    solid of that colour.  It emits them by walking a hash map, so the same
+    model gives a different file in every process: the chains come out in
+    another order, their numbers shift, and which solid a COLOUR_RGB is
+    first written under changes.  The geometry before the block does not
+    move.  So the block is rewritten here in an order that depends only on
+    what it says: the representations by the geometry they style, sorted;
+    each one's styled items by the solid they style, sorted; each chain in
+    reading order; a shared colour where it is first wanted.  Then they are
+    numbered again from where the block began, and every reference between
+    them follows.  A file with no colours has no block and is returned as
+    it came.
+    """
+    lines = text.split("\n")
+    start = next((i for i, line in enumerate(lines)
+                  if line.startswith("#") and f" = {STEP_STYLE_ROOT}(" in line), None)
+    if start is None:
+        return text
+    end = next(i for i in range(len(lines) - 1, -1, -1) if lines[i] == "ENDSEC;")
+    # Join the block's wrapped lines back into one line per entity.
+    entities: list[tuple[int, str, str]] = []
+    joined = ""
+    for line in lines[start:end]:
+        if line.startswith("#") and joined:
+            entities.append(_step_entity(joined))
+            joined = ""
+        joined += line.lstrip() if joined else line
+    if joined:
+        entities.append(_step_entity(joined))
+    by_id = {i: (name, args) for i, name, args in entities}
+    first = min(by_id)
+    if sorted(by_id) != list(range(first, first + len(by_id))):
+        raise SystemExit("the STEP's style block is not one run of entity numbers")
+
+    def refs(args: str) -> list[int]:
+        return [int(m) for m in STEP_REF.findall(args)]
+
+    def styled_target(item: int) -> int:
+        return refs(by_id[item][1])[-1]          # the solid the item styles
+
+    roots = []
+    for i, (name, args) in by_id.items():
+        if name == STEP_STYLE_ROOT:
+            *items, context = refs(args)
+            roots.append((context, tuple(sorted(styled_target(it) for it in items)), i, items))
+    roots.sort()
+    renumber: dict[int, int] = {}
+    order: list[int] = []
+
+    def visit(i: int) -> None:
+        if i in renumber:
+            return
+        renumber[i] = first + len(order)
+        order.append(i)
+        for r in refs(by_id[i][1]):
+            if r in by_id:
+                visit(r)
+
+    rewritten: dict[int, str] = {}
+    for context, _, i, items in roots:
+        renumber[i] = first + len(order)
+        order.append(i)
+        items = sorted(items, key=styled_target)
+        for it in items:
+            visit(it)
+        rewritten[i] = "'',(" + ",".join(f"#{renumber[it]}" for it in items) + f"),#{context}"
+    if len(order) != len(by_id):
+        raise SystemExit("the STEP's style block holds entities no representation reaches")
+
+    def renumbered(args: str) -> str:
+        return STEP_REF.sub(lambda m: f"#{renumber.get(int(m.group(1)), int(m.group(1)))}", args)
+
+    out = lines[:start]
+    for i in order:
+        name, args = by_id[i]
+        out += _step_wrap(f"#{renumber[i]} = {name}({rewritten.get(i) or renumbered(args)});")
+    return "\n".join(out + lines[end:])
+
+
+def _step_entity(line: str) -> tuple[int, str, str]:
+    m = STEP_ENTITY.match(line)
+    if not m:
+        raise SystemExit(f"not a STEP entity: {line[:60]}")
+    return int(m.group(1)), m.group(2), m.group(3)
+
+
+def _step_wrap(line: str) -> list[str]:
+    """One entity over as many lines as the writer would have used."""
+    out = []
+    while len(line) > STEP_LINE:
+        cut = max(line.rfind(",", 0, STEP_LINE), line.rfind("(", 0, STEP_LINE))
+        if cut <= 0:
+            break
+        out.append(line[:cut + 1])
+        line = STEP_INDENT + line[cut + 1:]
+    out.append(line)
+    return out
 
 
 # -- what version of the source a sheet was drawn from ----------------------
