@@ -187,6 +187,9 @@ def normalise_step(path: Path, *, name: str) -> Path:
 STEP_STYLE_ROOT = "MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION"
 STEP_ENTITY = re.compile(r"^#(\d+) = (\w+)\((.*)\);$")
 STEP_REF = re.compile(r"#(\d+)")
+#: A STEP string, the first argument of a representation: quoted, a quote
+#: inside it doubled.
+STEP_STRING = re.compile(r"'(?:[^']|'')*'")
 #: Where OpenCascade's writer wraps a long entity line, and how it indents
 #: the rest; followed here so that a settled block reads like the rest.
 STEP_LINE = 72
@@ -243,9 +246,18 @@ def settle_step_styles(text: str) -> str:
     for i, (name, args) in by_id.items():
         if name == STEP_STYLE_ROOT:
             *items, context = refs(args)
-            label = args[:args.index(",")]          # its name, '' as written
-            roots.append((context, tuple(sorted(styled_target(it) for it in items)), label, i, items))
+            named = STEP_STRING.match(args)         # its name, '' as written
+            if not named:
+                raise SystemExit(f"a STEP {STEP_STYLE_ROOT} does not start with its name: {args[:40]}")
+            roots.append((context, tuple(sorted(styled_target(it) for it in items)), named.group(0),
+                          i, items))
     roots.sort()
+    # The order has to come from the content alone: two representations
+    # styling the same solids under the same name would fall through to
+    # the writer's order, which is the thing being removed.
+    keys = [r[:3] for r in roots]
+    if len(set(keys)) != len(keys):
+        raise SystemExit("two of the STEP's presentation representations style the same solids")
     renumber: dict[int, int] = {}
     order: list[int] = []
 
@@ -293,6 +305,11 @@ def _step_wrap(line: str) -> list[str]:
         cut = max(line.rfind(",", 0, STEP_LINE), line.rfind("(", 0, STEP_LINE))
         if cut <= 0:
             break
+        # Never inside a string: a comma in a name would be cut there, and
+        # the join that reads the block back strips the continuation's
+        # leading space, so the name would come back changed.
+        if line[:cut + 1].count("'") % 2:
+            raise SystemExit(f"a STEP entity would wrap inside a string: {line[:60]}")
         out.append(line[:cut + 1])
         line = STEP_INDENT + line[cut + 1:]
     out.append(line)

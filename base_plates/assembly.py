@@ -78,13 +78,16 @@ OVER = 1.0
 #: the fan connector the white nylon of a JST SH, and the pin-1 mark white
 #: so that it reads on the black header.
 ALUMINIUM = (0.72, 0.73, 0.75)
-PRINT_ORANGE = (0.93, 0.45, 0.10)
+#: No channel of any colour times 255 lands on a half: the README's key
+#: quotes each as a hex triple, and a half would round one way in numpy
+#: and another in a reader's head.
+PRINT_ORANGE = (0.93, 0.45, 0.11)
 PI_GREEN = (0.12, 0.42, 0.22)
 ARTY_WHITE = (0.93, 0.93, 0.89)
 ADAPTER_PURPLE = (0.38, 0.18, 0.52)
 BLACK_PLASTIC = (0.12, 0.12, 0.12)
 GOLD = (0.85, 0.68, 0.20)
-BRASS = (0.78, 0.62, 0.30)
+BRASS = (0.78, 0.62, 0.31)
 RUBBER = (0.22, 0.22, 0.22)
 TIN = (0.74, 0.76, 0.78)
 WHITE_NYLON = (0.92, 0.92, 0.86)

@@ -86,13 +86,13 @@ The same colours are in the STEP.
 | Colour | Part | Why |
 |---|---|---|
 | grey `#B8BABF` | base plate | bare aluminium |
-| orange `#ED731A` | corner cups | a print filament, the sheet's made parts |
+| orange `#ED731C` | corner cups | a print filament, the sheet's made parts |
 | green `#1F6B38` | Raspberry Pi PCB | the green Raspberry Pi make it |
 | white `#EDEDE3` | Arty A7 PCB | white mask and black silk, as Digilent's product photo of the A7 shows |
 | purple `#612E85` | adapter PCB | no other board here is purple; its maker has not said |
 | black `#1F1F1F` | header, socket, plug and host bodies | black plastic |
 | gold `#D9AD33` | every pin and tail | gold-plated contacts |
-| brass `#C79E4D` | the Pi's standoffs | brass M2.5 standoffs |
+| brass `#C79E4F` | the Pi's standoffs | brass M2.5 standoffs |
 | tin `#BDC2C7` | USB, Ethernet and micro-USB shells | tin-plated steel |
 | cream `#EBEBDB` | the Pi 5's fan connector | a JST SH's white nylon |
 | near-black `#383838` | the Arty's rubber feet | rubber |
