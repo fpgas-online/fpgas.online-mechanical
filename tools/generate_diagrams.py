@@ -176,8 +176,10 @@ def zero_notes(spec) -> tuple[str, ...]:
     No Pmod HAT Adapter is drawn on a Zero, and the note says why from the
     data: the adapter is a HAT, bolted through a Model B's four holes, and
     a Zero has the upper two of those and nothing where the lower two go.
-    Every figure is the adapter's own data against this board's, in the
-    frame the two share, which is the upper edge the header sits against.
+    Every figure is the adapter's holes against this board's, with the
+    adapter's upper two on MT3 and MT4: how far below those its lower
+    holes and its lower edge fall, against this board's own.  Nothing is
+    measured from either board's edge.
     """
     hat, o = PMOD_HAT.outline, spec.outline
     # Everything from the holes, the adapter's upper two on this board's
