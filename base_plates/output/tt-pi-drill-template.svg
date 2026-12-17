@@ -5,7 +5,7 @@
 <text x="10" y="9.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">DRILL TEMPLATE - BASE PLATE, TT PLATE AND RASPBERRY PI</text>
 <text x="287" y="9.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">BP-DRILL-TT    A4 LANDSCAPE    SCALE 1:1</text>
 <text x="10" y="14.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">A demoboard on the TT plate, a Pi, and the direct Raspmod between them</text>
-<text x="287" y="14.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">v0.0-971-gbbd05dd</text>
+<text x="287" y="14.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">v0.0-973-g5032386</text>
 <rect x="10" y="17.4" width="277" height="9" fill="none" stroke="#000000" stroke-width="0.7"/>
 <text x="148.5" y="25.4" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="9.6022" fill="#000000" text-anchor="middle" font-weight="bold">PRINT AT 100 %   -   DO NOT FIT TO PAGE</text>
 <rect x="117" y="31.4" width="101" height="135" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
