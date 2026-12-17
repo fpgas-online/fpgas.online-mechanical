@@ -98,12 +98,26 @@ RPI_DOCS = "https://www.raspberrypi.com/documentation/computers/raspberry-pi.htm
 RPI_DOCS_FAN = f"{RPI_DOCS}, Raspberry Pi 5 fan connector"
 JST_SH = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
 
+#: The PoE header's pin field: a 2x2 on the 2.54 pitch whose pins the 4B
+#: and 3B+ DXFs (layer PINS_TOP) both put at X 60.23 and 62.77, Y 45.09 and
+#: 47.63, so centred on MT4's X and 6.14 below it.  The 4B drawing's "6.14"
+#: runs down from MT4, not from the board edge, and its "25.75" locates the
+#: SoC from MT3, not this header from the 40-pin's centre: read those two
+#: ways it was placed at (58.25, 49.86), 3.25 left and 3.5 up of where the
+#: pins are.  The 3B+ drawing dimensions it 9.623 from the upper edge,
+#: which is 46.377.  The body drawn round the pins is 5.0 across on both
+#: and 5.0 (4B) or 4.56 (3B+) up; the box here is the 4B's.
+POE_PINS = ((60.23, 45.09), (62.77, 45.09), (60.23, 47.63), (62.77, 47.63))
+POE_CENTRE = (61.5, 46.36)
+
 CLASH_PARTS = (
     ClashPart("PoE header, 3B+ and 4B", ("rpi3bplus", "rpi4b"),
-              58.25 - 2.54, 49.86 - 2.54, 58.25 + 2.54, 49.86 + 2.54, 8.5,
-              "Pi 4 drawing: centre 25.75 from the header's centre and 6.14 from "
-              "the edge, a 2x2 on the 2.54 pitch, as tall as the 40-pin header "
-              "(Z 8.5); the 3B+ drawing's PoE silk is at the same place"),
+              59.0, 43.86, 64.0, 48.86, 8.5,
+              "Pi 4 and 3B+ DXFs, PINS_TOP: a 2x2 on the 2.54 pitch centred "
+              "6.14 below MT4 on its X, body 5 x 5 on the 4B; the 3B+ PDF "
+              "dimensions it 9.623 from the upper edge. Neither drawing gives "
+              "it a Z: 8.5 is the 40-pin header's, the same kind of header, "
+              "ASSUMED"),
     # The drawing names no part.  The outline is 6.0 along the edge and 3.0
     # across: JST's SH catalogue gives a top-entry header B = 6.0 by 2.9
     # for 4 ways only (3 ways is 5.0), and Raspberry Pi's documentation puts
