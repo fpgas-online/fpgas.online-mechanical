@@ -439,18 +439,25 @@ def rpicam_name(rest: str) -> str:
             "or five characters saying which subject")
 
 
-#: The Raspberry Pi family sheets that are not a Pi model's own, by what is
-#: left of the stem once ``rpi`` has been taken off.  The model sheets need
-#: no row: ``rpi5`` leaves ``5`` and the name is RPI-5, which is as short as
-#: a name gets.  The comparison sheet's stem says what it shows in words,
-#: ``rpi-models-compared``, and the word for every model on one outline is
-#: ALL.  A board that is not a Raspberry Pi but takes its HATs is drawn in
-#: the family too, and its stem says whose board it is, which is right for a
-#: file name and too long behind ``RPI-``: ``orangepi-pc`` would be
-#: ``RPI-ORANGEPI-PC``.
+#: The Raspberry Pi family sheets that are not a numbered Pi model's own,
+#: by what is left of the stem once ``rpi`` has been taken off.  The
+#: numbered model sheets need no row: ``rpi5`` leaves ``5`` and the name is
+#: RPI-5, which is as short as a name gets.  The comparison sheet's stem
+#: says what it shows in words, ``rpi-models-compared``, and the word for
+#: every model on one outline is ALL.  A board that is not a Raspberry Pi
+#: but takes its HATs is drawn in the family too, and its stem says whose
+#: board it is, which is right for a file name and too long behind
+#: ``RPI-``: ``orangepi-pc`` would be ``RPI-ORANGEPI-PC``.
 RPI_NAMES = {
     "models-compared": "all",  # the models superimposed on one outline
     "orangepi-pc": "opipc",    # Xunlong's Orange Pi PC
+    # The Zeros are models, but ``zero-w`` is not a digit and a letter, so
+    # they are named here: the model as Raspberry Pi write it, hyphenated.
+    "zero-w": "zero-w",        # Raspberry Pi Zero W
+    "zero-2w": "zero-2w",      # Raspberry Pi Zero 2 W
+    # The 40-pin header and what surrounds it, on five models: GPIO is the
+    # one word every reader of it is looking for.
+    "gpio-clearance": "gpio",
 }
 
 #: What a model sheet's stem leaves behind the lead: a digit and a letter or
