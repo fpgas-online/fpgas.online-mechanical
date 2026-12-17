@@ -439,3 +439,231 @@ def _legend() -> list[tuple[object, str]]:
     return entries
 
 
+# --- the sheet -------------------------------------------------------------------
+
+def _chains(sheet: Sheet, view: View, c: Canvas, obstacles: Obstacles,
+            edge_only: Obstacles, blockers) -> None:
+    """The X chain above the upper edge and the Y chain left of the left
+    edge, both from pin 1, and their labels held against the balloons."""
+    b, z = _edges("rpi4b"), _edges("rpizero_2w")
+    mt = dict((label, (x, y)) for label, x, y in _shared_holes())
+    # The edges, the two shared holes and pin 39.  Not the stack faces,
+    # three values within 4 mm that took three lanes each: they are in the
+    # CLEARANCE table and in the note that measures them from the HAT's end.
+    xs = [(b[0], b[3]), (mt["MT3"][0], mt["MT3"][1]), (48.26, 0.0),
+          (mt["MT4"][0], mt["MT4"][1]), (z[2], z[3]), (b[2], b[3])]
+    values = [(view.x(x), _f(x), view.y(y)) for x, y in xs]
+    base = view.y(b[3])
+    line = base + CHAIN_OFF
+    plan = dims.ordinate_plan(values, base, line, horizontal=True,
+                              zero_pos=view.x(0.0), zero_from=view.y(0.0),
+                              blockers=blockers)
+    dims.ordinate_chain(c, values, base, line, horizontal=True,
+                        zero_pos=view.x(0.0), zero_from=view.y(0.0),
+                        blockers=blockers)
+    for pos, label, start, end, box, reach in plan:
+        obstacles.add_rect(*box, weight=HARD)
+        edge_only.add_segment(pos, start, pos, end, weight=HARD)
+    c.line(view.x(b[0]) - 2.0, line, view.x(max(x for x, _ in xs)) + 2.0, line,
+           w=style.W_THIN, colour=style.C_DIM)
+
+    low_b = next((x, y) for h, x, y in _holes("rpi4b") if h.label == "MT1")
+    low_z = next((x, y) for h, x, y in _holes("rpizero_2w") if h.label == "MT1")
+    # The edges and the lower holes.  Not MT3's 1.27, which with the datum
+    # and the edge put three labels in 4.77 mm and the edge's in a third
+    # lane against the sheet frame; the table has it.
+    ys = [(b[3], b[0]), (z[1], z[0]), (low_z[1], low_z[0]),
+          (low_b[1], low_b[0]), (b[1], b[0])]
+    values = [(view.y(y), _f(y), view.x(x)) for y, x in ys]
+    base = view.x(b[0])
+    line = base - CHAIN_OFF
+    plan = dims.ordinate_plan(values, base, line, horizontal=False,
+                              zero_pos=view.y(0.0), zero_from=view.x(0.0),
+                              blockers=blockers)
+    dims.ordinate_chain(c, values, base, line, horizontal=False,
+                        zero_pos=view.y(0.0), zero_from=view.x(0.0),
+                        blockers=blockers)
+    for pos, label, start, end, box, reach in plan:
+        obstacles.add_rect(*box, weight=HARD)
+        edge_only.add_segment(start, pos, end, pos, weight=HARD)
+    c.line(line, view.y(b[1]) - 2.0, line, view.y(b[3]) + 2.0,
+           w=style.W_THIN, colour=style.C_DIM)
+
+
+#: Where every balloon goes, by part key: which view, the leader's dot and
+#: the ring's centre, both in the pin-1 frame, and which way further rings
+#: run.  Placed by hand, as RPI-ALL places its rows: the views are full of
+#: overlapping parts, and a placer that may land anywhere clear sent four
+#: leaders across the board to the far margin.  Each dot is checked to lie
+#: inside its part before anything is drawn.  The main view's Zero parts
+#: have a row of rings inside the Model B outline, below the Zero's lower
+#: edge, where no model has anything; the wireless can and the SD slot go
+#: out past the left edge, between it and the Y chain; the three stacks
+#: share one leader, ring against ring, out past the right edge.
+BALLOONS = {
+    "poe": ("detail", (51.5, -3.5), (47.3, -4.6), (0.0, -1.0)),
+    "fan": ("detail", None, (58.4, 7.0), (1.0, 0.0)),
+    # Below the UART, not beside it: the Zeros' camera connector stands
+    # between it and anything to its left, a leader's whole length tall.
+    "uart": ("detail", None, (59.1, -15.5), (1.0, 0.0)),
+    "camera": ("detail", (54.9, -15.0), (49.5, -16.5), (1.0, 0.0)),
+    "wireless": ("main", (-0.5, -13.0), (-13.4, -30.0), (0.0, -1.0)),
+    "sd": ("main", (-1.0, -8.3), (-13.4, -14.0), (1.0, 0.0)),
+    "hdmi": ("main", None, (4.0, -32.0), (1.0, 0.0)),
+    "soc_w": ("main", None, (17.0, -32.0), (1.0, 0.0)),
+    "usb_otg": ("main", None, (32.0, -32.0), (1.0, 0.0)),
+    "soc_2w": ("main", (40.0, -11.6), (40.0, -32.0), (1.0, 0.0)),
+    "usb_power": ("main", None, (48.0, -32.0), (1.0, 0.0)),
+    "poe5": ("main", None, (44.0, -41.7), (1.0, 0.0)),
+}
+#: The three stacks nearest the header, one leader to where all three
+#: overlap and a ring for each, in model order.
+STACK_KEYS = ("usb_a_1_rpi3bplus", "ethernet_rpi4b", "usb_a_1_rpi5")
+STACK_RING = (88.0, -4.2)
+
+
+def _balloon_items(view: View, detail: View, obstacles: Obstacles
+                   ) -> list[_Ballooned]:
+    ids = _ids()
+    parts = {p.key: p for p in gc.PARTS}
+    items = []
+
+    def check_dot(key, dot, box):
+        if not (box[0] + 0.3 <= dot[0] <= box[2] - 0.3
+                and box[1] + 0.3 <= dot[1] <= box[3] - 0.3):
+            raise SystemExit(f"{STEM}: the leader dot for {key} at {dot} is not "
+                             f"inside its part {box}")
+
+    for key, (where, dot, ring, row) in BALLOONS.items():
+        p = parts[key]
+        box = _box(p.models[0], p.box)
+        v = detail if where == "detail" else view
+        if dot is None:
+            dot = ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+        check_dot(key, dot, box)
+        models = ("rpizero_w",) if set(p.models) == set(gc.ZEROS) else p.models
+        rings = [(ids[key], *MODEL_LINE[m]) for m in models]
+        first, rest = rings[0], tuple(rings[1:])
+        obstacles.add_rect(*v.pt(box[0], box[1]), *v.pt(box[2], box[3]), pad=0.8)
+        items.append(_Ballooned(first[0], v.pt(*dot), (v.pt(*dot),),
+                                own=len(obstacles.rects) - 1, colour=first[1],
+                                dash=first[2], at=v.pt(*ring), also=rest, row=row,
+                                leader_colour=SHARED_LINE[0]))
+
+    boxes = [_box(parts[k].models[0], parts[k].box) for k in STACK_KEYS]
+    common = (max(b[0] for b in boxes), max(b[1] for b in boxes),
+              min(b[2] for b in boxes), min(b[3] for b in boxes))
+    dot = ((common[0] + common[2]) / 2, (common[1] + common[3]) / 2)
+    for k, b in zip(STACK_KEYS, boxes):
+        check_dot(k, dot, b)
+    rings = [(ids[k], *MODEL_LINE[parts[k].models[0]]) for k in STACK_KEYS]
+    union = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+             max(b[2] for b in boxes), max(b[3] for b in boxes))
+    obstacles.add_rect(*view.pt(union[0], union[1]), *view.pt(union[2], union[3]), pad=0.8)
+    items.append(_Ballooned(rings[0][0], view.pt(*dot), (view.pt(*dot),),
+                            own=len(obstacles.rects) - 1, colour=rings[0][1],
+                            dash=rings[0][2], at=view.pt(*STACK_RING),
+                            also=tuple(rings[1:]), leader_colour=SHARED_LINE[0]))
+    missing = set(parts) - set(BALLOONS) - set(STACK_KEYS)
+    if missing:
+        raise SystemExit(f"{STEM}: no balloon placed for {sorted(missing)}")
+    return items
+
+
+def render_rpi_gpio(*, drawing_no: str, version: str,
+                    sheet_size: str = "A3") -> Sheet:
+    notes, src_lines = _notes(), _sources()
+    main_h = ((MAIN_BBOX[3] - MAIN_BBOX[1]) + MAIN_TOP + MAIN_BOTTOM)
+    band_h, band_cols = Sheet.plan_notes_band(
+        sheet_size, note_blocks(notes, src_lines),
+        max_height=style.SHEET_SIZES[sheet_size][1] - 2 * style.FRAME_MARGIN
+        - main_h - 6.0)
+    sheet = Sheet(sheet_size, TitleBlock(
+        title=TITLE.upper(), subtitle=SUBTITLE, drawing_no=drawing_no, rev="A",
+        version=version, drawn_by="generated", units="mm",
+        material="-  not a made part",
+        tolerance="reference only - the five models' own sheets govern",
+    ), notes_band_height=band_h)
+    sheet.draw_frame()
+    c = sheet.canvas
+    area = sheet.area
+
+    main_rect = Rect(area.x, area.y1 - main_h, MAIN_W, main_h)
+    view = View.fit(main_rect, MAIN_BBOX, margin=MAIN_LEFT, force_scale=1.0,
+                    margin_top=MAIN_TOP, margin_bottom=MAIN_BOTTOM,
+                    margin_right=MAIN_RIGHT)
+    detail_rect = Rect(area.x + MAIN_W, area.y, area.w - MAIN_W, DETAIL_H)
+    detail = View.fit(detail_rect, DETAIL_BBOX, margin=4.0,
+                      force_scale=DETAIL_SCALE, margin_top=8.0,
+                      margin_bottom=2.0, margin_right=4.0)
+    sheet.title.scale = f"{view.scale_label}, detail {detail.scale_label}"
+
+    # --- geometry -----------------------------------------------------------
+    drawn = _draw(c, view)
+    _draw(c, detail, DETAIL_BBOX)
+
+    # The detail's frame on both views: on the main view a thin phantom box
+    # saying what the detail is of, and round the detail itself.
+    for v, label in ((view, "A"), (detail, f"DETAIL A ({detail.scale_label})")):
+        x0, y0 = v.pt(DETAIL_BBOX[0], DETAIL_BBOX[1])
+        x1, y1 = v.pt(DETAIL_BBOX[2], DETAIL_BBOX[3])
+        c.rect(x0, y0, x1 - x0, y1 - y0, weight=style.W_THIN, colour=style.C_DIM,
+               dash=style.D_CENTRE if v is view else None)
+        c.text(x0, y1 + 1.2, label, size=style.T_LABEL, colour=style.C_DIM, bold=True)
+
+    # --- annotation on the views -----------------------------------------------
+    obstacles = Obstacles()
+    edge_only = Obstacles()
+    blockers = [(*view.pt(b[0], b[1]), *view.pt(b[2], b[3])) for _, b in drawn]
+    _chains(sheet, view, c, obstacles, edge_only, blockers)
+    for v in (view, detail):
+        bbox = MAIN_BBOX if v is view else DETAIL_BBOX
+        for m in ("rpi4b", "rpizero_2w"):
+            x0, y0, x1, y1 = _edges(m)
+            for seg in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
+                cut = _clip(*seg, bbox)
+                if cut:
+                    edge_only.add_segment(*v.pt(cut[0], cut[1]), *v.pt(cut[2], cut[3]),
+                                          weight=HARD)
+        for label, x, y in _shared_holes():
+            if _inside((x - 3.1, y - 3.1, x + 3.1, y + 3.1), bbox):
+                obstacles.add_circle(*v.pt(x, y), v.d(gc.HAT_KEEPOUT / 2) + 1.0)
+        x0, y0 = v.pt(DETAIL_BBOX[0], DETAIL_BBOX[1])
+        x1, y1 = v.pt(DETAIL_BBOX[2], DETAIL_BBOX[3])
+        for seg in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
+            edge_only.add_segment(*seg, weight=HARD)
+        obstacles.add_rect(x0, y1, x0 + 30.0, y1 + 4.0, weight=HARD)
+    # The parts drawn on the main view but ballooned in the detail still
+    # stand in the main view, where no balloon may land on them.
+    for m, b in drawn:
+        obstacles.add_rect(*view.pt(b[0], b[1]), *view.pt(b[2], b[3]), pad=0.8)
+    # The header: a balloon on the pin field hides what the sheet is about.
+    # Clipped to each view's frame: a view's transform is not, and the
+    # detail's put the header's rectangle across the main view.
+    f = next(f for f in _spec("rpi4b").features if f.key == "gpio40")
+    for v, bbox in ((view, MAIN_BBOX), (detail, DETAIL_BBOX)):
+        hx0, hy0 = max(f.x0, bbox[0]), max(f.y0, bbox[1])
+        hx1, hy1 = min(f.x1, bbox[2]), min(f.y1, bbox[3])
+        obstacles.add_rect(*v.pt(hx0, hy0), *v.pt(hx1, hy1), pad=1.0, weight=HARD)
+
+    items = _balloon_items(view, detail, obstacles)
+    bounds = sheet.area.inset(4.0)
+    bs.place_balloons(items, obstacles, bounds, c, position_only=edge_only)
+
+    # --- annotation column ------------------------------------------------------
+    rows = _header_rows()
+    title = "HEADER AND HOLES, from pin 1"
+    block = sheet.column_block(sheet.table_height(title, len(rows)))
+    sheet.table(block, title, ["", "X mm", "Y mm", ""], rows,
+                ["start", "end", "end", "start"])
+
+    rows = _clearance_rows()
+    title = "CLEARANCE, from pin 1"
+    block = sheet.column_block(sheet.table_height(title, len(rows)))
+    sheet.table(block, title,
+                ["ID", "PART", "ON", "X0", "X1", "Y0", "Y1", "Z", "Z IS"], rows,
+                ["start", "start", "start", "end", "end", "end", "end", "end", "start"])
+
+    place_legend_and_notes(sheet, _legend(), notes, src_lines, band_cols, STEM)
+    sheet.draw_title_block()
+    return sheet
