@@ -72,10 +72,12 @@ LEGEND_MODELS = (("rpi3bplus", "Pi 3B+"), ("rpi4b", "Pi 4B"), ("rpi5", "Pi 5"),
 #: needed; and the detail low rather than high so that the stacks' balloons,
 #: out past the Model B's right edge, have the top right to themselves.
 MAIN_W = 139.0
-DETAIL_H = 74.0
+DETAIL_H = 82.0
 #: What the detail shows, in the pin-1 frame: MT4 and everything that
-#: crowds round it, out to where the stacks begin.
-DETAIL_BBOX = (45.0, -21.0, 78.0, 10.0)
+#: crowds round it, out to where the stacks begin, and down to the Zeros'
+#: MT2 with its keep-out whole: a circle cut by the frame is not clipped,
+#: it is left out, so the frame reaches past it.
+DETAIL_BBOX = (45.0, -25.5, 78.0, 10.0)
 DETAIL_SCALE = 2.0
 #: The main view's frame in the pin-1 frame: every model's outline and the
 #: stacks past the Model B's right edge.
@@ -190,6 +192,13 @@ def _inside(box, bbox) -> bool:
     return box[0] < bbox[2] and box[2] > bbox[0] and box[1] < bbox[3] and box[3] > bbox[1]
 
 
+def _within(box, bbox) -> bool:
+    """Wholly inside: what a hole's circle has to be to be drawn on a
+    clipped view, since a circle is drawn whole or not at all."""
+    return (bbox[0] <= box[0] and box[2] <= bbox[2]
+            and bbox[1] <= box[1] and box[3] <= bbox[3])
+
+
 def _holes(model: str):
     """(hole, X, Y) of every hole on *model*, in the pin-1 frame."""
     return [(h, *gc.to_pin1(model, h.x, h.y)) for h in BOARDS[gc.BOARD_OF[model]].holes]
@@ -251,15 +260,15 @@ def _draw(c: Canvas, view: View, bbox=None) -> list[tuple]:
 
     # Holes: MT3 and MT4 shared; MT1 and MT2 per outline; the Pi 5's AUX.
     for label, x, y in _shared_holes():
-        if bbox is None or _inside((x - 3.1, y - 3.1, x + 3.1, y + 3.1), bbox):
+        if bbox is None or _within((x - 3.1, y - 3.1, x + 3.1, y + 3.1), bbox):
             _hole(c, view, x, y, BOARDS["rpi4b"].holes[0].dia, *SHARED_LINE, gc.HAT_KEEPOUT)
     for m, line in (("rpi4b", SHARED_LINE), ("rpizero_2w", ZERO_LINE)):
         for h, x, y in _holes(m):
             if h.label in ("MT1", "MT2"):
-                if bbox is None or _inside((x - 3.1, y - 3.1, x + 3.1, y + 3.1), bbox):
+                if bbox is None or _within((x - 3.1, y - 3.1, x + 3.1, y + 3.1), bbox):
                     _hole(c, view, x, y, h.dia, *line, gc.HAT_KEEPOUT)
     for h, x, y in _holes("rpi5"):
-        if h.kind == "aux" and (bbox is None or _inside((x - 2, y - 2, x + 2, y + 2), bbox)):
+        if h.kind == "aux" and (bbox is None or _within((x - 2, y - 2, x + 2, y + 2), bbox)):
             _hole(c, view, x, y, h.dia, *MODEL_LINE["rpi5"], None)
 
     # The header, pin by pin, pin 1 filled; shared by all five.
