@@ -626,3 +626,27 @@ checker that measures the finished PDFs rather than trusting them.
 - [ ] Reshape the adapter to fit every Pi and carry four plugs, against
       ACC-FIT-DRMOD: the PoE header of the 3B+ and 4B is 2.16 too tall
       under it, and a fourth plug goes beyond P3, away from the USB end
+
+## The 40-pin header on five models, and the Zeros  -- DONE, three items open
+- [x] Zero W and Zero 2 W read from Raspberry Pi Ltd's PDFs (no DXF exists
+      for either) into `boards.py`, with sheets of their own, `RPI-ZERO-W`
+      and `RPI-ZERO-2W`; the Pmod HAT Adapter is not overlaid, the sheet
+      computing from the adapter's data why it cannot be bolted on
+- [x] `RPI-GPIO`: the header and what surrounds it on the 3B+, 4B, 5, Zero W
+      and Zero 2 W from pin 1, main view at 1:1 and a 2:1 detail of the
+      pin-40 end, the clearance table with every Z marked labelled, measured
+      or assumed; `raspberry_pi/gpio_clearance.py` holds the data
+- [x] `accessories/pi_under.py`'s PoE header moved to where both DXFs put its
+      pins, (61.5, 46.36), from (58.25, 49.86); `ACC-FIT-DRMOD` redrawn
+- [ ] `boards.py`'s `pin1` is the header box's lower edge plus 1.27, which is
+      0.04 above the pad centre the DXFs show (51.23 on a Model B). `RPI-GPIO`
+      takes its datum from the pin field instead. Fixing the extractor moves
+      the base plates' Pi mapping, and their generated data, by 0.04: do it
+      when the base plates are next regenerated, not on a branch beside them
+- [ ] No Zero height is from a drawing: camera FPC, microSD slot, micro-USB,
+      mini-HDMI and SoC are assumed class figures, flagged on the sheet.
+      Measure a Zero, or identify the parts, and replace them
+- [ ] The Pi 5 UART connector is identified by its place and size only (a
+      4.3 x 7.3 outline dimensioned 6 from MT4); whether it is top- or
+      side-entry is not established, so the taller figure, 4.3, is carried
+

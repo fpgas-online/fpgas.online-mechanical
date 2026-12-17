@@ -4708,3 +4708,36 @@ is what the sheet prints; Tim's decision stands as he answered it, on the
 height is drawn, now says the sheet does not draw that lens and the height
 is `optics.place()` of frame A and the lens; so do its FOCUS note and its
 first source line.
+
+## The 40-pin header on five models, 18 December 2026
+
+Branch `rpi-gpio-clearance`. Three sheets: `RPI-ZERO-W`, `RPI-ZERO-2W` and
+`RPI-GPIO`; design in docs/superpowers/specs/2026-12-18-rpi-gpio-clearance-design.md.
+
+Found on the way. The Pi 4 drawing's "25.75" is the SoC's X from MT3 and its
+"6.14" runs from MT4 down to the PoE header's centre; `pi_under.py` had read
+them as the header's offset from the 40-pin's centre and from the edge, which
+put the PoE 2x2 at (58.25, 49.86). Both DXFs' PINS_TOP put its pads at 60.23
+and 62.77 by 45.09 and 47.63, and the 3B+ PDF dimensions 9.623 from the upper
+edge: (61.5, 46.36). Fixed; the direct Raspmod's verdict is unchanged (the
+body still reaches 48.86, into the strip from 47.01).
+
+The Zero drawings: both vector, neither with a DXF. The Zero W's is a 0.70
+plot with text as outlines (so its hole note was read off the render); the
+Zero 2 W's is 1:1 with text. Their header, holes and edges agree with a Model
+B's against the upper edge to 0.06; nothing on them has a height.
+
+The Pi 5 drawing's side view measures: PCB upper face at -66.65 in the plan's
+frame, pin tips -58.08 (8.57 up), USB stack top -50.85 (15.80), Ethernet
+-52.76 (13.89), PCB 1.42 thick between its two long lines.
+
+`boards.py` `pin1` is y0 + 1.27 = 51.27; the pads say 51.23. Left alone because
+`base_plates/design.py` maps the Pi through it; `RPI-GPIO` uses the field's
+corner, so its holes come out at 1.27 and its edge at 4.77. TODO carries it.
+
+Layout: the main view at 1:1 on the left, the detail at 2:1 bottom right, so
+the stacks' three-ring balloon has the top right; every balloon placed by
+hand from a table (the placer sent four across the board), each dot checked
+to lie in its part. The text had to be cut hard: fifteen parts' provenance
+is 100 mm of band on its own, so SOURCES names the drawings and the module.
+

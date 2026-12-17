@@ -21,6 +21,7 @@ one millimetre on paper and every line weight below is a real pen width.
 | `lens_sheet.py` | The OV5647 lens sheet: a section and a plan of each lens's picture on a board, the fisheye's walked down from the sensor's edge, and every lens figure in tables |
 | `holder_sheet.py` | A camera holder's assembly drawing, one per lens: three views of parts given as boxes, each drawn as the silhouette of its boxes less what a nearer part hides |
 | `rpi_compare_sheet.py` | `RPI-ALL`: the three Raspberry Pi models on the one outline they share |
+| `rpi_gpio_sheet.py` | `RPI-GPIO`: five Raspberry Pi models on the 40-pin header they share, from its pin 1, with a 2:1 detail of the pin-40 end and the clearance table a board on the header is designed from |
 | `enclosure_sheet.py` | Three-view envelope drawings, for the PoE splitters |
 | `template_sheet.py` | A4 portrait drill templates, always 1:1 |
 
@@ -76,12 +77,14 @@ and for a part deliberately not fitted. They are named in `style.py` rather
 than written out at each call site, because a chain-dot and a chain-double-dot
 look nearly alike at A3 and had drifted into six hand-written variants.
 
-One sheet adds three more, and only because none of the three above says what
-it needs to say. `rpi_compare_sheet.py` draws three Raspberry Pi models on one
-outline, where continuous means "shared by all of them" and a long dash, a
+Two sheets add more, and only because none of the three above says what
+they need to say. `rpi_compare_sheet.py` draws three Raspberry Pi models on
+one outline, where continuous means "shared by all of them" and a long dash, a
 short dash and a dot mean one model each. They are a key, not a feature type;
-they live in that module rather than in `style.py`, they appear on no other
-sheet, and the legend on that sheet names all three.
+they live in that module rather than in `style.py`, and the legend on that
+sheet names all three. `rpi_gpio_sheet.py` takes the same three for the same
+three models, so a reader of both sheets meets one dash per model, and adds a
+dash-dot for the two Zeros, which share every part it draws but the SoC.
 
 ## Reserve, then draw
 
