@@ -27,7 +27,7 @@ it, so a new board is a new directory and does not disturb the others.
 | [`fpga/`](fpga/README.md) | `FPGA-*` -- FPGA development boards, one sheet each, with Pmod, USB, Ethernet and LEDs marked |
 | [`fpga/light_pipe/`](fpga/light_pipe/README.md) | `FPGA-LP-ARTY` -- A printed clip that brings the Arty A7's Ethernet LEDs, which face forwards, round to a face you can see from above |
 | [`accessories/`](accessories/README.md) | `ACC-*` -- Parts that are none of the boards above but turn up in the same assemblies, such as Pi-to-Pmod adapters and PoE splitters, with [a comparison of the two Pi-to-Pmod adapters](accessories/raspmod-vs-pmod-hat.md) |
-| [`base_plates/`](base_plates/README.md) | `BP-*` -- A plate carrying a Raspberry Pi and an FPGA board with the direct Raspmod between them, one per board: the TT plate with any demoboard, and the Arty A7 in printed corner cups; every height derived and the standoffs dimensioned |
+| [`base_plates/`](base_plates/README.md) | `BP-*` -- A plate carrying a Raspberry Pi and an FPGA board with the direct Raspmod between them, one per board: the TT plate with any demoboard, and the Arty A7 in printed corner cups; every height derived and the standoffs dimensioned, and the Arty plate's whole assembly as a STEP model, [drawn from three sides](base_plates/README.md#the-assembly) |
 | [`tools/`](tools/README.md) | The [drafting library](tools/drafting/README.md), the generator and the checks |
 
 Which boards and parts a family holds is in its own README, and every sheet
