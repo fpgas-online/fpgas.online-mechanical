@@ -53,27 +53,39 @@ def circles(page):
     return found
 
 
-def find_origin(page):
+#: The mounting hole rectangle every Model B sized Raspberry Pi shares, as
+#: (across, up) in millimetres, and the inset of its lower-left hole from the
+#: board's left and bottom edges.  The Zeros share the inset and the 58
+#: across, on a 30 mm board, so theirs is (58, 23).
+MODEL_B_SPACING = (58.0, 49.0)
+HOLE_INSET = 3.5
+
+
+def find_origin(page, spacing: tuple[float, float] = MODEL_B_SPACING):
     """Locate the board origin and drawing scale from the mounting holes.
 
     Every Raspberry Pi from the Model B onwards places four mounting holes on a
     58 x 49 mm rectangle whose lower-left corner sits 3.5 mm in from the left
-    and bottom edges.  Finding that rectangle pins down both where the board is
-    on the sheet and what scale the drawing was plotted at.  The Pi 5 sheet
-    measures 1.00002 and is a true 1:1 plot; others published by the same
-    company are fit-to-page reductions, so it is measured, never assumed.
+    and bottom edges, and the Zeros on a 58 x 23 one: *spacing* says which.
+    Finding that rectangle pins down both where the board is on the sheet and
+    what scale the drawing was plotted at.  The Pi 5 sheet measures 1.00002
+    and is a true 1:1 plot; others published by the same company are
+    fit-to-page reductions, so it is measured, never assumed.
 
     Returns ``(ox, oy, scale)`` where ``scale`` multiplies sheet millimetres to
     give real millimetres.
     """
+    across, up = spacing
     cands = circles(page)
     best = None
     for cx, cy, _ in cands:
         for ox2, oy2, _ in cands:
             dx, dy = ox2 - cx, oy2 - cy
-            if dx < 40 or dy < 35:
+            # A reduced plot can shrink the pattern to half size; anything
+            # smaller than that is some other pair of circles.
+            if dx < across * 0.5 or dy < up * 0.5:
                 continue
-            sx, sy = 58.0 / dx, 49.0 / dy
+            sx, sy = across / dx, up / dy
             if abs(sx - sy) > 0.02 or not 0.5 < sx < 2.0:
                 continue
 
@@ -85,9 +97,10 @@ def find_origin(page):
                 if best is None or err < best[0]:
                     best = (err, cx, cy, (sx + sy) / 2)
     if best is None:
-        raise SystemExit("could not find the 58 x 49 mm mounting hole pattern")
+        raise SystemExit(f"could not find the {across:g} x {up:g} mm mounting "
+                         "hole pattern")
     _, cx, cy, scale = best
-    return cx - 3.5 / scale, cy - 3.5 / scale, scale
+    return cx - HOLE_INSET / scale, cy - HOLE_INSET / scale, scale
 
 
 def rectangles(segments):
