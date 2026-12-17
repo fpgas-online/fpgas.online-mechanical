@@ -44,6 +44,8 @@ PMOD_SPEC_SOURCE = Source(
 
 HAT_WIDTH = 65.0
 HAT_HEIGHT_SMT = 56.5             # SMT 40-way header; 56.0 for through-hole
+HAT_HEIGHT_TH = 56.0              # through-hole 40-way header
+HAT_HOLE_LAND = 6.2               # the land round each hole, at least
 HAT_CORNER_RADIUS = 3.0
 HAT_HOLE_DIA = 2.75               # M2.5 clearance, drilled 2.75 +/- 0.05
 HAT_HOLES = ((3.5, 3.5), (61.5, 3.5), (3.5, 52.5), (61.5, 52.5))
@@ -125,7 +127,7 @@ PMOD_HAT = BoardSpec(
     outline=Outline(width=HAT_WIDTH, height=HAT_HEIGHT_SMT,
                     corner_radius=HAT_CORNER_RADIUS),
     holes=tuple(
-        Hole(x=x, y=y, dia=HAT_HOLE_DIA, keepout_dia=6.2, label=f"MT{i + 1}")
+        Hole(x=x, y=y, dia=HAT_HOLE_DIA, keepout_dia=HAT_HOLE_LAND, label=f"MT{i + 1}")
         for i, (x, y) in enumerate(sorted(HAT_HOLES, key=lambda p: (p[1], p[0])))
     ),
     pmods=(

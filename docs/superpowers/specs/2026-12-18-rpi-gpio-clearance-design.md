@@ -52,10 +52,13 @@ not gain "not on this board" rows for parts they do carry (camera, SD) but
 deliberately do not draw. Mini-HDMI is not drawn, as HDMI is not on any Pi
 sheet; the clearance sheet still lists it.
 
-The Pmod HAT Adapter is not overlaid on a Zero: its lower two holes are
-49 - 23 = 26 mm below the Zero's upper holes, 19.5 mm past the board's lower
-edge, so only MT3/MT4 can take a standoff and host JC hangs 26 mm past the
-board. The note is computed from the adapter's and the board's data.
+The Pmod HAT Adapter is not overlaid on a Zero. From the holes
+(`accessories/parts.py` HAT_HOLES, 3.5 and 52.5 in a 56.5 outline, against
+the Zero's at 3.5 and 26.5 in 30): its lower two holes are 49 - 23 = 26.0
+below the Zero's MT1/MT2, 49 - 26.5 = 22.5 past the board's lower edge, and
+its lower edge, 3.5 below its holes, 26.0 past that edge; only MT3/MT4 can
+take a standoff and host JC hangs past the board. The note is computed from
+the adapter's and the board's hole data, never from the adapter's edge.
 
 ### The datum
 
@@ -102,7 +105,10 @@ A3, like the family. Main view at 1:1: the five models superimposed on pin 1.
 Aligned there, the Zeros' outline is the upper 30 mm of the Model B outline,
 sharing its top edge, MT3 and MT4, so what the view shows is one top edge,
 one header, two upper holes, and two lower edges with their holes; the HAT
-envelope (65 x 56.5 per the HAT spec, holes on the Pi's) in phantom. Line
+envelope in phantom, placed by its holes on MT1 to MT4 (the spec dimensions
+the 56.0/56.5 outline from the lower edge, holes 3.5 up and 49 apart, so an
+SMT HAT's upper edge is 4.0 above MT3/MT4, Y +5.27, and its lower edge
+-51.23). Line
 types: continuous for what all five share; the three Model B types of
 `RPI-ALL`; one new type for the two Zeros, which share every clearance part
 but the SoC (checked in code before they are drawn once). A 2:1 detail of

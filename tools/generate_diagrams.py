@@ -180,17 +180,27 @@ def zero_notes(spec) -> tuple[str, ...]:
     frame the two share, which is the upper edge the header sits against.
     """
     hat, o = PMOD_HAT.outline, spec.outline
-    # Depth below the upper edge of each board's lower holes and lower edge.
-    hat_low = hat.height - min(h.y for h in PMOD_HAT.holes)
-    zero_low = o.height - min(h.y for h in spec.holes)
+    # Everything from the holes, the adapter's upper two on this board's
+    # MT3 and MT4: how far below those the adapter's lower holes are, and
+    # its lower edge 3.5 below them again, against where this board's own
+    # lower holes and lower edge are.  Not from the adapter's edge: the
+    # specification places the HAT by its holes, with the outline
+    # dimensioned from the LOWER edge, so measured from the upper edge the
+    # SMT variant's extra 0.5 came out as 0.5 more overhang.
+    hat_ys = sorted({h.y for h in PMOD_HAT.holes})
+    zero_ys = sorted({h.y for h in spec.holes})
+    hat_drop = hat_ys[-1] - hat_ys[0]          # upper holes to lower holes
+    zero_drop = zero_ys[-1] - zero_ys[0]
+    zero_edge = zero_ys[-1]                     # upper holes to the lower edge
+    hat_edge = hat_drop + hat_ys[0]             # upper holes to the HAT's lower edge
     return (
         f"The Digilent Pmod HAT Adapter ({PMOD_HAT_SHEET}) is not drawn. Its "
         f"40-pin socket mates with this header, but it is a {hat.width:g} x "
         f"{hat.height:g} HAT bolted through a Model B's four holes: MT3 and "
-        f"MT4 are here, and its other two fall {hat_low - zero_low:.1f} mm "
-        f"below this board's MT1 and MT2, {hat_low - o.height:.1f} mm past "
+        f"MT4 are here, and its other two fall {hat_drop - zero_drop:.1f} mm "
+        f"below this board's MT1 and MT2, {hat_drop - zero_edge:.1f} mm past "
         "its lower edge, so only two standoffs can be fitted and the adapter "
-        f"hangs {hat.height - o.height:.1f} mm past that edge, with Pmod host "
+        f"hangs {hat_edge - zero_edge:.1f} mm past that edge, with Pmod host "
         "JC along its far side. Mini-HDMI is not drawn, as HDMI is not on any "
         "sheet of this family.",
         "The camera connector, the microSD slot and the two micro-USB ports "
