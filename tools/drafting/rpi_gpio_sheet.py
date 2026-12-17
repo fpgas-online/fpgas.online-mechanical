@@ -137,11 +137,10 @@ def _rect(c: Canvas, view: View, box, colour: str, dash: str | None,
     x0, y0, x1, y1 = box
     if bbox is None or (bbox[0] <= x0 and bbox[1] <= y0
                         and x1 <= bbox[2] and y1 <= bbox[3]):
-        if bbox is not None or True:
-            sx0, sy0 = view.pt(x0, y0)
-            sx1, sy1 = view.pt(x1, y1)
-            c.rect(min(sx0, sx1), min(sy0, sy1), abs(sx1 - sx0), abs(sy1 - sy0),
-                   weight=weight, colour=colour, dash=dash)
+        sx0, sy0 = view.pt(x0, y0)
+        sx1, sy1 = view.pt(x1, y1)
+        c.rect(min(sx0, sx1), min(sy0, sy1), abs(sx1 - sx0), abs(sy1 - sy0),
+               weight=weight, colour=colour, dash=dash)
         return
     for seg in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
         cut = _clip(*seg, bbox)
@@ -236,7 +235,10 @@ def _draw(c: Canvas, view: View, bbox=None) -> list[tuple]:
             part_box("zero", _box(models[0], p.box), *ZERO_LINE)
             continue
         for m in models:
-            part_box(m, _box(m, p.box), *MODEL_LINE[m])
+            # A part the models put a few tenths apart is drawn as each
+            # drawing has it, not as one union box three times over.
+            box = p.per_model[m] if p.per_model else p.box
+            part_box(m, _box(m, box), *MODEL_LINE[m])
     for m in gc.MODEL_BS:
         for f, _, _ in gc.stacks(m):
             part_box(m, _box(m, (f.x0, f.y0, f.x1, f.y1)), *MODEL_LINE[m])
@@ -387,8 +389,8 @@ def _notes() -> list[str]:
         f"MT1 to MT4, and its {gc.HAT_KEEPOUT} land. Past its pin-40 end, X "
         f"{hat_end:.2f}: " + "; ".join(_past_hat())
         + f"; the Zeros' camera connector ends at {cam_end - hat_end:+.2f}.",
-        f"{ids['poe']}, the PoE header, stands {poe.z:g} inside the envelope "
-        f"on the 3B+ and 4B; the Pi 5 has it at {ids['poe5']}, by the "
+        f"{ids['poe']}, the PoE header, stands {poe.z:g} tall inside the "
+        f"envelope on the 3B+ and 4B; the Pi 5 has it at {ids['poe5']}, by the "
         "Ethernet jack. The 3B has no PoE header and is otherwise the 3B+. "
         "The Zero drawings show the header unpopulated.",
         "Outlines under 3.2 on a side that the drawings give no height are "
@@ -459,7 +461,9 @@ def _chains(sheet: Sheet, view: View, c: Canvas, obstacles: Obstacles,
     # The edges, the two shared holes and pin 39.  Not the stack faces,
     # three values within 4 mm that took three lanes each: they are in the
     # CLEARANCE table and in the note that measures them from the HAT's end.
-    xs = [(b[0], b[3]), (mt["MT3"][0], mt["MT3"][1]), (48.26, 0.0),
+    f = next(f for f in _spec("rpi4b").features if f.key == "gpio40")
+    p39 = max(x for x, y in f.pin_centres() if abs(y) < 0.01)
+    xs = [(b[0], b[3]), (mt["MT3"][0], mt["MT3"][1]), (p39, 0.0),
           (mt["MT4"][0], mt["MT4"][1]), (z[2], z[3]), (b[2], b[3])]
     values = [(view.x(x), _f(x), view.y(y)) for x, y in xs]
     base = view.y(b[3])

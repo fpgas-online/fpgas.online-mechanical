@@ -653,7 +653,16 @@ def snap_shared(records: list[dict]) -> dict[str, float]:
         # that is what each is snapped by: the Pi 5's plot reads 0.06 low
         # of it and the Zeros' 0.06 high, which pairwise would be 0.12 and
         # is not a disagreement about where the header is.
-        common = max(set(boxes.values()), key=list(boxes.values()).count)
+        ranked = sorted(set(boxes.values()), key=list(boxes.values()).count,
+                        reverse=True)
+        counts = [list(boxes.values()).count(v) for v in ranked]
+        if len(counts) > 1 and counts[0] == counts[1]:
+            raise SystemExit(
+                f"{key} is {SHARED_FEATURES[key]} but no reading is the "
+                f"most common: {counts[0]} sources each give {ranked[0]} and "
+                f"{ranked[1]}. Check the sources before snapping them "
+                "together.")
+        common = ranked[0]
         spread = max(abs(a - b) for box in boxes.values()
                      for a, b in zip(box, common))
         if spread > SHARED_TOL:
