@@ -211,8 +211,9 @@ STEP_PART_SLOP = 1.0
 def arty_parts_from_step(m, board, top: float) -> list[tuple]:
     """The Arty's edge connectors, for the assembly model: how tall each is.
 
-    The Ethernet jack J9 and the micro-USB J10 stand on the edge away from
-    the Pi, and the solid model of the plate wants their heights.  Digilent's
+    The Ethernet jack J9 and the micro-USB J10 stand on the Arty's short
+    edge at its x = 0, which the half turn puts at the plate's far end in
+    X, beside the Pi's USB end; the solid model wants their heights.  Digilent's
     A7 drawing is a plan and gives none; the rev C STEP does.  Each part is
     the tallest solid whose centre lies inside the drawing's outline of it,
     and its outline is the drawing's, not the STEP's, since the STEP's frame
@@ -694,10 +695,11 @@ ARTY_PCB_T = {arty_t}
 ARTY_FEET_H = {arty_feet_h}
 ARTY_FEET_DIA = {arty_feet_dia}
 ARTY_FEET = {arty_feet}
-#: The Arty's connectors on the edge away from the Pi, for the assembly
-#: model (export_step.py): (designator, label, x0, y0, x1, y1, height over
-#: the top face, the STEP solid the height is read off), in the Arty's own
-#: frame.  The outlines are fpga/boards.py's, the heights the STEP's.
+#: The Arty's connectors on its x = 0 edge, which lands at the plate's far
+#: end in X, for the assembly model (export_step.py): (designator, label,
+#: x0, y0, x1, y1, height over the top face, the STEP solid the height is
+#: read off), in the Arty's own frame.  The outlines are fpga/boards.py's,
+#: the heights the STEP's.
 ARTY_PARTS = (
 {arty_parts}
 )

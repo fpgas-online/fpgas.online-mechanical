@@ -125,23 +125,29 @@ def shade(verts: np.ndarray, tris: np.ndarray, rgb, right, up, toward):
     part's front face would otherwise fight it for the pixel.
     """
     r, u, d = (np.array(v, dtype=np.float64) for v in (right, up, toward))
-    page = np.stack([verts @ r, verts @ u], axis=1)      # (n, 2)
-    depth = verts @ d                                     # (n,)
+
+    def dot(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+        # Written out, not ``a @ b``: a matrix product goes to whichever
+        # BLAS kernel the machine has, and a kernel that fuses its
+        # multiply-adds can differ in the last bit, which is a pixel.
+        return a[:, 0] * b[0] + a[:, 1] * b[1] + a[:, 2] * b[2]
+
+    page = np.stack([dot(verts, r), dot(verts, u)], axis=1)      # (n, 2)
+    depth = dot(verts, d)                                         # (n,)
     p0, p1, p2 = (verts[tris[:, k]] for k in range(3))
     n = np.cross(p1 - p0, p2 - p0)
-    length = np.linalg.norm(n, axis=1)
+    length = np.sqrt(n[:, 0] ** 2 + n[:, 1] ** 2 + n[:, 2] ** 2)
     keep = length > 1e-12
     n = n[keep] / length[keep][:, None]
     tris = tris[keep]
-    facing = n @ d
-    front = facing > 1e-9
+    front = dot(n, d) > 1e-9
     n, tris = n[front], tris[front]
     light = np.array(LIGHT, dtype=np.float64)
-    light /= np.linalg.norm(light)
+    light /= math.sqrt(float(light[0] ** 2 + light[1] ** 2 + light[2] ** 2))
     # The light is given in the page's frame; the normals are in the
     # model's, so take the light into the model's frame.
     light_model = light[0] * r + light[1] * u + light[2] * d
-    lambert = np.clip(n @ light_model, 0.0, 1.0)
+    lambert = np.clip(dot(n, light_model), 0.0, 1.0)
     shade_ = AMBIENT + (1.0 - AMBIENT) * lambert
     colour = np.clip(np.round(np.outer(shade_, np.array(rgb) * 255.0)), 0, 255).astype(np.uint8)
     return page[tris], depth[tris], colour

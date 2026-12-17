@@ -243,7 +243,8 @@ def settle_step_styles(text: str) -> str:
     for i, (name, args) in by_id.items():
         if name == STEP_STYLE_ROOT:
             *items, context = refs(args)
-            roots.append((context, tuple(sorted(styled_target(it) for it in items)), i, items))
+            label = args[:args.index(",")]          # its name, '' as written
+            roots.append((context, tuple(sorted(styled_target(it) for it in items)), label, i, items))
     roots.sort()
     renumber: dict[int, int] = {}
     order: list[int] = []
@@ -258,13 +259,13 @@ def settle_step_styles(text: str) -> str:
                 visit(r)
 
     rewritten: dict[int, str] = {}
-    for context, _, i, items in roots:
+    for context, _, label, i, items in roots:
         renumber[i] = first + len(order)
         order.append(i)
         items = sorted(items, key=styled_target)
         for it in items:
             visit(it)
-        rewritten[i] = "'',(" + ",".join(f"#{renumber[it]}" for it in items) + f"),#{context}"
+        rewritten[i] = f"{label},(" + ",".join(f"#{renumber[it]}" for it in items) + f"),#{context}"
     if len(order) != len(by_id):
         raise SystemExit("the STEP's style block holds entities no representation reaches")
 

@@ -115,6 +115,16 @@ jobs:
       - name: make check
         run: make check
 
+      # The assembly's STEP and its shaded views are built by OpenCascade,
+      # numpy and Pillow with no GPU and no clock, and are committed, so
+      # the ones this machine just built must be the committed bytes: that
+      # is the claim tools/render_solids.py and the settled STEP make, and
+      # a second machine is the only thing that can test it.  Only these
+      # files: a sheet is held against its PDF by tools/check_pdfs.py, and
+      # the other families' outputs are restamped by any rebuild.
+      - name: The assembly's STEP and renders are the committed bytes
+        run: git diff --exit-code --stat -- base_plates/output/arty-pi.step base_plates/output/renders
+
       # The output directories as the run left them: freshly rendered if it
       # got as far as make check, and only the committed files if an earlier
       # step is what failed.  tools/check_pdfs.py clears tmp/check-pdfs on its

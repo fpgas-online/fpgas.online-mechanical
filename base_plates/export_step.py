@@ -6,9 +6,11 @@ The solids are ``assembly.py``'s, built from the same boxes the sheet and
 two solids share any volume, except where one is meant to be inside
 another -- a pin in its own body, a plug's pins in a host socket, the Pi's
 pins in the adapter's socket -- and those meetings are checked to be real,
-a plug's pins reaching into its host and the Pi's pins into the socket.  A
-plug landing beside its host instead of in it, or the fan plug a tenth too
-tall, fails here, where the sheet would only look slightly wrong.
+each plug's pins reaching into a host body and the Pi's pins into the
+socket.  A plug landing beside the hosts instead of in one, or the fan
+plug a tenth too tall, fails here, where the sheet would only look
+slightly wrong; that each plug is in ITS host, and not a neighbour's, is
+``verify.py``'s check, from the same boxes.
 
 The STEP is an assembly, each part a named and coloured node, so that a
 viewer shows which solid is what; ``reproducible.normalise_step`` settles

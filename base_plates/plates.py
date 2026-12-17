@@ -31,10 +31,11 @@ ARTY_PCB_T = 1.5
 ARTY_FEET_H = 3.7
 ARTY_FEET_DIA = 8.7
 ARTY_FEET = ((5.0, 5.0), (5.0, 82.0), (104.0, 5.0), (104.0, 82.0))
-#: The Arty's connectors on the edge away from the Pi, for the assembly
-#: model (export_step.py): (designator, label, x0, y0, x1, y1, height over
-#: the top face, the STEP solid the height is read off), in the Arty's own
-#: frame.  The outlines are fpga/boards.py's, the heights the STEP's.
+#: The Arty's connectors on its x = 0 edge, which lands at the plate's far
+#: end in X, for the assembly model (export_step.py): (designator, label,
+#: x0, y0, x1, y1, height over the top face, the STEP solid the height is
+#: read off), in the Arty's own frame.  The outlines are fpga/boards.py's,
+#: the heights the STEP's.
 ARTY_PARTS = (
     ('J10', 'micro-USB J10, programming and console', -0.65, 61.32, 4.56, 68.76, 2.73, 'Micro_USB_AB'),
     ('J9', 'Ethernet RJ45 J9', -0.24, 34.56, 26.057, 53.4, 14.8, 'shielding'),

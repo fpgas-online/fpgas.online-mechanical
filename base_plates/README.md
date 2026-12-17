@@ -29,7 +29,7 @@ every level dimensioned from the plate's top face.
 ```sh
 uv run --no-project --with pdfplumber --with cadquery python base_plates/design.py
 uv run --no-project python base_plates/verify.py
-uv run --no-project --with cadquery --with pillow python base_plates/export_step.py
+uv run --no-project --with cadquery --with pillow --with numpy python base_plates/export_step.py
 ```
 
 ## The sheets
