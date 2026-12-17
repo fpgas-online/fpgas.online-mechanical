@@ -112,7 +112,7 @@
 <circle cx="172.17" cy="135.95" r="1" fill="#ffffff" stroke="#7a7a7a" stroke-width="0.35"/>
 <circle cx="177.25" cy="135.95" r="1" fill="#ffffff" stroke="#7a7a7a" stroke-width="0.35"/>
 <circle cx="177.25" cy="136.03" r="1" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05"/>
-<rect x="72.41" y="128.13" width="10.16" height="10.16" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<rect x="65.99" y="121.21" width="10" height="10" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <rect x="57.51" y="131.47" width="6" height="11.98" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <rect x="200.13" y="176.71" width="30.6" height="10.28" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <circle cx="202.73" cy="184.39" r="1" fill="#ffffff" stroke="#7a7a7a" stroke-width="0.35"/>
@@ -130,18 +130,18 @@
 <circle cx="228.13" cy="179.31" r="1" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05"/>
 <rect x="62.69" y="127.51" width="170.32" height="62.6" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
 <text x="231.51" y="193.61" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="end">board edge, four plugs</text>
-<polygon points="60.51,131.47 61.7169,128.5798 59.9267,128.3927" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="60.51" y1="131.47" x2="62.51" y2="112.33" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="62.51" y1="112.33" x2="67.51" y2="112.33" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
-<text x="68.71" y="111.43" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="start">Fan connector, Pi 5: Z 6.3, NO MARGIN</text>
-<polygon points="77.49,128.13 78.9166,125.3417 77.1462,125.0168" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="77.49" y1="128.13" x2="79.49" y2="117.23" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="79.49" y1="117.23" x2="84.49" y2="117.23" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
-<text x="85.69" y="116.33" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="start">PoE header, 3B+ and 4B: Z 8.5, CLASH</text>
-<polygon points="215.43,176.71 216.2195,173.6791 214.4207,173.745" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05" stroke-linejoin="round"/>
-<line x1="215.43" y1="176.71" x2="213.43" y2="122.13" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
-<line x1="213.43" y1="122.13" x2="208.43" y2="122.13" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
-<text x="207.23" y="121.23" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="end">P4?</text>
+<polygon points="60.51,131.47 61.6369,128.5477 59.8422,128.4099" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="60.51" y1="131.47" x2="62.51" y2="105.41" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="62.51" y1="105.41" x2="67.51" y2="105.41" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
+<text x="68.71" y="104.51" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="start">Fan connector, Pi 5: Z 6.3, NO MARGIN</text>
+<polygon points="70.99,121.21 72.4166,118.4217 70.6462,118.0968" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="70.99" y1="121.21" x2="72.99" y2="110.31" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="72.99" y1="110.31" x2="77.99" y2="110.31" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
+<text x="79.19" y="109.41" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="start">PoE header, 3B+ and 4B: Z 8.5, CLASH</text>
+<polygon points="215.43,176.71 216.232,173.6823 214.433,173.7408" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="215.43" y1="176.71" x2="213.43" y2="115.21" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="213.43" y1="115.21" x2="208.43" y2="115.21" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round"/>
+<text x="207.23" y="114.31" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#7a7a7a" text-anchor="end">P4?</text>
 <rect x="75.89" y="128.21" width="106.2" height="20.72" fill="none" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
 <circle cx="80.73" cy="141.11" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
 <circle cx="85.81" cy="141.11" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35" stroke-dasharray="2.2,1.4"/>
@@ -310,8 +310,8 @@
 <rect x="243" y="27.6556" width="113.9753" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
 <text x="244.8" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE header</text>
 <text x="270.14" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3B+ and 4B</text>
-<text x="304.3947" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">58.25</text>
-<text x="319.9958" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">49.86</text>
+<text x="304.3947" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">61.50</text>
+<text x="319.9958" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">46.36</text>
 <text x="333.3362" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">8.5</text>
 <text x="336.9362" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">CLASH</text>
 <rect x="243" y="33.2111" width="113.9753" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
@@ -379,37 +379,38 @@
 <text x="138.042" y="268.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">boxes are those parts, with their heights. Every model&#x27;s USB</text>
 <text x="138.042" y="273.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">and Ethernet stack stands beyond the adapter&#x27;s far end and is</text>
 <text x="138.042" y="277.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">not drawn.</text>
-<text x="243" y="126.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
-<line x1="243" y1="127.9" x2="405" y2="127.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="243" y="132.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
-<text x="247.542" y="132.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE header, 3B+ and 4B: Z 8.5, CLASH, 2.16 too tall. Pi 4 drawing: centre 25.75 from the header&#x27;s</text>
-<text x="247.542" y="137.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">centre and 6.14 from the edge, a 2x2 on the 2.54 pitch, as tall as the 40-pin header (Z 8.5); the 3B+</text>
-<text x="247.542" y="141.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">drawing&#x27;s PoE silk is at the same place.</text>
-<text x="243" y="147.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
-<text x="247.542" y="147.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Fan connector, Pi 5: Z 6.3, NO MARGIN, clears by only 0.04. Pi 5 drawing: a 3.0 x 6.0 outline beside</text>
-<text x="247.542" y="151.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MT4, a 4-way JST SH header by its size, the fan connector by where Raspberry Pi puts it. Z is a fan</text>
-<text x="247.542" y="156.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">plug in it, JST&#x27;s reference figure; where its wires leave it is UNVERIFIED.</text>
-<text x="243" y="161.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
-<text x="247.542" y="161.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FITS a Pi 3B; a Pi 5 only with NO MARGIN when a fan is plugged in. NOT a Pi 3B+ or a Pi 4B, whose</text>
-<text x="247.542" y="166.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE header, 8.5 tall, is under it.</text>
-<text x="243" y="171.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
-<text x="247.542" y="171.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">P4? is a fourth plug one host pitch, 22.86, beyond P3, and the phantom edge is a board four plugs</text>
-<text x="247.542" y="176.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">wide, 85.16. The Pi has nothing under the board there; grown the other way it meets the Pi&#x27;s USB</text>
-<text x="247.542" y="180.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">and Ethernet stack.</text>
-<text x="243" y="186.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
-<text x="247.542" y="186.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The adapter is ACC-HAT-DRMOD, which governs it, and whose pin mapping is not yet right: its plugs</text>
-<text x="247.542" y="190.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mate in mirror image as drawn.</text>
-<text x="243" y="197.4477" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
-<line x1="243" y1="198.8477" x2="405" y2="198.8477" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
-<text x="243" y="203.5477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
-<text x="247.542" y="203.5477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Adapter: accessories/raspmod_direct.py, ACC-HAT-DRMOD - outline, plugs, socket pin 1</text>
-<text x="243" y="209.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
-<text x="247.542" y="209.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi: raspberry_pi/boards.py - outline, holes and header, from Raspberry Pi Ltd&#x27;s drawings;</text>
-<text x="247.542" y="213.6012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the parts under the adapter from the Pi 4 and Pi 5 drawings, accessories/pi_under.py and</text>
-<text x="247.542" y="218.128" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">pi_composite.py</text>
-<text x="243" y="223.6547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
-<text x="247.542" y="223.6547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pi 5 fan connector: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html,</text>
-<text x="247.542" y="228.1815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi 5 fan connector; JST SH: https://www.jst-mfg.com/product/pdf/eng/eSH.pdf</text>
+<text x="243" y="122.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
+<line x1="243" y1="123.9" x2="405" y2="123.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="243" y="128.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="247.542" y="128.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE header, 3B+ and 4B: Z 8.5, CLASH, 2.16 too tall. Pi 4 and 3B+ DXFs, PINS_TOP: a 2x2 on the</text>
+<text x="247.542" y="133.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.54 pitch centred 6.14 below MT4 on its X, body 5 x 5 on the 4B; the 3B+ PDF dimensions it 9.623</text>
+<text x="247.542" y="137.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">from the upper edge. Neither drawing gives it a Z: 8.5 is the 40-pin header&#x27;s, the same kind of</text>
+<text x="247.542" y="142.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">header, ASSUMED.</text>
+<text x="243" y="147.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
+<text x="247.542" y="147.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Fan connector, Pi 5: Z 6.3, NO MARGIN, clears by only 0.04. Pi 5 drawing: a 3.0 x 6.0 outline beside</text>
+<text x="247.542" y="152.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MT4, a 4-way JST SH header by its size, the fan connector by where Raspberry Pi puts it. Z is a fan</text>
+<text x="247.542" y="156.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">plug in it, JST&#x27;s reference figure; where its wires leave it is UNVERIFIED.</text>
+<text x="243" y="162.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="247.542" y="162.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">FITS a Pi 3B; a Pi 5 only with NO MARGIN when a fan is plugged in. NOT a Pi 3B+ or a Pi 4B, whose</text>
+<text x="247.542" y="166.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">PoE header, 8.5 tall, is under it.</text>
+<text x="243" y="172.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="247.542" y="172.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">P4? is a fourth plug one host pitch, 22.86, beyond P3, and the phantom edge is a board four plugs</text>
+<text x="247.542" y="176.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">wide, 85.16. The Pi has nothing under the board there; grown the other way it meets the Pi&#x27;s USB</text>
+<text x="247.542" y="181.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">and Ethernet stack.</text>
+<text x="243" y="186.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">8.</text>
+<text x="247.542" y="186.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The adapter is ACC-HAT-DRMOD, which governs it, and whose pin mapping is not yet right: its plugs</text>
+<text x="247.542" y="191.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">mate in mirror image as drawn.</text>
+<text x="243" y="197.9745" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
+<line x1="243" y1="199.3745" x2="405" y2="199.3745" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="243" y="204.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="247.542" y="204.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Adapter: accessories/raspmod_direct.py, ACC-HAT-DRMOD - outline, plugs, socket pin 1</text>
+<text x="243" y="209.6012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="247.542" y="209.6012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi: raspberry_pi/boards.py - outline, holes and header, from Raspberry Pi Ltd&#x27;s drawings;</text>
+<text x="247.542" y="214.128" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">the parts under the adapter from the Pi 4 and Pi 5 drawings, accessories/pi_under.py and</text>
+<text x="247.542" y="218.6547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">pi_composite.py</text>
+<text x="243" y="224.1815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="247.542" y="224.1815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Pi 5 fan connector: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html,</text>
+<text x="247.542" y="228.7082" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Raspberry Pi 5 fan connector; JST SH: https://www.jst-mfg.com/product/pdf/eng/eSH.pdf</text>
 <rect x="243" y="237" width="165" height="48" fill="none" stroke="#000000" stroke-width="0.7"/>
 <line x1="243" y1="252" x2="408" y2="252" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
 <text x="245.5" y="245.8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="6.8587" fill="#000000" text-anchor="start" font-weight="bold">RASPMOD, DIRECT, ON A RASPBERRY PI</text>
@@ -418,7 +419,7 @@
 <text x="244.6" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
 <line x1="284.25" y1="263" x2="284.25" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="285.85" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
-<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-936-gca46fa7</text>
+<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-969-gf4edfa6</text>
 <line x1="325.5" y1="263" x2="325.5" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
 <text x="327.1" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
 <text x="327.1" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>

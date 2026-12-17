@@ -15,6 +15,10 @@ Note the Ethernet jack and the USB type A ports swap places between the Pi 3
 and the Pi 4: on the Pi 3B/3B+ and on the Pi 5 the RJ45 sits in the lower right
 corner with the USB ports above it, while on the Pi 4B the RJ45 is in the upper
 right corner with the USB ports below.
+
+The Zeros are 65 x 30 with the same header along the same upper edge and the
+same 3.5 mm hole inset, so against that edge their upper two holes and the
+header are where a Model B's are; their lower edge is 26 mm nearer.
 """
 
 from __future__ import annotations
@@ -26,6 +30,7 @@ BOARDS: dict[str, BoardSpec] = {}
 #: Feature numbers are fixed across the family: a number means the same part on
 #: every sheet.  A model that does not carry the part still gets a row, so a
 #: gap in a schedule reads as "not on this board" rather than as an omission.
+#: The Model B sheets schedule these:
 FEATURE_NUMBERS = {
     1: '40-pin GPIO header',
     2: 'Power input connector',
@@ -33,6 +38,19 @@ FEATURE_NUMBERS = {
     4: 'USB type A, upper pair',
     5: 'USB type A, lower pair',
 }
+
+#: And the Zero sheets these: the two they share with a Model B and their
+#: own three, numbered as raspberry_pi/extract.py explains.
+ZERO_FEATURE_NUMBERS = {
+    1: '40-pin GPIO header',
+    2: 'Power input connector',
+    8: 'Micro-USB OTG',
+    9: 'MicroSD socket',
+    12: 'Camera connector, CSI-2 FPC',
+}
+
+#: The Zeros, in the order their sheets are read.
+ZERO_MODELS = ['rpizero_w', 'rpizero_2w']
 
 
 BOARDS['rpi3b'] = BoardSpec(
@@ -174,6 +192,99 @@ BOARDS['rpi5'] = BoardSpec(
     notes=(
         'Hole IDs are assigned by this drawing and mean the same hole on every Raspberry Pi sheet.',
         'The 40-pin GPIO header position is fixed by the Raspberry Pi HAT specification, so it is the same on every Raspberry Pi sheet.',
+        "Design keep-outs to 6.2 mm diameter around every mounting hole, per the Raspberry Pi HAT specification; KEEPOUT gives what this model's own drawing shows.",
+    ),
+)
+
+BOARDS['rpizero_w'] = BoardSpec(
+    key='rpizero_w',
+    title='Raspberry Pi Zero W',
+    subtitle='65 x 30 mm',
+    family="raspberrypi",
+    front_edge="top",
+    outline=Outline(width=65.0, height=30.0,
+                    corner_radius=3.0),
+    holes=(
+        Hole(x=3.5, y=3.5, dia=2.77, label='MT1', kind='mount', keepout_dia=5.97, tol=None),
+        Hole(x=61.5, y=3.5, dia=2.77, label='MT2', kind='mount', keepout_dia=5.97, tol=None),
+        Hole(x=3.5, y=26.5, dia=2.77, label='MT3', kind='mount', keepout_dia=5.97, tol=None),
+        Hole(x=61.5, y=26.5, dia=2.77, label='MT4', kind='mount', keepout_dia=5.97, tol=None),
+    ),
+    features=(
+        Feature(key='gpio40', label='40-pin GPIO header', kind='header',
+                x0=7.1, y0=24.0, x1=57.9, y1=29.0,
+                number=1,
+                pins=(20, 2), pin1=(8.37, 25.27)),
+        Feature(key='usb_power', label='micro-USB power input', kind='usb_power',
+                x0=50.28, y0=-0.6, x1=57.72, y1=4.68,
+                number=2),
+        Feature(key='usb_otg', label='micro-USB OTG data port', kind='connector',
+                x0=37.68, y0=-0.6, x1=45.12, y1=4.68,
+                number=8),
+        Feature(key='sd', label='microSD card slot', kind='connector',
+                x0=1.68, y0=10.92, x1=13.08, y1=22.865,
+                number=9),
+        Feature(key='camera', label='Camera connector, 22-way CSI-2 FPC', kind='connector',
+                x0=61.609, y0=6.929, x1=65.016, y1=23.028,
+                number=12),
+    ),
+    tolerance='',
+    sources=(
+        Source(label="Mechanical drawing", ref='https://datasheets.raspberrypi.com/rpizero/raspberry-pi-zero-w-mechanical-drawing.pdf',
+               note="Raspberry Pi Ltd"),
+        Source(label="Mounting holes", ref='https://datasheets.raspberrypi.com/rpizero/raspberry-pi-zero-w-mechanical-drawing.pdf',
+               note="The drawing's note reads CORNER RADIUS 3mm, all holes M2.5, and gives no diameter; DIA and KEEPOUT are the hole and keep-out circles measured off the plot, which is reduced (scale 0.70)."),
+    ),
+    notes=(
+        'Hole IDs are assigned by this drawing and mean the same hole on every Raspberry Pi sheet.',
+        'The 40-pin GPIO header position is fixed by the Raspberry Pi HAT specification, so it is the same on every Raspberry Pi sheet: against the upper edge and MT3 and MT4, which this 30 mm tall board puts where a Model B does; only the lower edge is nearer.',
+        "Design keep-outs to 6.2 mm diameter around every mounting hole, per the Raspberry Pi HAT specification; KEEPOUT gives what this model's own drawing shows.",
+        'The source drawing is a reduced plot; its scale was recovered as 0.6997. Treat every dimension on this sheet as +/-0.5, not the +/-0.20 the other models carry.',
+    ),
+)
+
+BOARDS['rpizero_2w'] = BoardSpec(
+    key='rpizero_2w',
+    title='Raspberry Pi Zero 2 W',
+    subtitle='65 x 30 mm',
+    family="raspberrypi",
+    front_edge="top",
+    outline=Outline(width=65.0, height=30.0,
+                    corner_radius=3.0),
+    holes=(
+        Hole(x=3.5, y=3.5, dia=2.68, label='MT1', kind='mount', keepout_dia=5.98, tol=None),
+        Hole(x=61.5, y=3.5, dia=2.68, label='MT2', kind='mount', keepout_dia=5.98, tol=None),
+        Hole(x=3.5, y=26.5, dia=2.68, label='MT3', kind='mount', keepout_dia=5.98, tol=None),
+        Hole(x=61.5, y=26.5, dia=2.68, label='MT4', kind='mount', keepout_dia=5.98, tol=None),
+    ),
+    features=(
+        Feature(key='gpio40', label='40-pin GPIO header', kind='header',
+                x0=7.1, y0=24.0, x1=57.9, y1=29.0,
+                number=1,
+                pins=(20, 2), pin1=(8.37, 25.27)),
+        Feature(key='usb_power', label='micro-USB power input', kind='usb_power',
+                x0=50.28, y0=-0.6, x1=57.72, y1=4.68,
+                number=2),
+        Feature(key='usb_otg', label='micro-USB OTG data port', kind='connector',
+                x0=37.68, y0=-0.6, x1=45.12, y1=4.68,
+                number=8),
+        Feature(key='sd', label='microSD card slot', kind='connector',
+                x0=1.68, y0=10.92, x1=13.08, y1=22.883,
+                number=9),
+        Feature(key='camera', label='Camera connector, 22-way CSI-2 FPC', kind='connector',
+                x0=61.621, y0=6.925, x1=65.006, y1=23.048,
+                number=12),
+    ),
+    tolerance='',
+    sources=(
+        Source(label="Mechanical drawing", ref='https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf',
+               note="Raspberry Pi Ltd"),
+        Source(label="Mounting holes", ref='https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf',
+               note='The drawing gives no hole size; DIA and KEEPOUT are the hole and keep-out circles measured off its 1:1 plot.'),
+    ),
+    notes=(
+        'Hole IDs are assigned by this drawing and mean the same hole on every Raspberry Pi sheet.',
+        'The 40-pin GPIO header position is fixed by the Raspberry Pi HAT specification, so it is the same on every Raspberry Pi sheet: against the upper edge and MT3 and MT4, which this 30 mm tall board puts where a Model B does; only the lower edge is nearer.',
         "Design keep-outs to 6.2 mm diameter around every mounting hole, per the Raspberry Pi HAT specification; KEEPOUT gives what this model's own drawing shows.",
     ),
 )

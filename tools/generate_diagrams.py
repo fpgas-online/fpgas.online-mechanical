@@ -34,6 +34,7 @@ from fpga.boards import FEATURE_NUMBERS as FPGA_NUMBERS  # noqa: E402
 from fpga.light_pipe.adapter import ADAPTER as LIGHT_PIPE  # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI_BOARDS  # noqa: E402
 from raspberry_pi.boards import FEATURE_NUMBERS as RPI_NUMBERS  # noqa: E402
+from raspberry_pi.boards import ZERO_FEATURE_NUMBERS, ZERO_MODELS  # noqa: E402
 from raspberry_pi.orangepi_pc import FEATURE_NUMBERS as OPI_NUMBERS  # noqa: E402
 from raspberry_pi.orangepi_pc import ORANGEPI_PC  # noqa: E402
 from raspberry_pi_camera.boards import (  # noqa: E402
@@ -54,7 +55,7 @@ from tools.drafting.holder_sheet import render_holder  # noqa: E402
 from tools.drafting.lens_sheet import render_lenses  # noqa: E402
 from tools.drafting.lightpipe_sheet import render_light_pipe  # noqa: E402
 from tools.drafting.plate_sheet import render_fitting_guide, render_plate  # noqa: E402
-from tools.drafting import rpi_compare_sheet  # noqa: E402
+from tools.drafting import rpi_compare_sheet, rpi_gpio_sheet  # noqa: E402
 from tinytapeout.mounting_plate.plate import PLATE  # noqa: E402
 from tools.drafting.template_sheet import render_drill_template  # noqa: E402
 from tools.layout import (DRILL_TEMPLATE_STEMS, FAMILY_DIRS,  # noqa: E402
@@ -105,6 +106,10 @@ FPGA_BUNDLE = "fpga-sheets.pdf"
 TT_ORDER = ["tt123-v2.2.5", "tt123-v2.2.6", "v1.2.1", "v1.2.2", "v1.2.3",
             "v2.0.1", "v2.1.0", "v2.1.2", "v3.2", "v3.3"]
 RPI_ORDER = ["rpi3b", "rpi4b", "rpi5"]
+#: The Zeros, read after the Model Bs and their comparison sheet.  Their own
+#: frame and band: a 65 x 30 board in the Model B frame would be a strip
+#: across the top of an 85 x 56 one, at a scale chosen for the big board.
+RPI_ZERO_ORDER = list(ZERO_MODELS)
 #: Boards in the Raspberry Pi family that are not Raspberry Pis, read after
 #: them.  They take the Pis' HATs, which is why they are here, but their
 #: outlines and hole patterns are their own: they are left out of the Pis'
@@ -163,6 +168,48 @@ RPI_NOTES = (
 RPICAM_NOTES = (
     "The component side is the lens side; the connector is on the far face.",
 )
+
+
+def zero_notes(spec) -> tuple[str, ...]:
+    """The notes a Zero sheet carries, in place of RPI_NOTES.
+
+    No Pmod HAT Adapter is drawn on a Zero, and the note says why from the
+    data: the adapter is a HAT, bolted through a Model B's four holes, and
+    a Zero has the upper two of those and nothing where the lower two go.
+    Every figure is the adapter's holes against this board's, with the
+    adapter's upper two on MT3 and MT4: how far below those its lower
+    holes and its lower edge fall, against this board's own.  Nothing is
+    measured from either board's edge.
+    """
+    hat, o = PMOD_HAT.outline, spec.outline
+    # Everything from the holes, the adapter's upper two on this board's
+    # MT3 and MT4: how far below those the adapter's lower holes are, and
+    # its lower edge 3.5 below them again, against where this board's own
+    # lower holes and lower edge are.  Not from the adapter's edge: the
+    # specification places the HAT by its holes, with the outline
+    # dimensioned from the LOWER edge, so measured from the upper edge the
+    # SMT variant's extra 0.5 came out as 0.5 more overhang.
+    hat_ys = sorted({h.y for h in PMOD_HAT.holes})
+    zero_ys = sorted({h.y for h in spec.holes})
+    hat_drop = hat_ys[-1] - hat_ys[0]          # upper holes to lower holes
+    zero_drop = zero_ys[-1] - zero_ys[0]
+    zero_edge = zero_ys[-1]                     # upper holes to the lower edge
+    hat_edge = hat_drop + hat_ys[0]             # upper holes to the HAT's lower edge
+    return (
+        f"The Digilent Pmod HAT Adapter ({PMOD_HAT_SHEET}) is not drawn. Its "
+        f"40-pin socket mates with this header, but it is a {hat.width:g} x "
+        f"{hat.height:g} HAT bolted through a Model B's four holes: MT3 and "
+        f"MT4 are here, and its other two fall {hat_drop - zero_drop:.1f} mm "
+        f"below this board's MT1 and MT2, {hat_drop - zero_edge:.1f} mm past "
+        "its lower edge, so only two standoffs can be fitted and the adapter "
+        f"hangs {hat_edge - zero_edge:.1f} mm past that edge, with Pmod host "
+        "JC along its far side. Mini-HDMI is not drawn, as HDMI is not on any "
+        "sheet of this family.",
+        "The camera connector, the microSD slot and the two micro-USB ports "
+        "are drawn because a pHAT covers them; the drawing gives none of them "
+        "a height. The header is drawn with its pins: the Zero W and Zero 2 W "
+        "ship without them unless bought as the WH or 2WH.",
+    )
 
 
 def position_stem(key: str) -> str:
@@ -531,6 +578,30 @@ def rpi_sheets() -> list[tuple[str, Path, "BoardSpec"]]:
             for key in RPI_ORDER]
 
 
+def rpi_zero_sheets() -> list[tuple[str, Path, "BoardSpec"]]:
+    """The Zero sheets: drawing name, path, spec.
+
+    Apart from ``rpi_sheets`` because they are read after the comparison
+    sheet, which is of the Model Bs, and are drawn in a frame of their own.
+    """
+    rpi_dir = FAMILY_DIRS["raspberry-pi"]
+    return [(drawing_name("raspberry-pi", slug(key)),
+             rpi_dir / f"{slug(key)}.svg", RPI_BOARDS[key])
+            for key in RPI_ZERO_ORDER]
+
+
+def rpi_gpio() -> tuple[str, Path, str]:
+    """The header clearance sheet: drawing name, path, outline entry.
+
+    Beside ``rpi_compare`` for the same reason: drawn from five models by
+    a module of its own, with no one spec to take a title from.
+    """
+    stem = rpi_gpio_sheet.STEM
+    name = drawing_name("raspberry-pi", stem)
+    return (name, FAMILY_DIRS["raspberry-pi"] / f"{stem}.svg",
+            f"{name}  {rpi_gpio_sheet.TITLE}  -  {rpi_gpio_sheet.SUBTITLE}")
+
+
 def rpi_other_sheets() -> list[tuple[str, Path, "BoardSpec"]]:
     """The sheets of the boards in ``RPI_OTHERS``: drawing name, path, spec.
 
@@ -743,6 +814,11 @@ def bundles() -> list[Bundle]:
                  for name, path, spec in rpi_sheets()]
     _, compare_path, compare_label = rpi_compare()
     rpi_pages.append((compare_path.with_suffix(".pdf"), compare_label))
+    # The Zeros, then the sheet that puts all five models on one header.
+    rpi_pages += [(path.with_suffix(".pdf"), _label(name, spec))
+                  for name, path, spec in rpi_zero_sheets()]
+    _, gpio_path, gpio_label = rpi_gpio()
+    rpi_pages.append((gpio_path.with_suffix(".pdf"), gpio_label))
     # Then the boards that take the Pis' HATs without being Pis.
     rpi_pages += [(path.with_suffix(".pdf"), _label(name, spec))
                   for name, path, spec in rpi_other_sheets()]
@@ -828,6 +904,27 @@ def draw_sheets():
         drawing_no=compare_name, version=VERSION,
         view_bbox=rpi_frame, band_height=rpi_band)
     yield sheet, compare_path, f"{compare_name} ({rpi_compare_sheet.TITLE})"
+
+    # The Zeros: one frame and one band for the pair, as for the Model Bs,
+    # with no adapter overlaid (zero_notes says why) and their own schedule.
+    zero_frame = shared_view_frame([RPI_BOARDS[k] for k in RPI_ZERO_ORDER],
+                                   None)
+    zero_band = max(planned_band_height(RPI_BOARDS[k],
+                                        extra_notes=zero_notes(RPI_BOARDS[k]),
+                                        view_bbox=zero_frame)
+                    for k in RPI_ZERO_ORDER)
+    for name, path, spec in rpi_zero_sheets():
+        sheet = render_board(spec, drawing_no=name, version=VERSION,
+                             extra_notes=zero_notes(spec),
+                             family_numbers=ZERO_FEATURE_NUMBERS,
+                             view_bbox=zero_frame, band_height=zero_band)
+        yield sheet, path, f"{name} ({spec.title})"
+
+    # The header and what surrounds it, on all five models at once.
+    gpio_name, gpio_path, _ = rpi_gpio()
+    sheet = rpi_gpio_sheet.render_rpi_gpio(drawing_no=gpio_name,
+                                           version=VERSION)
+    yield sheet, gpio_path, f"{gpio_name} ({rpi_gpio_sheet.TITLE})"
 
     # The boards that take the Pis' HATs without being Pis.  Out of the Pis'
     # shared frame and band, which exist because every Model B Pi is one

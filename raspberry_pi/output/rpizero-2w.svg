@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="420mm" height="297mm" viewBox="0 0 420 297">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+<rect x="5" y="5" width="410" height="287" fill="none" stroke="#888888" stroke-width="0.25"/>
+<rect x="20" y="12" width="388" height="273" fill="none" stroke="#000000" stroke-width="0.7"/>
+<text x="52.3333" y="289.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">1</text>
+<text x="52.3333" y="9.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">1</text>
+<line x1="84.6667" y1="292" x2="84.6667" y2="285" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="84.6667" y1="12" x2="84.6667" y2="5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="117" y="289.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">2</text>
+<text x="117" y="9.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">2</text>
+<line x1="149.3333" y1="292" x2="149.3333" y2="285" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="149.3333" y1="12" x2="149.3333" y2="5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="181.6667" y="289.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">3</text>
+<text x="181.6667" y="9.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">3</text>
+<line x1="214" y1="292" x2="214" y2="285" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="214" y1="12" x2="214" y2="5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="246.3333" y="289.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">4</text>
+<text x="246.3333" y="9.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">4</text>
+<line x1="278.6667" y1="292" x2="278.6667" y2="285" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="278.6667" y1="12" x2="278.6667" y2="5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="311" y="289.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">5</text>
+<text x="311" y="9.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">5</text>
+<line x1="343.3333" y1="292" x2="343.3333" y2="285" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="343.3333" y1="12" x2="343.3333" y2="5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="375.6667" y="289.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">6</text>
+<text x="375.6667" y="9.75" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">6</text>
+<text x="12.5" y="252.125" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">D</text>
+<text x="411.5" y="252.125" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">D</text>
+<line x1="5" y1="216.75" x2="20" y2="216.75" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="408" y1="216.75" x2="415" y2="216.75" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="12.5" y="183.875" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">C</text>
+<text x="411.5" y="183.875" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">C</text>
+<line x1="5" y1="148.5" x2="20" y2="148.5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="408" y1="148.5" x2="415" y2="148.5" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="12.5" y="115.625" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">B</text>
+<text x="411.5" y="115.625" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">B</text>
+<line x1="5" y1="80.25" x2="20" y2="80.25" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="408" y1="80.25" x2="415" y2="80.25" stroke="#888888" stroke-width="0.25" stroke-linecap="round"/>
+<text x="12.5" y="47.375" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">A</text>
+<text x="411.5" y="47.375" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="middle">A</text>
+<line x1="210" y1="297" x2="210" y2="280" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="210" y1="17" x2="210" y2="0" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="0" y1="148.5" x2="25" y2="148.5" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="403" y1="148.5" x2="420" y2="148.5" stroke="#000000" stroke-width="0.7" stroke-linecap="round"/>
+<rect x="88.684" y="54.9" width="101.6" height="10" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="91.224" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="96.304" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="101.384" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="106.464" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="111.544" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="116.624" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="121.704" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="126.784" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="131.864" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="136.944" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="142.024" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="147.104" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="152.184" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="157.264" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="162.344" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="167.424" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="172.504" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="177.584" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="182.664" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="187.744" cy="62.44" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="91.224" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="96.304" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="101.384" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="106.464" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="111.544" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="116.624" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="121.704" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="126.784" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="131.864" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="136.944" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="142.024" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="147.104" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="152.184" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="157.264" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="162.344" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="167.424" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="172.504" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="177.584" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="182.664" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="187.744" cy="57.36" r="1" fill="#ffffff" stroke="#a00000" stroke-width="0.35"/>
+<circle cx="91.224" cy="62.36" r="1" fill="#a00000" stroke="#a00000" stroke-width="0.05"/>
+<rect x="175.044" y="103.54" width="14.88" height="10.56" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="149.844" y="103.54" width="14.88" height="10.56" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="77.844" y="67.134" width="22.8" height="23.926" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<rect x="197.726" y="66.804" width="6.77" height="32.246" fill="#f0f0f0" stroke="#a00000" stroke-width="0.35"/>
+<path d="M 80.4840 112.9000 L 198.4840 112.9000 A 6.0000 6.0000 0 0 0 204.4840 106.9000 L 204.4840 58.9000 A 6.0000 6.0000 0 0 0 198.4840 52.9000 L 80.4840 52.9000 A 6.0000 6.0000 0 0 0 74.4840 58.9000 L 74.4840 106.9000 A 6.0000 6.0000 0 0 0 80.4840 112.9000 L 198.4840 112.9000 Z" fill="none" stroke="#000000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="81.484" cy="105.9" r="5.98" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="81.484" cy="105.9" r="2.68" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="77.204" y1="105.9" x2="85.764" y2="105.9" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="81.484" y1="110.18" x2="81.484" y2="101.62" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="197.484" cy="105.9" r="5.98" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="197.484" cy="105.9" r="2.68" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="193.204" y1="105.9" x2="201.764" y2="105.9" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="197.484" y1="110.18" x2="197.484" y2="101.62" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="81.484" cy="59.9" r="5.98" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="81.484" cy="59.9" r="2.68" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="77.204" y1="59.9" x2="85.764" y2="59.9" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="81.484" y1="64.18" x2="81.484" y2="55.62" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="197.484" cy="59.9" r="5.98" fill="none" stroke="#7a7a7a" stroke-width="0.25" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<circle cx="197.484" cy="59.9" r="2.68" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
+<line x1="193.204" y1="59.9" x2="201.764" y2="59.9" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="197.484" y1="64.18" x2="197.484" y2="55.62" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="139.484" cy="59.9" r="1.05" fill="#ffffff" stroke="#ffffff" stroke-width="0.05"/>
+<circle cx="139.484" cy="59.9" r="0.65" fill="#a00000" stroke="#a00000" stroke-width="0.05"/>
+<line x1="139.484" y1="59.9" x2="139.484" y2="67.7" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="139.484" cy="70.9" r="3.2" fill="#ffffff" stroke="#a00000" stroke-width="0.25"/>
+<text x="139.484" y="72.15" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="89.244" cy="79.097" r="1.05" fill="#ffffff" stroke="#ffffff" stroke-width="0.05"/>
+<circle cx="89.244" cy="79.097" r="0.65" fill="#a00000" stroke="#a00000" stroke-width="0.05"/>
+<line x1="89.244" y1="79.097" x2="103.544" y2="79.097" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="106.744" cy="79.097" r="3.2" fill="#ffffff" stroke="#a00000" stroke-width="0.25"/>
+<text x="106.744" y="80.347" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="middle" font-weight="bold">9</text>
+<circle cx="201.111" cy="82.927" r="1.05" fill="#ffffff" stroke="#ffffff" stroke-width="0.05"/>
+<circle cx="201.111" cy="82.927" r="0.65" fill="#a00000" stroke="#a00000" stroke-width="0.05"/>
+<line x1="201.111" y1="82.927" x2="194.356" y2="79.027" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="191.5847" cy="77.427" r="3.2" fill="#ffffff" stroke="#a00000" stroke-width="0.25"/>
+<text x="191.5847" y="78.677" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="middle" font-weight="bold">12</text>
+<circle cx="182.484" cy="108.82" r="1.05" fill="#ffffff" stroke="#ffffff" stroke-width="0.05"/>
+<circle cx="182.484" cy="108.82" r="0.65" fill="#a00000" stroke="#a00000" stroke-width="0.05"/>
+<line x1="182.484" y1="108.82" x2="185.0204" y2="99.3539" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="185.8486" cy="96.263" r="3.2" fill="#ffffff" stroke="#a00000" stroke-width="0.25"/>
+<text x="185.8486" y="97.513" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="157.284" cy="108.82" r="1.05" fill="#ffffff" stroke="#ffffff" stroke-width="0.05"/>
+<circle cx="157.284" cy="108.82" r="0.65" fill="#a00000" stroke="#a00000" stroke-width="0.05"/>
+<line x1="157.284" y1="108.82" x2="159.8204" y2="99.3539" stroke="#a00000" stroke-width="0.25" stroke-linecap="round"/>
+<circle cx="160.6486" cy="96.263" r="3.2" fill="#ffffff" stroke="#a00000" stroke-width="0.25"/>
+<text x="160.6486" y="97.513" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#a00000" text-anchor="middle" font-weight="bold">8</text>
+<line x1="74.484" y1="123.1" x2="74.484" y2="114.1" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="74.484" y="126.0813" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 74.484 126.0813)">0</text>
+<line x1="81.484" y1="123.1" x2="81.484" y2="110.78" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="81.484" y1="101.02" x2="81.484" y2="92.06" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="81.484" y1="66.134" x2="81.484" y2="64.98" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="81.484" y="128.5335" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 81.484 128.5335)">3.50</text>
+<line x1="197.484" y1="123.1" x2="197.484" y2="110.78" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="197.484" y1="101.02" x2="197.484" y2="100.05" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="197.484" y1="65.804" x2="197.484" y2="64.98" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="197.484" y="129.5148" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 197.484 129.5148)">61.50</text>
+<line x1="65.484" y1="112.9" x2="73.284" y2="112.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="63.484" y="114.15" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">0</text>
+<line x1="65.484" y1="105.9" x2="76.404" y2="105.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="63.484" y="107.15" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">3.50</text>
+<line x1="65.484" y1="59.9" x2="76.404" y2="59.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="63.484" y="61.15" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">26.50</text>
+<line x1="74.484" y1="51.7" x2="74.484" y2="38.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="204.484" y1="51.7" x2="204.484" y2="38.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="74.484" y1="40.9" x2="204.484" y2="40.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="74.484,40.9 77.484,41.8 77.484,40" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="204.484,40.9 201.484,40 201.484,41.8" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="139.484" y="39.1907" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle">65.00</text>
+<line x1="205.684" y1="112.9" x2="218.484" y2="112.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="205.684" y1="52.9" x2="218.484" y2="52.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="216.484" y1="112.9" x2="216.484" y2="52.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="216.484,112.9 217.384,109.9 215.584,109.9" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<polygon points="216.484,52.9 215.584,55.9 217.384,55.9" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="214.7747" y="82.9" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="middle" transform="rotate(-90 214.7747 82.9)">30.00</text>
+<circle cx="74.484" cy="112.9" r="2" fill="none" stroke="#004c99" stroke-width="0.25"/>
+<path d="M 74.484 112.9 L 76.484 112.9 A 2.0 2.0 0 0 1 74.484 110.9 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 74.484 112.9 L 72.484 112.9 A 2.0 2.0 0 0 1 74.484 114.9 Z" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="202.684,54.7 200.1448,52.8663 199.5547,54.5668" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<line x1="202.684" y1="54.7" x2="183.0867" y2="47.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="183.0867" y1="47.9" x2="178.0867" y2="47.9" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<text x="176.8867" y="47" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#004c99" text-anchor="end">R3.00 (4 places), board outline</text>
+<text x="243" y="18.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">HOLE SCHEDULE</text>
+<line x1="243" y1="19.9" x2="405" y2="19.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<rect x="243" y="22.1" width="81.333" height="5.5556" fill="#e6e6e6" stroke="#000000" stroke-width="0.25"/>
+<text x="244.8" y="25.8778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">ID</text>
+<text x="264.7915" y="25.8778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end" font-weight="bold">X mm</text>
+<text x="278.1287" y="25.8778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end" font-weight="bold">Y mm</text>
+<text x="295.3291" y="25.8778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end" font-weight="bold">DIA mm</text>
+<text x="322.533" y="25.8778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end" font-weight="bold">KEEPOUT mm</text>
+<rect x="243" y="27.6556" width="81.333" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="244.8" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MT1</text>
+<text x="264.7915" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">3.50</text>
+<text x="278.1287" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">3.50</text>
+<text x="295.3291" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">2.68</text>
+<text x="322.533" y="31.4333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">5.98</text>
+<rect x="243" y="33.2111" width="81.333" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="244.8" y="36.9889" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MT2</text>
+<text x="264.7915" y="36.9889" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">61.50</text>
+<text x="278.1287" y="36.9889" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">3.50</text>
+<text x="295.3291" y="36.9889" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">2.68</text>
+<text x="322.533" y="36.9889" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">5.98</text>
+<rect x="243" y="38.7667" width="81.333" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="244.8" y="42.5444" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MT3</text>
+<text x="264.7915" y="42.5444" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">3.50</text>
+<text x="278.1287" y="42.5444" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">26.50</text>
+<text x="295.3291" y="42.5444" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">2.68</text>
+<text x="322.533" y="42.5444" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">5.98</text>
+<rect x="243" y="44.3222" width="81.333" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="244.8" y="48.1" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">MT4</text>
+<text x="264.7915" y="48.1" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">61.50</text>
+<text x="278.1287" y="48.1" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">26.50</text>
+<text x="295.3291" y="48.1" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">2.68</text>
+<text x="322.533" y="48.1" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">5.98</text>
+<line x1="253.1088" y1="22.1" x2="253.1088" y2="49.8778" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="266.5915" y1="22.1" x2="266.5915" y2="49.8778" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="279.9287" y1="22.1" x2="279.9287" y2="49.8778" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="297.1291" y1="22.1" x2="297.1291" y2="49.8778" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="243" y="59.3778" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">FEATURE SCHEDULE</text>
+<line x1="243" y1="60.7778" x2="405" y2="60.7778" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<rect x="243" y="62.9778" width="124.4946" height="5.5556" fill="#e6e6e6" stroke="#000000" stroke-width="0.25"/>
+<text x="246.7625" y="66.7556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle" font-weight="bold">#</text>
+<text x="252.325" y="66.7556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">FEATURE</text>
+<text x="337.8965" y="66.7556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end" font-weight="bold">X EXTENT mm</text>
+<text x="365.6946" y="66.7556" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end" font-weight="bold">Y EXTENT mm</text>
+<rect x="243" y="68.5333" width="124.4946" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="246.7625" y="72.3111" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle">1</text>
+<text x="252.325" y="72.3111" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">40-pin GPIO header</text>
+<text x="337.8965" y="72.3111" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">7.10 to 57.90</text>
+<text x="365.6946" y="72.3111" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">24.00 to 29.00</text>
+<rect x="243" y="74.0889" width="124.4946" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="246.7625" y="77.8667" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle">2</text>
+<text x="252.325" y="77.8667" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">micro-USB power input</text>
+<text x="337.8965" y="77.8667" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">50.28 to 57.72</text>
+<text x="365.6946" y="77.8667" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">-0.60 to 4.68</text>
+<rect x="243" y="79.6444" width="124.4946" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="246.7625" y="83.4222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle">8</text>
+<text x="252.325" y="83.4222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">micro-USB OTG data port</text>
+<text x="337.8965" y="83.4222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">37.68 to 45.12</text>
+<text x="365.6946" y="83.4222" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">-0.60 to 4.68</text>
+<rect x="243" y="85.2" width="124.4946" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="246.7625" y="88.9778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle">9</text>
+<text x="252.325" y="88.9778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">microSD card slot</text>
+<text x="337.8965" y="88.9778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">1.68 to 13.08</text>
+<text x="365.6946" y="88.9778" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">10.92 to 22.88</text>
+<rect x="243" y="90.7556" width="124.4946" height="5.5556" fill="none" stroke="#000000" stroke-width="0.25"/>
+<text x="246.7625" y="94.5333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="middle">12</text>
+<text x="252.325" y="94.5333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Camera connector, 22-way CSI-2 FPC</text>
+<text x="337.8965" y="94.5333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">61.62 to 65.01</text>
+<text x="365.6946" y="94.5333" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="end">6.92 to 23.05</text>
+<line x1="250.525" y1="62.9778" x2="250.525" y2="96.3111" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="311.7529" y1="62.9778" x2="311.7529" y2="96.3111" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<line x1="339.6965" y1="62.9778" x2="339.6965" y2="96.3111" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="243" y="105.8111" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">LEGEND</text>
+<line x1="243" y1="107.2111" x2="405" y2="107.2111" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<line x1="243" y1="111.7111" x2="263" y2="111.7111" stroke="#000000" stroke-width="0.5" stroke-linecap="round"/>
+<text x="266" y="112.9611" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Board outline</text>
+<line x1="243" y1="116.3111" x2="263" y2="116.3111" stroke="#a00000" stroke-width="0.35" stroke-linecap="round"/>
+<text x="266" y="117.5611" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Component body, scheduled</text>
+<line x1="243" y1="120.9111" x2="263" y2="120.9111" stroke="#7a7a7a" stroke-width="0.25" stroke-linecap="round" stroke-dasharray="6.0,1.4,0.7,1.4,0.7,1.4"/>
+<text x="266" y="122.1611" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Hole keep-out</text>
+<line x1="243" y1="125.5111" x2="263" y2="125.5111" stroke="#004c99" stroke-width="0.25" stroke-linecap="round"/>
+<polygon points="263,125.5111 260,124.6111 260,126.4111" fill="#004c99" stroke="#004c99" stroke-width="0.05" stroke-linejoin="round"/>
+<text x="266" y="126.7611" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Dimension, extension and leader</text>
+<text x="24" y="172.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES</text>
+<line x1="24" y1="173.9" x2="125.5" y2="173.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="24" y="178.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="28.542" y="178.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Viewed from the component side.</text>
+<text x="24" y="184.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="28.542" y="184.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Hole IDs are assigned by this drawing and mean the same</text>
+<text x="28.542" y="188.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">hole on every Raspberry Pi sheet.</text>
+<text x="24" y="194.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">3.</text>
+<text x="28.542" y="194.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The 40-pin GPIO header position is fixed by the Raspberry Pi</text>
+<text x="28.542" y="198.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">HAT specification, so it is the same on every Raspberry Pi</text>
+<text x="28.542" y="203.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">sheet: against the upper edge and MT3 and MT4, which this</text>
+<text x="28.542" y="207.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">30 mm tall board puts where a Model B does; only the lower</text>
+<text x="28.542" y="212.2872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">edge is nearer.</text>
+<text x="24" y="217.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">4.</text>
+<text x="28.542" y="217.814" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Design keep-outs to 6.2 mm diameter around every mounting</text>
+<text x="28.542" y="222.3407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">hole, per the Raspberry Pi HAT specification; KEEPOUT gives</text>
+<text x="28.542" y="226.8675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">what this model&#x27;s own drawing shows.</text>
+<text x="24" y="232.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">5.</text>
+<text x="28.542" y="232.3942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The Digilent Pmod HAT Adapter (ACC-HAT-PMOD) is not drawn.</text>
+<text x="28.542" y="236.921" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Its 40-pin socket mates with this header, but it is a 65 x 56.5</text>
+<text x="28.542" y="241.4477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">HAT bolted through a Model B&#x27;s four holes: MT3 and MT4 are</text>
+<text x="28.542" y="245.9745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">here, and its other two fall 26.0 mm below this board&#x27;s MT1</text>
+<text x="28.542" y="250.5012" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">and MT2, 22.5 mm past its lower edge, so only two standoffs</text>
+<text x="28.542" y="255.028" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">can be fitted and the adapter hangs 26.0 mm past that edge,</text>
+<text x="28.542" y="259.5547" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">with Pmod host JC along its far side. Mini-HDMI is not drawn,</text>
+<text x="28.542" y="264.0815" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">as HDMI is not on any sheet of this family.</text>
+<text x="133.5" y="172.5" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">NOTES (continued)</text>
+<line x1="133.5" y1="173.9" x2="235" y2="173.9" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="133.5" y="178.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">6.</text>
+<text x="138.042" y="178.6" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">The camera connector, the microSD slot and the two</text>
+<text x="138.042" y="183.1267" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">micro-USB ports are drawn because a pHAT covers them; the</text>
+<text x="138.042" y="187.6535" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">drawing gives none of them a height. The header is drawn</text>
+<text x="138.042" y="192.1802" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">with its pins: the Zero W and Zero 2 W ship without them</text>
+<text x="138.042" y="196.707" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">unless bought as the WH or 2WH.</text>
+<text x="133.5" y="202.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">7.</text>
+<text x="138.042" y="202.2337" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Assembled envelope, connector overhang included: 65.01 x</text>
+<text x="138.042" y="206.7605" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">30.60 mm.</text>
+<text x="133.5" y="213.2872" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="4.8011" fill="#000000" text-anchor="start" font-weight="bold">SOURCES</text>
+<line x1="133.5" y1="214.6872" x2="235" y2="214.6872" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="133.5" y="219.3872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">1.</text>
+<text x="138.042" y="219.3872" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Mechanical drawing:</text>
+<text x="138.042" y="223.914" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">https://datasheets.raspberrypi.com/rpizero2/</text>
+<text x="138.042" y="228.4407" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">raspberry-pi-zero-2-w-mechanical-drawing.pdf - Raspberry Pi</text>
+<text x="138.042" y="232.9675" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Ltd</text>
+<text x="133.5" y="238.4942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">2.</text>
+<text x="138.042" y="238.4942" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">Mounting holes: https://datasheets.raspberrypi.com/rpizero2/</text>
+<text x="138.042" y="243.021" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">raspberry-pi-zero-2-w-mechanical-drawing.pdf - The drawing</text>
+<text x="138.042" y="247.5477" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">gives no hole size; DIA and KEEPOUT are the hole and</text>
+<text x="138.042" y="252.0745" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start">keep-out circles measured off its 1:1 plot.</text>
+<rect x="243" y="237" width="165" height="48" fill="none" stroke="#000000" stroke-width="0.7"/>
+<line x1="243" y1="252" x2="408" y2="252" stroke="#000000" stroke-width="0.4" stroke-linecap="round"/>
+<text x="245.5" y="245.8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="6.8587" fill="#000000" text-anchor="start" font-weight="bold">RASPBERRY PI ZERO 2 W</text>
+<text x="245.5" y="250.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#333333" text-anchor="start">65 x 30 mm</text>
+<text x="244.6" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">DRAWN</text>
+<text x="244.6" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">generated</text>
+<line x1="284.25" y1="263" x2="284.25" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="285.85" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">VERSION</text>
+<text x="285.85" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">v0.0-976-gf7c54f7</text>
+<line x1="325.5" y1="263" x2="325.5" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="327.1" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">UNITS</text>
+<text x="327.1" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">mm</text>
+<line x1="366.75" y1="263" x2="366.75" y2="252" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="368.35" y="255.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">SCALE</text>
+<text x="368.35" y="261.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">2:1</text>
+<line x1="243" y1="263" x2="408" y2="263" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="244.6" y="266.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">SIZE</text>
+<text x="244.6" y="272.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">A3</text>
+<line x1="266.1" y1="274" x2="266.1" y2="263" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="267.7" y="266.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">SHEET</text>
+<text x="267.7" y="272.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">1 OF 1</text>
+<line x1="299.1" y1="274" x2="299.1" y2="263" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="300.7" y="266.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">DRAWING NO</text>
+<text x="300.7" y="272.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">RPI-ZERO-2W</text>
+<line x1="381.6" y1="274" x2="381.6" y2="263" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="383.2" y="266.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">REV</text>
+<text x="383.2" y="272.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">A</text>
+<line x1="243" y1="274" x2="408" y2="274" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="244.6" y="277.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">MATERIAL</text>
+<text x="244.6" y="283.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">PCB, thickness not stated</text>
+<line x1="299.1" y1="285" x2="299.1" y2="274" stroke="#000000" stroke-width="0.25" stroke-linecap="round"/>
+<text x="300.7" y="277.5" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#666666" text-anchor="start">GENERAL TOLERANCE</text>
+<text x="300.7" y="283.4" font-family="DejaVu Sans Condensed, DejaVu Sans, Liberation Sans, sans-serif" font-size="3.4294" fill="#000000" text-anchor="start" font-weight="bold">edge +/-0.20   hole pos +/-0.10   hole dia +/-0.08</text>
+</svg>
