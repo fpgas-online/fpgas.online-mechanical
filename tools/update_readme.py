@@ -32,13 +32,13 @@ from raspberry_pi.boards import BOARDS as RPI                 # noqa: E402
 from raspberry_pi_camera.boards import BOARDS as RPICAM       # noqa: E402
 from raspberry_pi_camera.optics import subjects as RPICAM_SUBJECTS  # noqa: E402
 from tinytapeout.boards import BOARDS as TT                   # noqa: E402
-from tools.drafting import rpi_compare_sheet              # noqa: E402
+from tools.drafting import rpi_compare_sheet, rpi_gpio_sheet  # noqa: E402
 from tools.generate_diagrams import (ACC_M2_HAT_SUBTITLE,  # noqa: E402
                                      ACC_M2_HAT_TITLE, FPGA_ORDER,
                                      LENS_SUBTITLE, LENS_TITLE, RPICAM_ORDER,
                                      RPICAM_POSITION_ORDER, RPI_ORDER,
-                                     RPI_OTHERS, holder_title, position_stem,
-                                     tt_sheets)
+                                     RPI_OTHERS, RPI_ZERO_ORDER, holder_title,
+                                     position_stem, tt_sheets)
 from tools.drafting.fit_sheet import SUBTITLE as FIT_SUBTITLE  # noqa: E402
 from tools.drafting.fit_sheet import TITLE as FIT_TITLE  # noqa: E402
 from tools.layout import (DRILL_TEMPLATE_STEMS, FAMILY_DIRS,  # noqa: E402
@@ -99,6 +99,10 @@ def groups() -> list[tuple[str, str, int, list[tuple[str, str, str, str]]]]:
                [(slug(k), RPI[k].title, RPI[k].subtitle) for k in RPI_ORDER]
                + [(rpi_compare_sheet.STEM, rpi_compare_sheet.TITLE,
                    rpi_compare_sheet.SUBTITLE)]
+               + [(slug(k), RPI[k].title, RPI[k].subtitle)
+                  for k in RPI_ZERO_ORDER]
+               + [(rpi_gpio_sheet.STEM, rpi_gpio_sheet.TITLE,
+                   rpi_gpio_sheet.SUBTITLE)]
                + [(slug(k), v.title, v.subtitle)
                   for k, v in RPI_OTHERS.items()])),
         ("Raspberry Pi camera modules", "raspberry-pi-camera", COLUMNS,
