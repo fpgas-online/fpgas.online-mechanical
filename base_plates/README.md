@@ -127,6 +127,21 @@ the front left:
 
 <a href="output/renders/arty-pi-tht-angled.png"><img src="output/renders/arty-pi-tht-angled.png" width="100%" alt="The assembly on the bare THT Raspmod seen from the front left, above"></a>
 
+And for the bare SMT Raspmod, also built in memory (`design.plate_for(SMT)`):
+the direct board's 3.8 mm socket, so its underside is 6.34 above the Pi, on
+two M2.5 x 6 standoffs over 0.5 washers, with its plugs on top and the
+Arty's cups as on `BP-ARTY`. Its outline is notched at the step for the
+3B+/4B PoE header. The board's tab at the Pi's USB end reaches over the
+Arty's near cups, so the three walls under it stop 0.5 under the board, at
+11.25, where the others stand to 12.09. From above, from the side and from
+the front left:
+
+<a href="output/renders/arty-pi-smt-above.png"><img src="output/renders/arty-pi-smt-above.png" width="100%" alt="The assembly on the bare SMT Raspmod seen from above"></a>
+
+<a href="output/renders/arty-pi-smt-side.png"><img src="output/renders/arty-pi-smt-side.png" width="100%" alt="The assembly on the bare SMT Raspmod seen from the side, along the plate's X"></a>
+
+<a href="output/renders/arty-pi-smt-angled.png"><img src="output/renders/arty-pi-smt-angled.png" width="100%" alt="The assembly on the bare SMT Raspmod seen from the front left, above"></a>
+
 ## The stack
 
 From the Pi's top face up: its header body is 2.54 tall, the adapter's
