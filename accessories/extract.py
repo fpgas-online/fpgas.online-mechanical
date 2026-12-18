@@ -18,7 +18,7 @@ from the fork at its own pinned commit, into ``raspmod_direct.py``.
 
 The two bare boards are that adapter reduced to its mechanics, on another
 branch of the fork: the Pi socket, the three right-angle plugs and two M2.5
-mounting holes, with no nets, no copper and no host sockets.  One has a
+mounting holes, with no nets, no tracks and no host sockets.  One has a
 through-hole socket and its plugs underneath, the other the SMT socket and
 its plugs on top.  They are read into ``raspmod_tht.py`` and
 ``raspmod_smt.py``, and as they carry no nets those modules carry no port
@@ -336,7 +336,9 @@ def _chain_ccw(key: str, edges: list[tuple]) -> list[tuple]:
         return (e[1], e[2])
 
     def near(a, b):
-        return abs(a[0] - b[0]) < 1e-3 and abs(a[1] - b[1]) < 1e-3
+        # The coordinates are rounded to 0.001, so two ends of one corner
+        # can differ by that much; 0.002 is a rounding, not a gap.
+        return abs(a[0] - b[0]) <= 2e-3 and abs(a[1] - b[1]) <= 2e-3
 
     rest = list(edges[1:])
     loop = [edges[0]]

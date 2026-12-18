@@ -16,6 +16,15 @@ def test_extents():
     assert RASPMOD_SMT.outline.extent() == (0.0, 0.0, 85.0, 31.3)
 
 
+def test_outline_is_one_loop():
+    # The assembly walks the edges in order (base_plates/assembly.py's
+    # outline_solid): each must start where the last ended, round to the first.
+    for spec in (RASPMOD_THT, RASPMOD_SMT):
+        edges = spec.outline.edges
+        for e, f in zip(edges, edges[1:] + edges[:1]):
+            assert (e[3], e[4]) == (f[1], f[2])
+
+
 def test_radii():
     for spec, concave in ((RASPMOD_THT, 1), (RASPMOD_SMT, 2)):
         arcs = [e for e in spec.outline.edges if e[0] == "arc"]
