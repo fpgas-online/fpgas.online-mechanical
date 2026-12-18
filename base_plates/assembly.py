@@ -350,9 +350,18 @@ def adapter_parts(plate, st: Stack, pin_xs, pin_ys, pi_top: float) -> list[Part]
         hx, hy = to_plate(h.x, h.y)
         parts.append(Part(f"Adapter standoff {h.label}", "standoff",
                           hex_prism(hx, hy, pi_top, a.z0, STANDOFF_AF), BRASS))
-    parts.append(Part("Adapter socket J1", "adapter-socket",
-                      from_box(one(plate, "Adapter socket, on the Pi's header", POSITION)),
-                      BLACK_PLASTIC))
+    # The plate's socket box is the footprint's courtyard, the keep-out.
+    # Where standoffs stand beside it, the socket is drawn as its body, the
+    # courtyard less its margins (``Stack.socket_court``), since that is
+    # what a standoff has to clear.  The direct board has nothing beside
+    # it, and its committed STEP keeps the courtyard.
+    s = one(plate, "Adapter socket, on the Pi's header", POSITION)
+    if st.adapter.holes:
+        mx, my = st.socket_court
+        shape = box(s.x0 + mx, s.x1 - mx, s.y0 + my, s.y1 - my, s.z0, s.z1)
+    else:
+        shape = from_box(s)
+    parts.append(Part("Adapter socket J1", "adapter-socket", shape, BLACK_PLASTIC))
     # Each plug: the body, and twelve pins.  A pin leaves the adapter at its
     # leg row, bends at its row's height and runs out past the edge to the
     # tip the pins box gives.  The near leg bends nearer the board, as the
