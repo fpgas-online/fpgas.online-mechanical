@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Write ``BP-ARTY`` as a STEP assembly, checked, and draw it from three sides.
+"""Write ``BP-ARTY`` as a STEP assembly, checked, and draw it from three sides;
+then the same plate for each bare Raspmod, checked and drawn but not written.
+
+The bare boards' plates have no sheet: ``design.plate_for`` builds each in
+memory, and only their pictures are wanted, so no STEP is written for them.
 
 The solids are ``assembly.py``'s, built from the same boxes the sheet and
 ``verify.py`` read.  Before anything is written the model is checked: no
@@ -39,6 +43,8 @@ sys.path.insert(0, str(ROOT))
 
 from base_plates import assembly as A  # noqa: E402
 from base_plates import plates as P  # noqa: E402
+from base_plates.design import plate_for  # noqa: E402
+from base_plates.stacks import DIRECT, SMT, THT, Stack  # noqa: E402
 from tools import reproducible  # noqa: E402
 from tools.render_solids import render  # noqa: E402
 
@@ -46,9 +52,6 @@ OUT = ROOT / "base_plates" / "output"
 RENDERS = OUT / "renders"
 #: The projections before they are rastered: not kept, see the module note.
 WORK = ROOT / "tmp" / "renders"
-
-#: The plate this writes.
-PLATE_KEY = "arty-pi"
 
 #: The three views: name, the direction the viewer looks FROM, which way of
 #: the model is up the page, and the picture's width in pixels.  Above:
@@ -80,6 +83,8 @@ MAY_OVERLAP = frozenset({
 #: adapter's socket, for the joint to count as made.
 PLUG_REACH = 4.0
 SOCKET_REACH = 3.0
+#: How close a standoff has to come to a board it carries to count as on it.
+TOUCH = 1e-6
 
 
 # ---------------------------------------------------------------------------
@@ -124,6 +129,17 @@ def joints(parts: list[A.Part]) -> list[str]:
     if inside < 40 * pin_area * SOCKET_REACH:
         bad.append(f"the Pi's pins reach {inside:.2f} mm3 into the adapter's socket, "
                    f"less than {SOCKET_REACH} mm of each pin")
+    # An adapter with holes stands on standoffs from the Pi: each must meet
+    # both boards, touching and no more, which the overlap check sees to.
+    (pi_board,) = by_group["pi-board"]
+    (adapter,) = by_group["adapter-board"]
+    for s in by_group["standoff"]:
+        if not s.name.startswith("Adapter standoff"):
+            continue
+        for board in (pi_board, adapter):
+            gap = s.shape.distance(board.shape)
+            if gap > TOUCH:
+                bad.append(f"{s.name} stands {gap:.3f} clear of {board.name}")
     return bad
 
 
@@ -186,9 +202,10 @@ def project(shape, path: Path, r, u, d, width: int) -> Path:
     return path
 
 
-def main() -> None:
-    plate = P.PLATES[PLATE_KEY]
-    parts = A.build(plate)
+def assemble(plate, st: Stack, step: bool) -> None:
+    """Build *plate*'s assembly on *st*, check it, and draw it; the STEP too
+    if *step*.  Everything it writes is named by the plate's key."""
+    parts = A.build(plate, st)
     bad = overlaps(parts) + joints(parts)
     if bad:
         raise SystemExit(f"{plate.key}: the assembly does not fit together:\n  "
@@ -196,13 +213,14 @@ def main() -> None:
     print(f"{plate.key}: {len(parts)} parts, none overlapping where they should not, "
           "the plugs in the hosts and the Pi's pins in the socket")
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    step = OUT / f"{plate.key}.step"
-    write_step(parts, step)
     whole = A.compound(p.shape for p in parts)
-    bb = whole.BoundingBox()
-    print(f"{step.relative_to(ROOT)}: x {bb.xmin:.2f}..{bb.xmax:.2f}, "
-          f"y {bb.ymin:.2f}..{bb.ymax:.2f}, z {bb.zmin:.2f}..{bb.zmax:.2f} mm")
+    if step:
+        OUT.mkdir(parents=True, exist_ok=True)
+        path = OUT / f"{plate.key}.step"
+        write_step(parts, path)
+        bb = whole.BoundingBox()
+        print(f"{path.relative_to(ROOT)}: x {bb.xmin:.2f}..{bb.xmax:.2f}, "
+              f"y {bb.ymin:.2f}..{bb.ymax:.2f}, z {bb.zmin:.2f}..{bb.zmax:.2f} mm")
 
     RENDERS.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
@@ -214,6 +232,15 @@ def main() -> None:
                      RENDERS / f"{plate.key}-{name}.png")
         print(f"{png.relative_to(ROOT)}: seen from {look_from}")
 
+
+def main() -> None:
+    # The committed plate on the direct Raspmod, with its STEP; then the
+    # two bare boards' plates, built in memory, drawn only (see the module
+    # note).
+    for plate, st, step in ((P.PLATES["arty-pi"], DIRECT, True),
+                            (plate_for(THT), THT, False),
+                            (plate_for(SMT), SMT, False)):
+        assemble(plate, st, step)
 
 if __name__ == "__main__":
     main()
