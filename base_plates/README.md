@@ -92,7 +92,7 @@ The same colours are in the STEP.
 | purple `#612E85` | adapter PCB | no other board here is purple; its maker has not said |
 | black `#1F1F1F` | header, socket, plug and host bodies | black plastic |
 | gold `#D9AD33` | every pin and tail | gold-plated contacts |
-| brass `#C79E4F` | the Pi's standoffs | brass M2.5 standoffs |
+| brass `#C79E4F` | the Pi's standoffs, and the bare adapter's on the Pi | brass M2.5 standoffs |
 | tin `#BDC2C7` | USB, Ethernet and micro-USB shells | tin-plated steel |
 | cream `#EBEBDB` | the Pi 5's fan connector | a JST SH's white nylon |
 | near-black `#383838` | the Arty's rubber feet | rubber |
@@ -111,6 +111,21 @@ that the Pi, the adapter and the Arty read left to right at their heights:
 And from the front left corner, above:
 
 <a href="output/renders/arty-pi-angled.png"><img src="output/renders/arty-pi-angled.png" width="100%" alt="BP-ARTY assembly seen from the front left, above"></a>
+
+The same plate built for the bare through-hole Raspmod, which has no sheet
+of its own and is built in memory for these pictures only
+(`design.plate_for(THT)`): its 8.5 mm socket puts the adapter's underside
+11.04 above the Pi, on two M2.5 x 11 standoffs at its mounting holes, and
+its three plugs hang under it, so their rows are 1.98 lower than the direct
+board's and the Arty's cups are 1.98 shorter. The adapter is cut to its own
+outline, stepped in at the Pi's USB end. From above, from the side and from
+the front left:
+
+<a href="output/renders/arty-pi-tht-above.png"><img src="output/renders/arty-pi-tht-above.png" width="100%" alt="The assembly on the bare THT Raspmod seen from above"></a>
+
+<a href="output/renders/arty-pi-tht-side.png"><img src="output/renders/arty-pi-tht-side.png" width="100%" alt="The assembly on the bare THT Raspmod seen from the side, along the plate's X"></a>
+
+<a href="output/renders/arty-pi-tht-angled.png"><img src="output/renders/arty-pi-tht-angled.png" width="100%" alt="The assembly on the bare THT Raspmod seen from the front left, above"></a>
 
 ## The stack
 
