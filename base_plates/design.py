@@ -54,12 +54,13 @@ sys.path.insert(0, str(ROOT))
 from accessories import pi_under  # noqa: E402
 from accessories.raspmod_direct import PI_PIN1, RASPMOD_DIRECT  # noqa: E402
 from base_plates.model import Box, Plate, Standoff  # noqa: E402
-from base_plates.stack import (ADAPTER_UNDER, DIRECT, HOST_ROWS,  # noqa: E402
+from base_plates.stack import (ADAPTER_UNDER, HOST_ROWS,  # noqa: E402
                                HOST_SOCKET_BODY, HOST_SOCKET_DEPTH,
                                HOST_SOCKET_LEGS, HOST_SOCKET_SRC, PI_HEADER_BODY,
                                PI_HEADER_H, PI_HEADER_SRC, PLUG_BODY,
                                PLUG_BODY_DEPTH, PLUG_LEG_TO_BODY, PLUG_PINS,
-                               PLUG_ROWS, PLUG_SRC, SOCKET_SRC, Stack)
+                               PLUG_ROWS, PLUG_SRC, SOCKET_SRC)
+from base_plates.stacks import DIRECT, Stack  # noqa: E402
 from tools.schema import BoardSpec, Hole, Outline  # noqa: E402
 from fpga.boards import BOARDS as FPGA  # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI  # noqa: E402

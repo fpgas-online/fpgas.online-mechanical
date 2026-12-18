@@ -7,8 +7,10 @@ above the Pi's top face, and for the Arty plate heights above the plate.
 Run: uv run --no-project --with pytest python -m pytest base_plates/test_stack.py -q
 """
 
+import dataclasses
+
 from base_plates import design as D
-from base_plates.stack import DIRECT, SMT, THT
+from base_plates.stacks import DIRECT, SMT, THT
 
 
 def test_stacks():
@@ -24,6 +26,7 @@ def test_plates_in_memory():
         assert z["Plug rows"] == rows and z["Host socket rows"] == rows and p.residual == 0.0
         assert z["Cup ledge"] == cup_h
         plugs = [b for b in p.boxes if b.label.startswith("Plug P") and "pins" not in b.label and b.position == "A"]
+        assert len(plugs) == 3
         adapter = next(b for b in p.boxes if b.label == st.label and b.position == "A")
         assert all((b.z1 <= adapter.z0 + 0.01) if st.plugs_under else (b.z0 >= adapter.z1 - 0.01) for b in plugs)
 
@@ -33,4 +36,4 @@ def test_direct_in_memory_is_plates_py():
     p, q = D.plate_for(DIRECT), PLATES["arty-pi"]
     for f in ("key", "title", "subtitle", "boxes", "standoffs", "levels", "residual", "pi_positions", "made"):
         assert getattr(p, f) == getattr(q, f), f
-    assert (p.spec.outline, p.spec.holes) == (q.spec.outline, q.spec.holes)
+    assert dataclasses.replace(p.spec, sources=q.spec.sources, notes=q.spec.notes) == q.spec
