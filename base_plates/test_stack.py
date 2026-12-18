@@ -37,3 +37,20 @@ def test_direct_in_memory_is_plates_py():
     for f in ("key", "title", "subtitle", "boxes", "standoffs", "levels", "residual", "pi_positions", "made"):
         assert getattr(p, f) == getattr(q, f), f
     assert dataclasses.replace(p.spec, sources=q.spec.sources, notes=q.spec.notes) == q.spec
+
+
+def test_cup_walls_under_the_adapter():
+    # SMT: the board's tab at the Pi's USB end reaches over the Arty's near
+    # cups, so those walls stop CUP_WALL_UNDER_ADAPTER under its underside;
+    # the rest stand 2 over the Arty's top.  THT: its underside is 16.45,
+    # far over walls of 10.11, so none is lowered.
+    for st, full, lowered in ((SMT, 12.09, 3), (THT, 10.11, 0)):
+        p = D.plate_for(st)
+        adapters = [b for b in p.boxes if b.label == st.label]
+        walls = [b for b in p.boxes if b.label == "Cup wall"]
+        under = [w for w in walls if any(w.x0 < a.x1 and a.x0 < w.x1 and w.y0 < a.y1 and a.y0 < w.y1
+                                         for a in adapters)]
+        assert len([w for w in under if w.z1 < full]) == lowered
+        assert all(w.z1 <= a.z0 - D.CUP_WALL_UNDER_ADAPTER + 0.001
+                   for w in under for a in adapters)
+        assert all(w.z1 == full for w in walls if w not in under)

@@ -109,6 +109,11 @@ CUP_WALL = 2.0
 CUP_WALL_OVER = 2.0
 #: The hole printed in a cup for its M3 screw, which cuts its own thread.
 CUP_SCREW_HOLE = 2.5
+#: Where an adapter reaches over a cup wall in plan (the bare boards' tab
+#: at the Pi's USB end lies over the Arty's near corner), the wall stops
+#: this far under the adapter's underside: a printed wall's top is not
+#: flat to better than a few tenths, and the adapter must not rest on it.
+CUP_WALL_UNDER_ADAPTER = 0.5
 
 
 def shifted(to_a, to_pi, dx: float, dy: float):
@@ -620,18 +625,33 @@ def arty_plate(pi_t: float, pi_t_src: str, arty: dict, st: Stack = DIRECT) -> di
         _, _, wy0, wy1 = span((0, wy[0]), (0, wy[1]))
         boxes.append(("made", "Cup wall", cx0, cx1, wy0, wy1, cup_h, wall_top, ()))
         holes.append((cx, cy, CUP_HOLE, "CUP", "M3 clearance, countersunk below, into the cup"))
-    made.append(("Corner cup", 4, f"{CUP_W + CUP_WALL:g} x {CUP_W + CUP_WALL:g} x {wall_top:g}",
-                 f"ledge {cup_h:g} tall under the foot, {CUP_WALL:g} mm walls on the two outer "
-                 f"sides to {wall_top:g}, a {CUP_SCREW_HOLE:g} hole for the M3 screw; print flat"))
     pi_positions = []
     for pos, (to_a, to_pi) in maps.items():
         to_a, to_pi = shifted(to_a, to_pi, ax, ay)
         boxes += common_boxes(pi, to_a, to_pi, z, s_pi, holes, pos, st)
         pi_positions.append((f"{pos}: plugs into {', '.join(positions[pos])}", *to_pi(0.0, 0.0)))
+    # A cup wall the adapter reaches over, at either Pi position, stops
+    # CUP_WALL_UNDER_ADAPTER under it; the others stand to wall_top.
+    adapters = [b for b in boxes if b[1] == st.label]
+    low = round(z["socket_top"] - CUP_WALL_UNDER_ADAPTER, 2)
+    lowered = 0
+    for i, b in enumerate(boxes):
+        if b[1] != "Cup wall" or b[7] <= low:
+            continue
+        if any(b[2] < q[3] and q[2] < b[3] and b[4] < q[5] and q[4] < b[5] for q in adapters):
+            boxes[i] = (*b[:7], low, *b[8:])
+            lowered += 1
+    walls = f"{CUP_WALL:g} mm walls on the two outer sides to {wall_top:g}"
+    if lowered:
+        walls += f", the {lowered} the adapter reaches over (at either Pi position) to {low:g}"
+    made.append(("Corner cup", 4, f"{CUP_W + CUP_WALL:g} x {CUP_W + CUP_WALL:g} x {wall_top:g}",
+                 f"ledge {cup_h:g} tall under the foot, {walls}, "
+                 f"a {CUP_SCREW_HOLE:g} hole for the M3 screw; print flat"))
     levels = [
         ("Cup ledge", cup_h),
         ("Arty underside", round(arty_top - arty["thickness"], 2)),
         ("Arty top face", arty_top),
+        *([("Cup walls under the adapter", low)] if lowered else []),
         ("Host socket rows", z["host_rows"]),
         ("Pi underside", z["pi_under"]),
         ("Pi top face", z["pi_top"]),

@@ -43,6 +43,16 @@ class Stack:
     standoff: str
     #: What the plates call the adapter's box.
     label: str
+    #: How far the socket's courtyard, which the plates draw as its box,
+    #: reaches beyond its body: along the pin rows (the board's x) and
+    #: across them (y).  Read from J1's F.CrtYd/B.CrtYd against its Fab
+    #: outline in the fork's board files at acbcc17
+    #: (boards/{tht,smt}/raspmod-*.kicad_pcb), the SMT footprint being
+    #: RaspmodDirect.pretty/PinSocket_2x20_P2.54mm_SMD_CS25582_Under, the
+    #: THT one KiCad's PinSocket_2x20_P2.54mm_Vertical as that board holds
+    #: it.  The assembly draws the body; the plate keeps the courtyard as
+    #: what nothing else may enter.
+    socket_court: tuple[float, float]
 
     @property
     def key(self) -> str:
@@ -96,7 +106,15 @@ class Stack:
         return s
 
 
+#: The CS25582 footprint's courtyard: 0.65 past its 51.8 x 7.6 Fab body
+#: along the rows, 1.38 across them, where its SMT legs' pads reach.
+CS25582_COURT = (0.65, 1.38)
+#: KiCad's 2x20 vertical socket: 0.5 all round its 50.8 x 5.08 body.
+THT_SOCKET_COURT = (0.5, 0.5)
+
 DIRECT = Stack(RASPMOD_DIRECT, SOCKET_H, False, "M2.5 x 6 F/F over a 0.5 washer",
-               drawing_name("accessories", RASPMOD_DIRECT.key))
-THT = Stack(RASPMOD_THT, THT_SOCKET_H, True, "M2.5 x 11 F/F", RASPMOD_THT.title)
-SMT = Stack(RASPMOD_SMT, SOCKET_H, False, "M2.5 x 6 F/F over a 0.5 washer", RASPMOD_SMT.title)
+               drawing_name("accessories", RASPMOD_DIRECT.key), CS25582_COURT)
+THT = Stack(RASPMOD_THT, THT_SOCKET_H, True, "M2.5 x 11 F/F", RASPMOD_THT.title,
+            THT_SOCKET_COURT)
+SMT = Stack(RASPMOD_SMT, SOCKET_H, False, "M2.5 x 6 F/F over a 0.5 washer", RASPMOD_SMT.title,
+            CS25582_COURT)
