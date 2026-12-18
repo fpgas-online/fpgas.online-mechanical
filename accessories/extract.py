@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ``accessories/raspmod.py`` and ``raspmod_direct.py`` from KiCad.
+"""Generate the Raspmod data modules in ``accessories/`` from KiCad.
 
 The Raspmod -- Pat Deegan's "TT Demoboard To Raspi", a frontplate that puts a
 Tiny Tapeout demoboard's three Pmod ports on a Raspberry Pi ribbon cable --
@@ -15,6 +15,14 @@ on the Pi's header and lie flat beside the FPGA board: the ribbon header is
 an SMT socket on the underside, the three underside plugs are right-angle
 headers on top, and the board is 10 mm shorter.  It is read the same way,
 from the fork at its own pinned commit, into ``raspmod_direct.py``.
+
+The two bare boards are that adapter reduced to its mechanics, on another
+branch of the fork: the Pi socket, the three right-angle plugs and two M2.5
+mounting holes, with no nets, no copper and no host sockets.  One has a
+through-hole socket and its plugs underneath, the other the SMT socket and
+its plugs on top.  They are read into ``raspmod_tht.py`` and
+``raspmod_smt.py``, and as they carry no nets those modules carry no port
+map.
 
 The pin map comes from the same file as the geometry: KiCad writes each pad's
 net name into the board, so the table in ``raspmod-vs-pmod-hat.md`` and the
@@ -57,6 +65,12 @@ COMMIT_DIRECT = "33386eb"
 README_DIRECT = f"{REPO_DIRECT}/blob/direct-gpio/README.md"
 SOCKET_PRODUCT = "https://www.adafruit.com/product/2187"
 
+#: The bare boards: the same fork, branch bare-boards, and the commit both
+#: board files are read at.  ``scripts/make_boards.py`` on that branch
+#: builds them; its README says what they are for.
+COMMIT_BARE = "acbcc17"
+README_BARE = f"{REPO_DIRECT}/blob/bare-boards/README.md"
+
 #: Which designator plays which role.  The three ports are named after
 #: their nets -- P1, P2, P3 -- which is also the order the plugs meet the
 #: demoboard's INPUT, BIDIR and OUTPUT hosts in.  Each port is a pair: the
@@ -80,6 +94,14 @@ FEATURES_DIRECT = (
     ("socket", "J1", "header", "40-way socket J1 onto the Raspberry Pi GPIO, 2x20 SMT, underside"),
     ("clkrst_socket", "J8", "header", "Clock and reset socket J8, 1x2"),
     ("power_jumper", "J11", "header", "Power jumper J11: Pi 3V3 to the Pmod VCC rail"),
+)
+
+#: The bare boards have only J1 beside the plugs and holes.
+FEATURES_THT = (
+    ("socket", "J1", "header", "40-way socket J1 onto the Raspberry Pi GPIO, 2x20 through-hole, underside"),
+)
+FEATURES_SMT = (
+    ("socket", "J1", "header", "40-way socket J1 onto the Raspberry Pi GPIO, 2x20 SMT, underside"),
 )
 
 HEADER = '''"""Raspmod mechanical data and pin map, from its KiCad board file.
@@ -153,6 +175,51 @@ PI_PIN2 = __PI_PIN2__
 '''
 
 
+def _header_bare(name: str, socket: str, plugs: str) -> str:
+    """The head of a bare board's module, which differs only in its parts."""
+    return '''"""The bare ''' + name + ''' Raspmod's mechanical data, from its KiCad board file.
+
+GENERATED FILE -- do not edit by hand.
+Regenerate with::
+
+    uv run --no-project python accessories/extract.py
+
+A bare board: no nets and no routing, only the parts that fix where it sits.
+''' + socket + ''' on the underside goes onto the Raspberry
+Pi's header, the three right-angle Pmod plugs lie along the lower edge,
+''' + plugs + ''', pins out past it, and two M2.5 holes
+take standoffs to the Pi.  Read from the board file at commit ''' + COMMIT_BARE + '''
+of the fork's bare-boards branch.
+
+Coordinates follow :mod:`tools.schema`: origin at the lower-left corner of the
+board, X right, Y up, viewed from the component side, millimetres.
+
+There is no ``PORT_PINS``: with no nets there is no port map to give.
+"""
+
+from __future__ import annotations
+
+from tools.schema import BoardSpec, Feature, Hole, Outline, PmodHeader, Source
+
+#: Raspberry Pi 40-pin header pin -> (the Pi's name for it, the board's net
+#: it lands on).  The board has no nets, so every net is empty; the Pi's
+#: names are the ``pinfunction`` KiCad's Raspberry Pi symbol gives each pin,
+#: read from the original Raspmod's board file, since the bare board's pads
+#: carry none.
+PI_HEADER: dict[int, tuple[str, str]] = __PI_HEADER__
+
+#: Where the Pi's pins 1 and 2 come through J1, in board coordinates: the
+#: point the board is placed on a Pi by.  Pin 1 is the right-hand end of the
+#: upper row, pin 2 below it, and the rows run along X on the 2.54 pitch.
+PI_PIN1 = __PI_PIN1__
+PI_PIN2 = __PI_PIN2__
+'''
+
+
+HEADER_THT = _header_bare("THT", "A through-hole 2x20 socket", "under the board")
+HEADER_SMT = _header_bare("SMT", "The SMT 2x20 socket", "on the component side")
+
+
 @dataclass(frozen=True)
 class Variant:
     key: str
@@ -166,13 +233,18 @@ class Variant:
     title: str
     name: str        # the Python name the BoardSpec is bound to
     #: Which side of the board J1 and the three plugs are on, "top" or
-    #: "bottom".  Declared here, not read from the footprint's layer: both
-    #: boards place every one of these footprints on F.Cu, and an underside
+    #: "bottom".  Declared here, not read from the footprint's layer: the
+    #: original and direct boards place every one of these footprints on F.Cu
+    #: (only the bare THT board's J1 is on B.Cu), and an underside
     #: part is one whose footprint is drawn to hang below the board, which
     #: the library name says ("UNDERVERT", "_Under") and :func:`side_of`
     #: checks against this.
     j1_side: str
     plug_side: str
+    #: The board file's path in the repository.
+    path: str = BOARD_PATH
+    #: A bare board: plugs, socket and mounting holes, no hosts and no nets.
+    bare: bool = False
 
 
 ORIGINAL = Variant(
@@ -186,6 +258,20 @@ DIRECT = Variant(
     out="raspmod_direct.py", features=FEATURES_DIRECT, header=HEADER_DIRECT,
     title="Raspmod, direct", name="RASPMOD_DIRECT",
     j1_side="bottom", plug_side="top")
+BARE = (
+    Variant(key="raspmod-tht", clone="tinytapeout-demoboard-to-raspi-direct",
+            repo=REPO_DIRECT, commit=COMMIT_BARE, work="raspmod-tht.kicad_pcb",
+            out="raspmod_tht.py", features=FEATURES_THT, header=HEADER_THT,
+            title="Raspmod, bare THT", name="RASPMOD_THT",
+            j1_side="bottom", plug_side="bottom",
+            path="boards/tht/raspmod-tht.kicad_pcb", bare=True),
+    Variant(key="raspmod-smt", clone="tinytapeout-demoboard-to-raspi-direct",
+            repo=REPO_DIRECT, commit=COMMIT_BARE, work="raspmod-smt.kicad_pcb",
+            out="raspmod_smt.py", features=FEATURES_SMT, header=HEADER_SMT,
+            title="Raspmod, bare SMT", name="RASPMOD_SMT",
+            j1_side="bottom", plug_side="top",
+            path="boards/smt/raspmod-smt.kicad_pcb", bare=True),
+)
 
 
 def side_of(v: Variant, fp, declared: str) -> str:
@@ -226,36 +312,124 @@ def _unconnected(net: str) -> bool:
     return net.startswith("Net-") or net.startswith("unconnected-")
 
 
-def extract(v: Variant) -> dict:
-    path = kicad_extract.pinned_board(SRC / v.clone, v.commit, BOARD_PATH,
+def _reverse(e: tuple) -> tuple:
+    """The same edge traversed the other way."""
+    if e[0] == "line":
+        return ("line", e[3], e[4], e[1], e[2])
+    return ("arc", e[3], e[4], e[1], e[2], e[5], e[6], 1 - e[7])
+
+
+def _chain_ccw(key: str, edges: list[tuple]) -> list[tuple]:
+    """The outline's edges as one closed loop, counter-clockwise.
+
+    KiCad stores each Edge.Cuts item with whatever direction it was drawn
+    in, so the extracted edges are a set, not a path.  A profile with a
+    notch is read by which way each fillet turns -- convex corners sweep
+    with the loop, concave ones against it -- and that only means anything
+    once every edge runs the same way round, as
+    :func:`tools.schema.rounded_rect` gives them.
+    """
+    def end(e):
+        return (e[3], e[4])
+
+    def start(e):
+        return (e[1], e[2])
+
+    def near(a, b):
+        return abs(a[0] - b[0]) < 1e-3 and abs(a[1] - b[1]) < 1e-3
+
+    rest = list(edges[1:])
+    loop = [edges[0]]
+    while rest:
+        here = end(loop[-1])
+        nxt = next((e for e in rest if near(start(e), here) or near(end(e), here)), None)
+        if nxt is None:
+            raise SystemExit(f"{key}: the outline does not join up at {here}")
+        rest.remove(nxt)
+        loop.append(nxt if near(start(nxt), here) else _reverse(nxt))
+    if not near(end(loop[-1]), start(loop[0])):
+        raise SystemExit(f"{key}: the outline does not close")
+    # Shoelace over the sampled loop: the arcs count, so a fillet cannot
+    # tip a narrow profile's sign.
+    pts = []
+    for e in loop:
+        pts += [start(e)] if e[0] == "line" else kicad_extract.sample_arc(*e[1:])[:-1]
+    area = sum(x0 * y1 - x1 * y0
+               for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
+    if area < 0:
+        loop = [_reverse(e) for e in reversed(loop)]
+    return loop
+
+
+def _load(v: Variant):
+    path = kicad_extract.pinned_board(SRC / v.clone, v.commit, v.path,
                                       WORK / v.work)
-    board = kicad_pcb.load(str(path))
+    return kicad_pcb.load(str(path))
+
+
+def _by_ref(board) -> dict[str, dict[str, tuple[str, str]]]:
+    """Designator -> its pads' nets, from the raw tree: the board reader
+    keeps geometry only."""
+    by_ref = {}
+    for node in children(board.tree, "footprint"):
+        ref = next((p[2] for p in children(node, "property")
+                    if p[1] == "Reference"), "")
+        by_ref[ref] = nets(node)
+    return by_ref
+
+
+def extract(v: Variant) -> dict:
+    board = _load(v)
     key = v.key
     to_xy, to_box, (w, h) = kicad_extract.frame(board)
     fps = board.footprints
     edges, radii = kicad_extract.outline(key, board, to_xy, w, h)
-    if len(radii) != 1:
+    # The bare boards' outlines are fillets of two radii, R2 on the outer
+    # corners and R1 where a notch comes in; the others are plain rounded
+    # rectangles.
+    if not radii or (len(radii) != 1 and not v.bare):
         raise SystemExit(f"{key}: expected one corner radius, got {radii}")
+    if v.bare:
+        edges = _chain_ccw(key, edges)
 
-    # Mounting holes: there are none, and that is checked rather than
-    # assumed, so a revision that gains some cannot be drawn without them.
     big = [p for fp in fps for p in fp.pads if p.drill and p.drill >= 2.0]
-    if big:
+    holes = []
+    if v.bare:
+        # The two M2.5 holes, and no other drill that size: a hole that
+        # appears anywhere else is one this table does not know about.
+        holes = [kicad_extract.hole(key, one(fps, ref), to_xy) for ref in ("H1", "H2")]
+        if len(big) != len(holes):
+            raise SystemExit(f"{key}: {len(big)} drills of 2 mm or more, but "
+                             "only H1 and H2 are expected")
+    elif big:
+        # Mounting holes: there are none, and that is checked rather than
+        # assumed, so a revision that gains some cannot be drawn without them.
         raise SystemExit(f"{key}: {len(big)} drills of 2 mm or more; the board "
                          "has mounting holes now, add them")
 
-    # The nets, by designator, from the raw tree: the board reader keeps
-    # geometry only.
-    tree = board.tree
-    by_ref = {}
-    for node in children(tree, "footprint"):
-        ref = next((p[2] for p in children(node, "property")
-                    if p[1] == "Reference"), "")
-        by_ref[ref] = nets(node)
+    by_ref = _by_ref(board)
+    if v.bare:
+        # Bare means no copper connections: a net here would be a board the
+        # generated module's docstring misdescribes.
+        netted = sorted(r for r, pads in by_ref.items()
+                        if any(net for net, _ in pads.values()))
+        if netted:
+            raise SystemExit(f"{key}: a bare board with nets on {netted}")
 
     pmods = []
     port_pins: dict[str, dict[int, str]] = {}
-    for label, host_ref, plug_ref in PORTS:
+    if v.bare:
+        # No hosts and no nets to name the ports by: the plugs are P1 to P3
+        # from left to right, the order they meet the hosts in.
+        plug_fps = sorted((one(fps, r) for r in ("J2", "J3", "J4")),
+                          key=lambda fp: to_xy(fp.x, fp.y)[0])
+        for n, fp in enumerate(plug_fps, 1):
+            rec = kicad_extract.pmod(fp, to_xy, to_box, key=f"p{n}_plug",
+                                     label=f"P{n}", edge="bottom")
+            rec["role"] = "plug"
+            rec["side"] = side_of(v, fp, v.plug_side)
+            pmods.append(rec)
+    for label, host_ref, plug_ref in (() if v.bare else PORTS):
         host, plug = one(fps, host_ref), one(fps, plug_ref)
         for fp, role in ((host, "host"), (plug, "plug")):
             rec = kicad_extract.pmod(fp, to_xy, to_box, key=f"{label.lower()}_{role}",
@@ -288,6 +462,11 @@ def extract(v: Variant) -> dict:
             note = (f"Pin 1 at ({p1[0]:.2f}, {p1[1]:.2f}), the right-hand end of "
                     "the upper row. Courtyard of the 2x20 box header; the "
                     "ribbon plugs in from the front.")
+        elif ref == "J1" and v.bare and fp.layer == "B.Cu":
+            p1 = j1_pads["1"]
+            note = (f"Pin 1 at ({p1[0]:.2f}, {p1[1]:.2f}), the right-hand end of "
+                    "the upper row. Courtyard of the through-hole socket on the "
+                    "underside, 8.5 mm tall; the Pi's pins go into it.")
         elif ref == "J1":
             p1 = j1_pads["1"]
             note = (f"Pin 1 at ({p1[0]:.2f}, {p1[1]:.2f}), the right-hand end of "
@@ -310,16 +489,24 @@ def extract(v: Variant) -> dict:
                              number=n, pins=pins))
 
     j1 = by_ref["J1"]
-    pi_header = {int(n): (j1[n][1], "" if _unconnected(j1[n][0]) else j1[n][0])
-                 for n in sorted(j1, key=int)}
-    plug = plugs[0]
-    host = next(p for p in pmods if p["role"] == "host" and p["label"] == plug["label"])
-    dx, dy = host["cx"] - plug["cx"], host["cy"] - plug["cy"]
+    if v.bare:
+        # The bare board's pads carry no pin functions; the Pi's names for its
+        # pins are the same on every board, so they are the original's.
+        orig = _by_ref(_load(ORIGINAL))["J1"]
+        pi_header = {int(n): (orig[n][1], "") for n in sorted(orig, key=int)}
+        if set(pi_header) != {int(n) for n in j1}:
+            raise SystemExit(f"{key}: J1's pads are not the original's 1 to 40")
+    else:
+        pi_header = {int(n): (j1[n][1], "" if _unconnected(j1[n][0]) else j1[n][0])
+                     for n in sorted(j1, key=int)}
+        plug = plugs[0]
+        host = next(p for p in pmods if p["role"] == "host" and p["label"] == plug["label"])
+        dx, dy = host["cx"] - plug["cx"], host["cy"] - plug["cy"]
     rec = dict(
         key=key, title=v.title,
         thickness=board.thickness,
-        width=round(w, 3), height=round(h, 3), corner_radius=radii[0],
-        edges=edges, pmods=pmods, features=features,
+        width=round(w, 3), height=round(h, 3), corner_radius=max(radii),
+        edges=edges, holes=holes, pmods=pmods, features=features,
         pi_header=pi_header, port_pins=port_pins,
         pi_pin1=tuple(round(c, 2) for c in j1_pads["1"]),
         pi_pin2=tuple(round(c, 2) for c in j1_pads["2"]),
@@ -355,6 +542,42 @@ def extract(v: Variant) -> dict:
                 "No mounting holes: the plugs carry the board.",
                 "The pin map, read from the same board file, is in "
                 "accessories/raspmod-vs-pmod-hat.md.",
+            ],
+        )
+    elif v.bare:
+        tht = v.plug_side == "bottom"
+        rec.update(
+            # The title block's title already carries the revision.
+            subtitle=f"{board.title}: the direct Raspmod's mechanics "
+                     "alone, with mounting holes, unrouted",
+            sources=[
+                ("KiCad board file", f"{REPO_DIRECT}  {v.path} @ {COMMIT_BARE}",
+                 f"title block: {board.title} rev {board.rev}, dated {board.date}, "
+                 f"{board.company}; branch bare-boards, made by scripts/make_boards.py"),
+                ("What it is", README_BARE,
+                 "J1 the Pi socket, J2 to J4 right-angle Pmod plugs "
+                 + ("under the board" if tht else "on top")
+                 + ", H1 and H2 M2.5 mounting holes; no nets, no tracks"),
+                ("Pin names", f"{REPO}  {BOARD_PATH} @ {COMMIT}",
+                 "J1's pinfunction on the original Raspmod: KiCad's Raspberry "
+                 "Pi symbol"),
+            ] + ([] if tht else [
+                ("Socket", SOCKET_PRODUCT,
+                 "Adafruit 2187, Kaweei CS25582-40G-M36-0A: 3.8 mm tall, pins "
+                 "through the PCB"),
+            ]),
+            notes=[
+                "Sits on a Raspberry Pi's 40-pin header by the socket J1 on its "
+                "underside, component side up, and lies flat beside the FPGA "
+                "board: the three right-angle plugs go sideways into its Pmod "
+                "hosts.",
+                "PLUG rows are right-angle 2x6 headers "
+                + ("under the board" if tht else "on the component side")
+                + ", pins out past the lower edge, on the 22.86 mm host pitch.",
+                "H1 and H2 are 2.75 mm unplated holes for M2.5 standoffs to "
+                "the Pi.",
+                "Bare: no nets and no routing. PI_HEADER in "
+                f"accessories/{v.out} names the Pi's pins only.",
             ],
         )
     else:
@@ -419,6 +642,16 @@ def render(rec: dict, name: str) -> str:
     def edges():
         return ",\n".join("                        " + repr(e) for e in rec["edges"])
 
+    def holes():
+        # Only a board that has holes says so: the original and direct
+        # modules carry no holes= line, and stay as they were.
+        if not rec["holes"]:
+            return ""
+        return "    holes=(\n" + "".join(
+            f"        Hole(x={h['x']}, y={h['y']}, dia={h['dia']}, label={h['label']!r}, "
+            f"kind={h['kind']!r}, keepout_dia={h['keepout_dia']!r}),\n"
+            for h in rec["holes"]) + "    ),\n"
+
     def feats():
         return ",\n".join(
             f"        Feature(key={f['key']!r}, label={f['label']!r}, kind={f['kind']!r},\n"
@@ -450,7 +683,7 @@ def render(rec: dict, name: str) -> str:
                     edges=(
 {edges()},
                     )),
-    pmods=(
+{holes()}    pmods=(
 {pmods()},
     ),
     features=(
@@ -471,7 +704,7 @@ def _dict(d: dict, indent: int = 4) -> str:
 
 
 def main() -> None:
-    for v in (ORIGINAL, DIRECT):
+    for v in (ORIGINAL, DIRECT, *BARE):
         rec = extract(v)
         pi = "{\n" + "".join(f"    {k}: {v_!r},\n" for k, v_ in rec["pi_header"].items()) + "}"
         ports = "{\n" + "".join(
@@ -484,7 +717,8 @@ def main() -> None:
         out = ROOT / "accessories" / v.out
         out.write_text(text)
         print(f"{rec['key']:14s} {rec['width']:7.2f} x {rec['height']:6.2f} mm  "
-              f"{len(rec['pmods'])} pmods  {len(rec['features'])} features")
+              f"{len(rec['pmods'])} pmods  {len(rec['features'])} features"
+              + (f"  {len(rec['holes'])} holes" if rec["holes"] else ""))
         print(f"wrote {out.relative_to(ROOT)}")
 
 

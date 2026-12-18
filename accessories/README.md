@@ -11,7 +11,9 @@ up in the same assemblies.
 | `measure_acorn_leds.py` | Photogrammetry for the Acorn CLE-215+'s LEDs |
 | `raspmod.py` | **Generated.** The Raspmod's geometry and pin map |
 | `raspmod_direct.py` | **Generated.** The direct Raspmod's geometry, its plugs and where the Pi's pin 1 is under it |
-| `extract.py` | Reads both Raspmods' KiCad board files and writes `raspmod.py` and `raspmod_direct.py` |
+| `raspmod_tht.py`, `raspmod_smt.py` | **Generated.** The two bare Raspmods' geometry: outline, plugs, Pi socket and mounting holes, no nets |
+| `extract.py` | Reads the four Raspmods' KiCad board files and writes `raspmod.py`, `raspmod_direct.py`, `raspmod_tht.py` and `raspmod_smt.py` |
+| `test_bare_boards.py` | The bare boards' figures, checked against their spec: `uv run --no-project --with pytest python -m pytest accessories/test_bare_boards.py -q` |
 | `compare.py` | Rewrites the tables in `raspmod-vs-pmod-hat.md` from the two data modules |
 | [`raspmod-vs-pmod-hat.md`](raspmod-vs-pmod-hat.md) | The two ways of putting Pmods on a Raspberry Pi, compared: pin maps and mechanics |
 | `output/` | The `ACC-…` sheets, as SVG and PDF |
