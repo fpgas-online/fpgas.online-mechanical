@@ -39,7 +39,9 @@ class Stack:
     #: The plugs hang under the adapter (the THT board) rather than stand
     #: on it, so their rows count down from its underside.
     plugs_under: bool
-    #: The bought standoff between the adapter's holes and the Pi.
+    #: The bought standoff between the adapter's holes and the Pi.  Only a
+    #: record, read by no code: it is the part base_plates/README.md names
+    #: for each assembly, kept here beside the heights it follows from.
     standoff: str
     #: What the plates call the adapter's box.
     label: str

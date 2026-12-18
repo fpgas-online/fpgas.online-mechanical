@@ -53,4 +53,8 @@ def test_cup_walls_under_the_adapter():
         assert len([w for w in under if w.z1 < full]) == lowered
         assert all(w.z1 <= a.z0 - D.CUP_WALL_UNDER_ADAPTER + 0.001
                    for w in under for a in adapters)
+        # ...and exactly that far: a wall capped lower still would pass the
+        # bound above.
+        assert all(w.z1 == round(a.z0 - D.CUP_WALL_UNDER_ADAPTER, 2)
+                   for w in under if w.z1 < full for a in adapters)
         assert all(w.z1 == full for w in walls if w not in under)

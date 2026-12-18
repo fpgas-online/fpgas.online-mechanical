@@ -112,7 +112,7 @@ def overlaps(parts: list[A.Part]) -> list[str]:
     return bad
 
 
-def joints(parts: list[A.Part]) -> list[str]:
+def joints(parts: list[A.Part], st: Stack) -> list[str]:
     """The meetings the plate exists to make: each must be a real overlap."""
     by_group: dict[str, list[A.Part]] = {}
     for p in parts:
@@ -131,11 +131,15 @@ def joints(parts: list[A.Part]) -> list[str]:
                    f"less than {SOCKET_REACH} mm of each pin")
     # An adapter with holes stands on standoffs from the Pi: each must meet
     # both boards, touching and no more, which the overlap check sees to.
+    # One under each of the adapter's holes, so that none is missed: the
+    # direct board has none, the bare boards two.
     (pi_board,) = by_group["pi-board"]
     (adapter,) = by_group["adapter-board"]
-    for s in by_group["standoff"]:
-        if not s.name.startswith("Adapter standoff"):
-            continue
+    under = [s for s in by_group.get("standoff", []) if s.name.startswith("Adapter standoff")]
+    if len(under) != len(st.adapter.holes):
+        bad.append(f"{len(under)} standoffs under the adapter, "
+                   f"for its {len(st.adapter.holes)} holes")
+    for s in under:
         for board in (pi_board, adapter):
             gap = s.shape.distance(board.shape)
             if gap > TOUCH:
@@ -206,7 +210,7 @@ def assemble(plate, st: Stack, step: bool) -> None:
     """Build *plate*'s assembly on *st*, check it, and draw it; the STEP too
     if *step*.  Everything it writes is named by the plate's key."""
     parts = A.build(plate, st)
-    bad = overlaps(parts) + joints(parts)
+    bad = overlaps(parts) + joints(parts, st)
     if bad:
         raise SystemExit(f"{plate.key}: the assembly does not fit together:\n  "
                          + "\n  ".join(bad))
@@ -241,6 +245,7 @@ def main() -> None:
                             (plate_for(THT), THT, False),
                             (plate_for(SMT), SMT, False)):
         assemble(plate, st, step)
+
 
 if __name__ == "__main__":
     main()

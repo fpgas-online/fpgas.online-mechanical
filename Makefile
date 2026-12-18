@@ -86,6 +86,7 @@ check: diagrams
 	$(UV) python raspberry_pi/verify_orangepi_pc.py
 	$(UV) python fpga/light_pipe/verify.py
 	$(UV) python base_plates/verify.py
+	$(UV) --with pytest python -m pytest accessories/test_bare_boards.py base_plates/test_stack.py -q
 	$(DRAW) python tools/check_balloons.py
 	$(UV) --with pillow python tools/check_leader_arrows.py
 	$(UV) --with pdfplumber --with pillow python tools/check_drill_template.py
