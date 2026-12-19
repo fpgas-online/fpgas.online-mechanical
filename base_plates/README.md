@@ -19,12 +19,14 @@ every level dimensioned from the plate's top face.
 | | |
 |---|---|
 | `model.py` | What a plate is made of: the plate as a `BoardSpec`, and everything standing on it as boxes |
-| `stack.py` | The socket and the Pi's header, from their datasheets, and so the adapter's underside above the Pi: hand-written, and what both the plates and which Pis fit are worked out on |
+| `stack.py` | The socket and the Pi's header, the FPGA boards' host sockets and the adapter's plugs, from their datasheets, and so the adapter's underside above the Pi: hand-written, and what both the plates and which Pis fit are worked out on |
+| `stacks.py` | The three adapters on the Pi's header -- the direct Raspmod and the bare THT and SMT boards -- each as a `Stack`: its socket, its standoff and the heights that follow from them |
 | `design.py` | Works out both plates from the adapter, the Pi, the TT plate, the Arty and the connectors, and writes `plates.py` |
 | `plates.py` | **Generated.** The two plates |
 | `verify.py` | Proves the rows meet, the plugs land on the hosts, nothing on the Pi is in the adapter's way, nothing overlaps, and every hole is where it should be |
-| `export_step.py` | Builds `BP-ARTY` as solids from the same boxes -- plate, cups, Pi, adapter, Arty -- checks that nothing interpenetrates, writes the STEP and draws it from [three sides](#the-assembly) |
-| `output/` | `BP-TT` and `BP-ARTY`, as SVG and PDF, an A4 drill template for each, `BP-DRILL-TT` and `BP-DRILL-ARTY`, the Arty plate's assembly as `arty-pi.step`, and its three views in `renders/` |
+| `test_stack.py` | Tests the three stacks' heights, the bare boards' plates built in memory, the direct one against `plates.py`, and the cup walls under the SMT board |
+| `export_step.py` | Builds `BP-ARTY` as solids from the same boxes -- plate, cups, Pi, adapter, Arty -- and the same plate built in memory on each bare Raspmod, checks that nothing interpenetrates in any of the three, writes `BP-ARTY`'s STEP and draws each from [three sides](#the-assembly) |
+| `output/` | `BP-TT` and `BP-ARTY`, as SVG and PDF, an A4 drill template for each, `BP-DRILL-TT` and `BP-DRILL-ARTY`, the Arty plate's assembly as `arty-pi.step`, and the three views of it and of the two bare boards' assemblies in `renders/` |
 
 ```sh
 uv run --no-project --with pdfplumber --with cadquery python base_plates/design.py
@@ -92,7 +94,7 @@ The same colours are in the STEP.
 | purple `#612E85` | adapter PCB | no other board here is purple; its maker has not said |
 | black `#1F1F1F` | header, socket, plug and host bodies | black plastic |
 | gold `#D9AD33` | every pin and tail | gold-plated contacts |
-| brass `#C79E4F` | the Pi's standoffs | brass M2.5 standoffs |
+| brass `#C79E4F` | the Pi's standoffs, and the bare adapter's on the Pi | brass M2.5 standoffs |
 | tin `#BDC2C7` | USB, Ethernet and micro-USB shells | tin-plated steel |
 | cream `#EBEBDB` | the Pi 5's fan connector | a JST SH's white nylon |
 | near-black `#383838` | the Arty's rubber feet | rubber |
@@ -111,6 +113,45 @@ that the Pi, the adapter and the Arty read left to right at their heights:
 And from the front left corner, above:
 
 <a href="output/renders/arty-pi-angled.png"><img src="output/renders/arty-pi-angled.png" width="100%" alt="BP-ARTY assembly seen from the front left, above"></a>
+
+The same plate built for the bare through-hole Raspmod, which has no sheet
+of its own and is built in memory for these pictures only
+(`design.plate_for(THT)`): its 8.5 mm socket puts the adapter's underside
+11.04 above the Pi, on two M2.5 x 11 standoffs at its mounting holes (a
+5.0 AF hex's corner comes 0.71 from the socket's body), and
+its three plugs hang under it, so their rows are 1.98 lower than the direct
+board's and the Arty's cups are 1.98 shorter. The adapter is cut to its own
+outline, stepped in at the Pi's USB end. From above, from the side and from
+the front left:
+
+<a href="output/renders/arty-pi-tht-above.png"><img src="output/renders/arty-pi-tht-above.png" width="100%" alt="The assembly on the bare THT Raspmod seen from above"></a>
+
+<a href="output/renders/arty-pi-tht-side.png"><img src="output/renders/arty-pi-tht-side.png" width="100%" alt="The assembly on the bare THT Raspmod seen from the side, along the plate's X"></a>
+
+<a href="output/renders/arty-pi-tht-angled.png"><img src="output/renders/arty-pi-tht-angled.png" width="100%" alt="The assembly on the bare THT Raspmod seen from the front left, above"></a>
+
+And for the bare SMT Raspmod, also built in memory (`design.plate_for(SMT)`):
+the direct board's 3.8 mm socket, so its underside is 6.34 above the Pi, on
+two M2.5 x 6 standoffs over 0.5 washers, with its plugs on top and the
+Arty's cups as on `BP-ARTY`. Its outline is notched at the step for the
+3B+/4B PoE header. The board's tab at the Pi's USB end reaches over the
+Arty's near cups, so the three walls under it stop 0.5 under the board, at
+11.25, where the others stand to 12.09. That is this plate in memory
+only: `BP-ARTY` as committed has every wall to 12.09, so it does not take
+the SMT board, whose tab would land 0.34 into those three walls. The
+standoffs are tight beside the CS25582 socket: a 5.0 AF hex's corner comes
+0.21 from its body (0.60 across the flats), 0.44 inside the footprint's
+courtyard; a round standoff or a 4.5 AF hex would leave more room. The
+washers, which the assembly does not draw, go at the Pi's end: a DIN 125
+M2.5 washer is 6.0 across and clears the socket's body by 0.10 at the
+adapter's end, by 0.60 at the Pi's. From above, from the side and from the
+front left:
+
+<a href="output/renders/arty-pi-smt-above.png"><img src="output/renders/arty-pi-smt-above.png" width="100%" alt="The assembly on the bare SMT Raspmod seen from above"></a>
+
+<a href="output/renders/arty-pi-smt-side.png"><img src="output/renders/arty-pi-smt-side.png" width="100%" alt="The assembly on the bare SMT Raspmod seen from the side, along the plate's X"></a>
+
+<a href="output/renders/arty-pi-smt-angled.png"><img src="output/renders/arty-pi-smt-angled.png" width="100%" alt="The assembly on the bare SMT Raspmod seen from the front left, above"></a>
 
 ## The stack
 

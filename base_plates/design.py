@@ -52,9 +52,16 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from accessories import pi_under  # noqa: E402
-from accessories.raspmod_direct import PI_PIN1, PI_PIN2, RASPMOD_DIRECT  # noqa: E402
-from base_plates.stack import (ADAPTER_UNDER, PI_HEADER_BODY, PI_HEADER_H,  # noqa: E402
-                               PI_HEADER_SRC, SOCKET_SRC)
+from accessories.raspmod_direct import PI_PIN1, RASPMOD_DIRECT  # noqa: E402
+from base_plates.model import Box, Plate, Standoff  # noqa: E402
+from base_plates.stack import (ADAPTER_UNDER, HOST_ROWS,  # noqa: E402
+                               HOST_SOCKET_BODY, HOST_SOCKET_DEPTH,
+                               HOST_SOCKET_LEGS, HOST_SOCKET_SRC, PI_HEADER_BODY,
+                               PI_HEADER_H, PI_HEADER_SRC, PLUG_BODY,
+                               PLUG_BODY_DEPTH, PLUG_LEG_TO_BODY, PLUG_PINS,
+                               PLUG_ROWS, PLUG_SRC, SOCKET_SRC)
+from base_plates.stacks import DIRECT, Stack  # noqa: E402
+from tools.schema import BoardSpec, Hole, Outline  # noqa: E402
 from fpga.boards import BOARDS as FPGA  # noqa: E402
 from raspberry_pi.boards import BOARDS as RPI  # noqa: E402
 from raspberry_pi_camera.optics import plate_board_plane  # noqa: E402
@@ -67,45 +74,17 @@ from tools.layout import drawing_name  # noqa: E402
 OUT = ROOT / "base_plates" / "plates.py"
 
 # ---------------------------------------------------------------------------
-# The connectors, from their datasheets
+# The connectors, from their datasheets: base_plates/stack.py
 # ---------------------------------------------------------------------------
 
-#: The demoboard's Pmod host socket, which its board file names: a
-#: right-angle 2x6 socket standing its 5.0 body on 3.3 legs, 8.5 deep.  The
-#: rows are taken to be centred in the body, 2.54 apart.
-HOST_SOCKET_LEGS = 3.3
-HOST_SOCKET_BODY = 5.0
-HOST_SOCKET_DEPTH = 8.5
-HOST_SOCKET_SRC = ("Wurth 613012243121",
-                   "https://www.we-online.com/components/products/datasheet/613012243121.pdf",
-                   "angled 2x6 socket, the demoboard's: legs 3.3, body 5.0, "
-                   "8.5 deep")
-HOST_ROWS = tuple(round(HOST_SOCKET_LEGS + HOST_SOCKET_BODY / 2 + d, 2)
-                  for d in (-1.27, 1.27))
-#: The adapter's plug: a right-angle 2x6 pin header with its 5.08 body on
-#: the board, rows 1.27 and 3.81 up, the body's back 1.5 from the near leg
-#: and 2.54 deep, 6.0 mm pins.
-PLUG_ROWS = (1.27, 3.81)
-PLUG_BODY = 5.08
-PLUG_LEG_TO_BODY = 1.5
-PLUG_BODY_DEPTH = 2.54
-PLUG_PINS = 6.0
-PLUG_SRC = ("Wurth 61301221021",
-            "https://www.we-online.com/components/products/datasheet/61301221021.pdf",
-            "angled 2x6 pin header: near leg 1.5 from the body, pins 6 long")
-#: The socket that puts the adapter on the Pi, the Pi's own header, and so
-#: the adapter's underside: base_plates/stack.py, which what is judged to
-#: fit under the adapter reads too.  Its top is the underside plus its own
-#: PCB, from its board file.
-ADAPTER_T = RASPMOD_DIRECT.outline.thickness
-ADAPTER_TOP = round(ADAPTER_UNDER + ADAPTER_T, 2)
+#: The direct adapter's stack, as module figures for the template and for
+#: the readers of this module; every plate takes its own ``Stack``.
+ADAPTER_T = DIRECT.adapter.outline.thickness
+ADAPTER_TOP = DIRECT.adapter_top
 #: A host board's top face above the Pi's, for the rows to meet.
-HOST_ABOVE_PI = round(ADAPTER_TOP + PLUG_ROWS[0] - HOST_ROWS[0], 2)
-#: The adapter's edge to its plugs' faces: the near leg row is 2.86 from
-#: the edge on the board, the body's back 1.5 behind it and 2.54 deep.
-PLUG_NEAR_ROW = round(min(p.cy - 1.27 for p in RASPMOD_DIRECT.pmods
-                          if p.role == "plug"), 2)
-EDGE_TO_PLUG_FACE = round(PLUG_LEG_TO_BODY + PLUG_BODY_DEPTH - PLUG_NEAR_ROW, 2)
+HOST_ABOVE_PI = DIRECT.host_above_pi
+#: The adapter's edge to its plugs' faces.
+EDGE_TO_PLUG_FACE = DIRECT.edge_to_plug_face
 
 # ---------------------------------------------------------------------------
 # The boards, from their sources
@@ -130,6 +109,11 @@ CUP_WALL = 2.0
 CUP_WALL_OVER = 2.0
 #: The hole printed in a cup for its M3 screw, which cuts its own thread.
 CUP_SCREW_HOLE = 2.5
+#: Where an adapter reaches over a cup wall in plan (the bare boards' tab
+#: at the Pi's USB end lies over the Arty's near corner), the wall stops
+#: this far under the adapter's underside: a printed wall's top is not
+#: flat to better than a few tenths, and the adapter must not rest on it.
+CUP_WALL_UNDER_ADAPTER = 0.5
 
 
 def shifted(to_a, to_pi, dx: float, dy: float):
@@ -272,7 +256,7 @@ def pi_header_pins(pi) -> tuple[tuple[float, float], tuple[float, float]]:
     return (round(f.x0 + 1.27, 2), round(cy - 1.27, 2)), (round(f.x0 + 1.27, 2), round(cy + 1.27, 2))
 
 
-def pi_map(pi, host_x0: float, edge_y: float, x_sign: int):
+def pi_map(pi, host_x0: float, edge_y: float, x_sign: int, st: Stack = DIRECT):
     """Adapter and Pi coordinates to the plate's, for one placement.
 
     *host_x0* is where the adapter's own x = 0 lands on the plate, and
@@ -282,7 +266,7 @@ def pi_map(pi, host_x0: float, edge_y: float, x_sign: int):
     which fixes it as a half turn of the adapter.
     """
     p1, p2 = pi_header_pins(pi)
-    a1, a2 = PI_PIN1, PI_PIN2
+    a1, a2 = st.pi_pin1, st.pi_pin2
     # The adapter's pin 2 is below its pin 1 (smaller y); the Pi's pin 2 is
     # above (larger y): the Pi's y runs against the adapter's, and so does
     # its x, which is the half turn.
@@ -304,13 +288,20 @@ def pi_map(pi, host_x0: float, edge_y: float, x_sign: int):
     return to_plate_from_adapter, to_plate_from_pi
 
 
-def stack(pi_t: float, host_top: float, pi_standoff: float) -> dict:
-    """Every height above the plate for a Pi on *pi_standoff*, as a dict."""
+def stack(pi_t: float, host_top: float, pi_standoff: float, st: Stack = DIRECT) -> dict:
+    """Every height above the plate for a Pi on *pi_standoff*, as a dict.
+
+    The plug rows count up from the adapter's top face, or down from its
+    underside when the plugs hang under it.
+    """
     pi_top = pi_standoff + pi_t
     z = dict(pi_under=pi_standoff, pi_top=pi_top,
              header_top=pi_top + PI_HEADER_BODY, pins_top=pi_top + PI_HEADER_H,
-             socket_top=pi_top + ADAPTER_UNDER, adapter_top=pi_top + ADAPTER_TOP)
-    z["plug_rows"] = tuple(round(z["adapter_top"] + r, 2) for r in PLUG_ROWS)
+             socket_top=pi_top + st.adapter_under, adapter_top=pi_top + st.adapter_top)
+    if st.plugs_under:
+        z["plug_rows"] = tuple(sorted(round(z["socket_top"] - r, 2) for r in PLUG_ROWS))
+    else:
+        z["plug_rows"] = tuple(round(z["adapter_top"] + r, 2) for r in PLUG_ROWS)
     z["host_rows"] = tuple(round(host_top + r, 2) for r in HOST_ROWS)
     z["residual"] = round(z["plug_rows"][0] - z["host_rows"][0], 2)
     return {k: (round(v, 2) if isinstance(v, float) else v) for k, v in z.items()}
@@ -468,8 +459,11 @@ def tt_plate(pi_t: float, pi_t_src: str) -> dict:
                 positions=[("", *to_pi(0.0, 0.0))])
 
 
-def common_boxes(pi, to_a, to_pi, z, s_pi, holes, position) -> list:
-    """The Pi, its standoffs and header, the adapter, its socket and plugs."""
+def common_boxes(pi, to_a, to_pi, z, s_pi, holes, position, st: Stack = DIRECT) -> list:
+    """The Pi, its standoffs and header, the adapter, its socket and plugs.
+
+    The plugs stand on the adapter, or hang under it when ``st.plugs_under``.
+    """
     boxes = []
     (x0, y0), (x1, y1) = to_pi(0, 0), to_pi(pi.outline.width, pi.outline.height)
     lo = lambda a, b: (min(a, b), max(a, b))  # noqa: E731
@@ -494,22 +488,25 @@ def common_boxes(pi, to_a, to_pi, z, s_pi, holes, position) -> list:
     boxes.append(("header" if kind == "adjacent" else "alt", "Pi 40-pin header",
                   round(gx0, 2), round(gx1, 2), round(gy0, 2), round(gy1, 2),
                   z["pi_top"], z["pins_top"], (), position))
-    # The adapter, its socket under it, its plugs on it.
-    o = RASPMOD_DIRECT.outline
+    # The adapter, its socket under it, its plugs on it or under it.
+    o = st.adapter.outline
     (ax0, ay0), (ax1, ay1) = to_a(0, 0), to_a(o.width, o.height)
     ax0, ax1 = lo(ax0, ax1)
     ay0, ay1 = lo(ay0, ay1)
-    name = drawing_name("accessories", "raspmod-direct")
-    boxes.append((kind, name, round(ax0, 2), round(ax1, 2), round(ay0, 2), round(ay1, 2),
+    boxes.append((kind, st.label, round(ax0, 2), round(ax1, 2), round(ay0, 2), round(ay1, 2),
                   z["socket_top"], z["adapter_top"], (), position))
-    s = next(f for f in RASPMOD_DIRECT.features if f.key == "socket")
+    s = next(f for f in st.adapter.features if f.key == "socket")
     (sx0, sy0), (sx1, sy1) = to_a(s.x0, s.y0), to_a(s.x1, s.y1)
     sx0, sx1 = lo(sx0, sx1)
     sy0, sy1 = lo(sy0, sy1)
     boxes.append(("header" if kind == "adjacent" else "alt", "Adapter socket, on the Pi's header",
                   round(sx0, 2), round(sx1, 2), round(sy0, 2), round(sy1, 2),
                   z["header_top"], z["socket_top"], (), position))
-    for p in RASPMOD_DIRECT.pmods:
+    if st.plugs_under:
+        body_z = (z["socket_top"] - PLUG_BODY, z["socket_top"])
+    else:
+        body_z = (z["adapter_top"], z["adapter_top"] + PLUG_BODY)
+    for p in st.adapter.pmods:
         if p.role != "plug":
             continue
         # The body sits behind the near leg row; the pins run on past the edge.
@@ -520,7 +517,7 @@ def common_boxes(pi, to_a, to_pi, z, s_pi, holes, position) -> list:
         by0, by1 = lo(by0, by1)
         boxes.append(("header" if kind == "adjacent" else "alt", f"Plug {p.label}",
                       round(bx0, 2), round(bx1, 2), round(by0, 2), round(by1, 2),
-                      z["adapter_top"], z["adapter_top"] + PLUG_BODY, z["plug_rows"], position))
+                      *body_z, z["plug_rows"], position))
         (qx0, qy0), (qx1, qy1) = to_a(p.cx - 6.35, body_y0 - PLUG_PINS), to_a(p.cx + 6.35, body_y0)
         qx0, qx1 = lo(qx0, qx1)
         qy0, qy1 = lo(qy0, qy1)
@@ -530,7 +527,7 @@ def common_boxes(pi, to_a, to_pi, z, s_pi, holes, position) -> list:
     return boxes
 
 
-def arty_plate(pi_t: float, pi_t_src: str, arty: dict) -> dict:
+def arty_plate(pi_t: float, pi_t_src: str, arty: dict, st: Stack = DIRECT) -> dict:
     pi = RPI["rpi5"]
     a = FPGA["arty-a7"]
     hosts = {p.label: p for p in a.pmods}
@@ -542,16 +539,16 @@ def arty_plate(pi_t: float, pi_t_src: str, arty: dict) -> dict:
     if abs(arty["width"] - a.outline.width) > 1.0 or abs(arty["height"] - a.outline.height) > 1.0:
         raise SystemExit("the Arty STEP and DXF disagree about the board's size")
     # The shortest Pi standoff, and cups tall enough to bring the Arty's top
-    # face HOST_ABOVE_PI over the Pi's.
+    # face the stack's host_above_pi over the Pi's.
     s_pi = PI_STANDOFFS[1]
     pi_top = s_pi + pi_t
-    arty_top = round(pi_top + HOST_ABOVE_PI, 2)
+    arty_top = round(pi_top + st.host_above_pi, 2)
     cup_h = round(arty_top - arty["thickness"] - arty["feet_h"], 2)
     if cup_h < 2.0:
         raise SystemExit(f"a {cup_h} mm cup is too thin to print")
-    z = stack(pi_t, arty_top, s_pi)
+    z = stack(pi_t, arty_top, s_pi, st)
 
-    plugs = sorted((p for p in RASPMOD_DIRECT.pmods if p.role == "plug"), key=lambda p: p.cx)
+    plugs = sorted((p for p in st.adapter.pmods if p.role == "plug"), key=lambda p: p.cx)
     # The Arty's hosts face away from its board, off its far edge.  It goes
     # on the plate a half turn round, so that they face the front and the
     # Pi sits in front of it as on the TT plate: every base plate has its
@@ -566,12 +563,12 @@ def arty_plate(pi_t: float, pi_t_src: str, arty: dict) -> dict:
     # north, its x running west: its first plug goes over the host with
     # the largest x, exactly as on the TT plate.
     face_y = rot(0, max(p.body_y1 for p in a.pmods))[1]
-    edge_y_a = face_y - EDGE_TO_PLUG_FACE
+    edge_y_a = face_y - st.edge_to_plug_face
     positions = {"A": ("JA", "JB", "JC"), "B": ("JB", "JC", "JD")}
     maps = {}
     for pos, names in positions.items():
         host_x0 = rot(hosts[names[0]].cx, 0)[0] + plugs[0].cx
-        maps[pos] = pi_map(pi, host_x0, edge_y_a, -1)
+        maps[pos] = pi_map(pi, host_x0, edge_y_a, -1, st)
         for plug, name in zip(plugs, names):
             landed = host_x0 - plug.cx
             want = rot(hosts[name].cx, 0)[0]
@@ -628,18 +625,33 @@ def arty_plate(pi_t: float, pi_t_src: str, arty: dict) -> dict:
         _, _, wy0, wy1 = span((0, wy[0]), (0, wy[1]))
         boxes.append(("made", "Cup wall", cx0, cx1, wy0, wy1, cup_h, wall_top, ()))
         holes.append((cx, cy, CUP_HOLE, "CUP", "M3 clearance, countersunk below, into the cup"))
-    made.append(("Corner cup", 4, f"{CUP_W + CUP_WALL:g} x {CUP_W + CUP_WALL:g} x {wall_top:g}",
-                 f"ledge {cup_h:g} tall under the foot, {CUP_WALL:g} mm walls on the two outer "
-                 f"sides to {wall_top:g}, a {CUP_SCREW_HOLE:g} hole for the M3 screw; print flat"))
     pi_positions = []
     for pos, (to_a, to_pi) in maps.items():
         to_a, to_pi = shifted(to_a, to_pi, ax, ay)
-        boxes += common_boxes(pi, to_a, to_pi, z, s_pi, holes, pos)
+        boxes += common_boxes(pi, to_a, to_pi, z, s_pi, holes, pos, st)
         pi_positions.append((f"{pos}: plugs into {', '.join(positions[pos])}", *to_pi(0.0, 0.0)))
+    # A cup wall the adapter reaches over, at either Pi position, stops
+    # CUP_WALL_UNDER_ADAPTER under it; the others stand to wall_top.
+    adapters = [b for b in boxes if b[1] == st.label]
+    low = round(z["socket_top"] - CUP_WALL_UNDER_ADAPTER, 2)
+    lowered = 0
+    for i, b in enumerate(boxes):
+        if b[1] != "Cup wall" or b[7] <= low:
+            continue
+        if any(b[2] < q[3] and q[2] < b[3] and b[4] < q[5] and q[4] < b[5] for q in adapters):
+            boxes[i] = (*b[:7], low, *b[8:])
+            lowered += 1
+    walls = f"{CUP_WALL:g} mm walls on the two outer sides to {wall_top:g}"
+    if lowered:
+        walls += f", the {lowered} the adapter reaches over (at either Pi position) to {low:g}"
+    made.append(("Corner cup", 4, f"{CUP_W + CUP_WALL:g} x {CUP_W + CUP_WALL:g} x {wall_top:g}",
+                 f"ledge {cup_h:g} tall under the foot, {walls}, "
+                 f"a {CUP_SCREW_HOLE:g} hole for the M3 screw; print flat"))
     levels = [
         ("Cup ledge", cup_h),
         ("Arty underside", round(arty_top - arty["thickness"], 2)),
         ("Arty top face", arty_top),
+        *([("Cup walls under the adapter", low)] if lowered else []),
         ("Host socket rows", z["host_rows"]),
         ("Pi underside", z["pi_under"]),
         ("Pi top face", z["pi_top"]),
@@ -651,8 +663,10 @@ def arty_plate(pi_t: float, pi_t_src: str, arty: dict) -> dict:
         (4, "corner cup, printed, and an M3 countersunk screw from below", "Arty A7"),
         (4, f"M2.5 x {s_pi:g} F/F, in either set of four holes", "Raspberry Pi"),
     ]
-    return dict(key="arty-pi", title="Base Plate, Arty A7 and Raspberry Pi",
-                subtitle="An Arty A7 in corner cups, a Pi, and the direct Raspmod between them",
+    adapter = "the direct Raspmod" if st == DIRECT else st.label
+    return dict(key="arty-pi" if st == DIRECT else f"arty-pi-{st.key}",
+                title="Base Plate, Arty A7 and Raspberry Pi",
+                subtitle=f"An Arty A7 in corner cups, a Pi, and {adapter} between them",
                 w=W, h=H, holes=holes, boxes=boxes, levels=levels, standoffs=standoffs,
                 z=z, s_pi=s_pi, pi_t=pi_t, pi_t_src=pi_t_src, host_top=arty_top,
                 cup_h=cup_h, arty=arty, made=made, positions=pi_positions)
@@ -750,13 +764,19 @@ PLATE_TEMPLATE = '''    {key!r}: Plate(
 '''
 
 
-def render_plate(p: dict, fits, excluded, sources, notes) -> str:
-    holes = []
+def labelled_holes(p: dict) -> list[tuple]:
+    """A plate's holes as (x, y, dia, label, kind, what), numbered by prefix."""
+    out = []
     counts: dict[str, int] = {}
     for x, y, dia, prefix, what in p["holes"]:
         counts[prefix] = counts.get(prefix, 0) + 1
-        holes.append(f'                Hole(x={x}, y={y}, dia={dia}, label={prefix + str(counts[prefix])!r}, '
-                     f'kind={prefix.lower().rstrip("ab")!r}),  # {what}')
+        out.append((x, y, dia, prefix + str(counts[prefix]), prefix.lower().rstrip("ab"), what))
+    return out
+
+
+def render_plate(p: dict, fits, excluded, sources, notes) -> str:
+    holes = [f'                Hole(x={x}, y={y}, dia={dia}, label={label!r}, '
+             f'kind={kind!r}),  # {what}' for x, y, dia, label, kind, what in labelled_holes(p)]
     boxes = []
     for b in p["boxes"]:
         kind, label, x0, x1, y0, y1, z0, z1, rows = b[:9]
@@ -774,6 +794,36 @@ def render_plate(p: dict, fits, excluded, sources, notes) -> str:
         boxes="\n".join(boxes), standoffs=standoffs, levels=levels,
         residual=p["z"]["residual"], fits=tuple(fits), excluded=tuple(excluded),
         positions=tuple(p["positions"]), made=tuple(p["made"]))
+
+
+def plate_for(st: Stack) -> Plate:
+    """The Arty plate on *st*, built in memory as ``plates.py`` would hold it.
+
+    Nothing is written.  The Pi's and the Arty's measured figures are the
+    ones ``plates.py`` was generated from, so that this needs neither the
+    Pi 5 drawing nor the Arty's STEP; the STEP's slab was checked against
+    the drawing's outline then, and is taken as the outline here.  Which
+    Pis fit, and the notes and sources the sheet prints, are left out: a
+    plate built here is for the assembly model, not for a sheet.
+    """
+    from base_plates import plates as P
+    a = FPGA["arty-a7"]
+    arty = dict(thickness=P.ARTY_PCB_T, feet_h=P.ARTY_FEET_H, feet_dia=P.ARTY_FEET_DIA,
+                feet=list(P.ARTY_FEET), width=a.outline.width, height=a.outline.height,
+                parts=list(P.ARTY_PARTS))
+    p = arty_plate(P.PI_PCB_T, "", arty, st)
+    spec = BoardSpec(
+        key=p["key"], title=p["title"], subtitle=p["subtitle"], family="baseplate",
+        outline=Outline(width=p["w"], height=p["h"], corner_radius=4.0, thickness=PLATE_T),
+        holes=tuple(Hole(x=x, y=y, dia=dia, label=label, kind=kind)
+                    for x, y, dia, label, kind, _ in labelled_holes(p)))
+    boxes = tuple(Box(kind, label, x0, x1, y0, y1, round(z0, 2), round(z1, 2), rows,
+                      b[9] if len(b) > 9 else "")
+                  for b in p["boxes"] for kind, label, x0, x1, y0, y1, z0, z1, rows in [b[:9]])
+    return Plate(key=p["key"], title=p["title"], subtitle=p["subtitle"], spec=spec,
+                 boxes=boxes, standoffs=tuple(Standoff(q, w, h) for q, w, h in p["standoffs"]),
+                 levels=tuple(p["levels"]), residual=p["z"]["residual"], fits=(), excluded=(),
+                 pi_positions=tuple(p["positions"]), made=tuple(p["made"]))
 
 
 def main() -> None:

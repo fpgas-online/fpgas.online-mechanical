@@ -15,7 +15,10 @@ EXTRACT := $(UV) --with ezdxf --with pdfplumber
 
 # The direct Raspmod's fork is cloned at a branch that moves; its board is
 # read at this commit, COMMIT_DIRECT in accessories/extract.py, and the
-# checkout is left there so what is on disk is what the sheet cites.
+# checkout is left there so what is on disk is what the sheet cites.  The
+# bare boards are on another branch of the same fork and are read with
+# git show at COMMIT_BARE, so the clone is fetched on every run to bring in
+# a commit pinned since it was made; the checkout does not move.
 RASPMOD_DIRECT_COMMIT := $(shell sed -n 's/^COMMIT_DIRECT = "\(.*\)"$$/\1/p' accessories/extract.py)
 
 .PHONY: all data diagrams check fetch clean
@@ -44,6 +47,8 @@ fetch:
 		tmp/src/tinytapeout-demoboard-to-raspi-direct && \
 		git -C tmp/src/tinytapeout-demoboard-to-raspi-direct checkout --quiet \
 		$(RASPMOD_DIRECT_COMMIT); }
+	@test -d tmp/src/tinytapeout-demoboard-to-raspi-direct && \
+		git -C tmp/src/tinytapeout-demoboard-to-raspi-direct fetch --quiet origin || true
 
 ## data: re-extract the mechanical database from those sources
 data:
@@ -81,6 +86,7 @@ check: diagrams
 	$(UV) python raspberry_pi/verify_orangepi_pc.py
 	$(UV) python fpga/light_pipe/verify.py
 	$(UV) python base_plates/verify.py
+	$(UV) --with pytest python -m pytest accessories/test_bare_boards.py base_plates/test_stack.py -q
 	$(DRAW) python tools/check_balloons.py
 	$(UV) --with pillow python tools/check_leader_arrows.py
 	$(UV) --with pdfplumber --with pillow python tools/check_drill_template.py
